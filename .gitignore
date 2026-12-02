@@ -1,0 +1,14 @@
+# Datos crudos pesados (no versionar)
+data/raw/*
+!data/raw/.gitkeep
+
+# R / Quarto / renv temporales
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+_site/
+/.quarto/
+renv/library/
+renv/python/
+renv/staging/
