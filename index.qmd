@@ -109,7 +109,7 @@ div(
 
 ## Lectura epidemiológica {#lectura-epidemiologica}
 
-- **Evolución nacional.** La tasa ajustada pasó de `r fmt_num(nac_base$tasa_ajustada)` en `r nac_base$anio` a `r fmt_num(nac_total$tasa_ajustada)` en `r anio_max` por 100.000 habitantes. El cambio fue de `r cambio_tasa_label` % dentro de la misma base censal. [Ver tendencias](mortalidad/tendencias.qmd).
+- **Evolución nacional.** La tasa ajustada pasó de `r fmt_num(nac_base$tasa_ajustada)` en `r nac_base$anio` a `r fmt_num(nac_total$tasa_ajustada)` en `r anio_max` por 100.000 habitantes. El cambio fue de `r cambio_tasa_label` %. [Ver tendencias](mortalidad/tendencias.qmd).
 - **Diferencia por sexo.** En `r anio_max`, la tasa ajustada fue de `r fmt_num(tasa_por_sexo$tasa_ajustada[1])` por 100.000 en `r tolower(tasa_por_sexo$sexo[1])` y de `r fmt_num(tasa_por_sexo$tasa_ajustada[2])` en `r tolower(tasa_por_sexo$sexo[2])`. La razón entre ambas tasas fue de `r fmt_num(tasa_por_sexo$tasa_ajustada[1] / tasa_por_sexo$tasa_ajustada[2])`. [Explorar por sexo](mortalidad/tablas.qmd).
 - **Concentración por causas.** `r paste(causas_frecuentes$grupo_causa, collapse = ", ")` reunieron el `r fmt_num(pct_causas_frecuentes, 1)` % de las defunciones incluidas en `r anio_max`. [Consultar el desglose](#resumen-nacional).
 
