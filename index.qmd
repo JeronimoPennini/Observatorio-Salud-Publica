@@ -17,7 +17,6 @@ val_nac <- fread(ruta_proyecto("data/processed/validacion_nacional_deis.csv"))
 anio_min <- min(tasas$anio)
 anio_max <- max(tasas$anio)
 n_provincias <- length(unique(tasas[cod_prov != "00"]$cod_prov))
-n_causas <- length(unique(tasas$cod_causa))
 
 # Indicadores del último año disponible (generados íntegramente desde código)
 nac_total <- tasas[anio == anio_max & cod_prov == "00" & sexo == "Ambos sexos" & cod_causa == "total"]
@@ -31,9 +30,24 @@ prov_total <- tasas[anio == anio_max & cod_prov != "00" & sexo == "Ambos sexos" 
 prov_max <- prov_total[1]
 prov_min <- prov_total[.N]
 razon_brecha <- prov_max$tasa_ajustada / prov_min$tasa_ajustada
+
+nac_base <- tasas[cod_prov == "00" & sexo == "Ambos sexos" &
+                    cod_causa == "total" & fuente_pob == nac_total$fuente_pob][order(anio)][1]
+cambio_tasa <- 100 * (nac_total$tasa_ajustada / nac_base$tasa_ajustada - 1)
+cambio_tasa_label <- paste0(if (cambio_tasa > 0) "+" else "", fmt_num(cambio_tasa, 1))
+tasa_por_sexo <- tasas[anio == anio_max & cod_prov == "00" &
+                        cod_causa == "total" & sexo != "Ambos sexos"][order(-tasa_ajustada)]
+causas_frecuentes <- nac_esp[!cod_causa %in% c("mal_definidas", "resto")][1:3]
+pct_causas_frecuentes <- 100 * sum(causas_frecuentes$defunciones) / nac_total$defunciones
 ```
 
-Este observatorio reúne indicadores reproducibles sobre la mortalidad en las `r n_provincias` jurisdicciones subnacionales de la República Argentina durante el período `r anio_min`–`r anio_max` y monitorea, en una segunda línea de trabajo, la exposición poblacional a cambios en el acceso a medicamentos esenciales.
+Compará la mortalidad por causa, sexo y año en las `r n_provincias` jurisdicciones argentinas (`r anio_min`–`r anio_max`) y explorá los datos del programa Remediar.
+
+::: {.obs-quick-links}
+[Explorar el mapa](mortalidad/mapa.qmd){.btn .btn-primary}
+[Leer el análisis](#lectura-epidemiologica){.btn .btn-outline-primary}
+[Abrir el monitor Remediar](remediar/index.qmd){.btn .btn-outline-primary}
+:::
 
 ## Indicadores clave (`r anio_max`)
 
@@ -93,6 +107,14 @@ div(
 
 `r nota_fuente()`
 
+## Lectura epidemiológica {#lectura-epidemiologica}
+
+- **Evolución nacional.** La tasa ajustada pasó de `r fmt_num(nac_base$tasa_ajustada)` en `r nac_base$anio` a `r fmt_num(nac_total$tasa_ajustada)` en `r anio_max` por 100.000 habitantes. El cambio fue de `r cambio_tasa_label` % dentro de la misma base censal. [Ver tendencias](mortalidad/tendencias.qmd).
+- **Diferencia por sexo.** En `r anio_max`, la tasa ajustada fue de `r fmt_num(tasa_por_sexo$tasa_ajustada[1])` por 100.000 en `r tolower(tasa_por_sexo$sexo[1])` y de `r fmt_num(tasa_por_sexo$tasa_ajustada[2])` en `r tolower(tasa_por_sexo$sexo[2])`. La razón entre ambas tasas fue de `r fmt_num(tasa_por_sexo$tasa_ajustada[1] / tasa_por_sexo$tasa_ajustada[2])`. [Explorar por sexo](mortalidad/tablas.qmd).
+- **Concentración por causas.** `r paste(causas_frecuentes$grupo_causa, collapse = ", ")` reunieron el `r fmt_num(pct_causas_frecuentes, 1)` % de las defunciones incluidas en `r anio_max`. [Consultar el desglose](#resumen-nacional).
+
+Las comparaciones usan tasas ajustadas por edad. La participación de cada causa se calcula sobre el número de defunciones incluidas. [Metodología y validación](mortalidad/metodologia.qmd).
+
 ## Exploración por módulos
 
 ```{r nav-cards}
@@ -121,7 +143,7 @@ div(
 )
 ```
 
-## Resumen nacional por grupo de causas (`r anio_max`, ambos sexos)
+## Resumen nacional por grupo de causas (`r anio_max`, ambos sexos) {#resumen-nacional}
 
 ```{r tabla-resumen-portada}
 resumen_2024 <- tasas[

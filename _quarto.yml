@@ -20,6 +20,8 @@ website:
         href: index.qmd
       - text: "Mortalidad"
         menu:
+          - text: "Lectura epidemiológica"
+            href: index.qmd#lectura-epidemiologica
           - text: "Mapa provincial"
             href: mortalidad/mapa.qmd
           - text: "Tendencias 2010–2024"
@@ -28,7 +30,7 @@ website:
             href: mortalidad/tablas.qmd
           - text: "Metodología y validación"
             href: mortalidad/metodologia.qmd
-      - text: "Medicamentos esenciales"
+      - text: "Remediar"
         menu:
           - text: "Resumen del monitor"
             href: remediar/index.qmd

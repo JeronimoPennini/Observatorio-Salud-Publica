@@ -1,32 +1,32 @@
 /* Estilos del Observatorio de Salud Pública – compatibles con modo claro y oscuro */
 
 :root {
-  --obs-ink: #001219;
-  --obs-teal: #005f73;
-  --obs-turquoise: #0a9396;
-  --obs-mint: #94d2bd;
-  --obs-sand: #e9d8a6;
-  --obs-amber: #ee9b00;
-  --obs-rust: #bb3e03;
-  --obs-red: #9b2226;
+  --obs-ink: #122a33;
+  --obs-teal: #264653;
+  --obs-turquoise: #2a9d8f;
+  --obs-mint: #8fd3c8;
+  --obs-sand: #e9c46a;
+  --obs-amber: #f4a261;
+  --obs-coral: #e76f51;
+  --obs-red: #a4412b;
   --obs-accent: var(--obs-teal);
   --obs-accent-soft: #e4f3ee;
   --obs-surface: #ffffff;
   --obs-surface-alt: #f4faf7;
   --obs-border: #bbd8cf;
   --obs-text-muted: #415b61;
-  --obs-shadow: 0 2px 10px rgb(0 18 25 / 8%);
+  --obs-shadow: 0 2px 10px rgb(38 70 83 / 8%);
 }
 
 [data-bs-theme="dark"],
 body.quarto-dark {
   --obs-accent: var(--obs-mint);
-  --obs-accent-soft: #183a40;
-  --obs-surface: #0d242c;
-  --obs-surface-alt: #152f37;
+  --obs-accent-soft: #28505a;
+  --obs-surface: #1b333d;
+  --obs-surface-alt: #203e49;
   --obs-border: #3c6468;
   --obs-text-muted: #b2cbc8;
-  --obs-shadow: 0 2px 12px rgb(0 18 25 / 40%);
+  --obs-shadow: 0 2px 12px rgb(38 70 83 / 40%);
 }
 
 body {
@@ -65,6 +65,37 @@ body.quarto-dark {
   color: var(--obs-accent);
 }
 
+.obs-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 2rem;
+}
+
+.obs-quick-links .btn {
+  padding: 0.55rem 0.9rem;
+}
+
+.obs-quick-links .btn-outline-primary {
+  --bs-btn-color: var(--obs-accent);
+  --bs-btn-border-color: var(--obs-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--obs-teal);
+  --bs-btn-hover-border-color: var(--obs-teal);
+}
+
+.obs-quick-links + section {
+  scroll-margin-top: 5rem;
+}
+
+#lectura-epidemiologica {
+  scroll-margin-top: 5rem;
+}
+
+#lectura-epidemiologica li {
+  margin-bottom: 0.65rem;
+}
+
 .callout.callout-style-default.callout-note {
   border-left-color: var(--obs-turquoise);
 }
@@ -74,7 +105,7 @@ body.quarto-dark {
 }
 
 .callout.callout-style-default.callout-important {
-  border-left-color: var(--obs-red);
+  border-left-color: var(--obs-coral);
 }
 
 .btn-primary,
@@ -89,7 +120,7 @@ body.quarto-dark {
   --bs-btn-active-color: #fff;
   --bs-btn-active-bg: var(--obs-ink);
   --bs-btn-active-border-color: var(--obs-ink);
-  --bs-btn-focus-shadow-rgb: 10, 147, 150;
+  --bs-btn-focus-shadow-rgb: 42, 157, 143;
 }
 
 /* Tarjetas de indicadores clave (KPI) */

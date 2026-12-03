@@ -109,7 +109,7 @@ fig <- plot_ly(bar_dt, height = 460) |>
     x = ~n_2021,
     name = "2021 (Res. 3424/2021)",
     orientation = "h",
-    marker = list(color = "#005f73"),
+    marker = list(color = "#264653"),
     hovertemplate = "<b>%{y}</b><br>2021: %{x} ítems<extra></extra>"
   ) |>
   add_bars(
@@ -117,7 +117,7 @@ fig <- plot_ly(bar_dt, height = 460) |>
     x = ~n_2026,
     name = "2026 (Res. 1447/2026)",
     orientation = "h",
-    marker = list(color = "#9b2226"),
+    marker = list(color = "#a4412b"),
     hovertemplate = "<b>%{y}</b><br>2026: %{x} principios activos (DCI)<extra></extra>"
   ) |>
   layout(
