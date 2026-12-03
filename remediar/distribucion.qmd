@@ -87,7 +87,7 @@ plot_ly(
     "<extra></extra>"
   ),
   customdata = ~pct_total,
-  marker = list(color = "#0f5c78")
+  marker = list(color = "#005f73")
 ) |>
   layout(
     xaxis = list(title = "Botiquines", rangemode = "tozero", separatethousands = TRUE),

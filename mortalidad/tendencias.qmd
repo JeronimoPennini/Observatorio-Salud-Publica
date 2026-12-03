@@ -68,12 +68,12 @@ for (i in seq_len(nrow(unidades_ord))) {
     mode = "lines+markers",
     name = nc,
     line = list(
-      color = if (es_nac) "#d90429" else pal_24[(i - 1L)],
+      color = if (es_nac) "#9b2226" else pal_24[(i - 1L)],
       width = if (es_nac) 3.6 else 1.5
     ),
     marker = list(
       size = if (es_nac) 6 else 3.5,
-      color = if (es_nac) "#d90429" else pal_24[(i - 1L)]
+      color = if (es_nac) "#9b2226" else pal_24[(i - 1L)]
     ),
     opacity = if (es_nac) 1 else 0.72,
     hovertemplate = paste0(

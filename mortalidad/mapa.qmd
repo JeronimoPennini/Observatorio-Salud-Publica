@@ -33,7 +33,7 @@ datos_init <- tasas[
 geo_init <- merge(geo, datos_init, by = "cod_prov", all.x = TRUE, sort = FALSE)
 geo_init <- geo_init[match(geo$cod_prov, geo_init$cod_prov), ]
 
-pal_colores <- c("#ffffcc", "#ffeda0", "#fed976", "#feb24c", "#fd8d3c", "#fc4e2a", "#e31a1c", "#bd0026", "#800026")
+pal_colores <- c("#fff6df", "#e9d8a6", "#f4bc57", "#ee9b00", "#dd8101", "#ca6702", "#bb3e03", "#ae2012", "#9b2226")
 pal_init <- colorNumeric(palette = pal_colores, domain = range(geo_init$tasa_ajustada, na.rm = TRUE))
 
 # Construir estructura compacta para actualización en el navegador sin recargar

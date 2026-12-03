@@ -1,24 +1,95 @@
 /* Estilos del Observatorio de Salud Pública – compatibles con modo claro y oscuro */
 
 :root {
-  --obs-accent: #0f5c78;
-  --obs-accent-soft: rgba(15, 92, 120, 0.08);
+  --obs-ink: #001219;
+  --obs-teal: #005f73;
+  --obs-turquoise: #0a9396;
+  --obs-mint: #94d2bd;
+  --obs-sand: #e9d8a6;
+  --obs-amber: #ee9b00;
+  --obs-rust: #bb3e03;
+  --obs-red: #9b2226;
+  --obs-accent: var(--obs-teal);
+  --obs-accent-soft: #e4f3ee;
   --obs-surface: #ffffff;
-  --obs-surface-alt: #f7f9fb;
-  --obs-border: #dce4ec;
-  --obs-text-muted: #5c6873;
-  --obs-shadow: 0 2px 10px rgba(15, 35, 52, 0.06);
+  --obs-surface-alt: #f4faf7;
+  --obs-border: #bbd8cf;
+  --obs-text-muted: #415b61;
+  --obs-shadow: 0 2px 10px rgb(0 18 25 / 8%);
 }
 
 [data-bs-theme="dark"],
 body.quarto-dark {
-  --obs-accent: #5cb8d8;
-  --obs-accent-soft: rgba(92, 184, 216, 0.12);
-  --obs-surface: #1e242b;
-  --obs-surface-alt: #252d36;
-  --obs-border: #36414d;
-  --obs-text-muted: #a4b0bc;
-  --obs-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --obs-accent: var(--obs-mint);
+  --obs-accent-soft: #183a40;
+  --obs-surface: #0d242c;
+  --obs-surface-alt: #152f37;
+  --obs-border: #3c6468;
+  --obs-text-muted: #b2cbc8;
+  --obs-shadow: 0 2px 12px rgb(0 18 25 / 40%);
+}
+
+body {
+  --bs-link-color: var(--obs-accent);
+  --bs-link-hover-color: var(--obs-accent);
+}
+
+body.quarto-dark {
+  background-color: var(--obs-ink);
+}
+
+#quarto-header .navbar {
+  --bs-navbar-color: var(--obs-sand);
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-brand-color: #fff;
+  --bs-navbar-brand-hover-color: var(--obs-mint);
+  background-color: var(--obs-teal);
+  border-bottom: 3px solid var(--obs-turquoise);
+}
+
+#quarto-header .navbar .nav-link,
+#quarto-header .navbar .quarto-color-scheme-toggle,
+#quarto-header .navbar #quarto-search {
+  color: var(--obs-sand);
+}
+
+#quarto-header .navbar .nav-link:hover,
+#quarto-header .navbar .nav-link:focus-visible,
+#quarto-header .navbar .nav-link.active {
+  color: #fff;
+}
+
+.nav-card h3 a,
+#TOC .nav-link.active {
+  color: var(--obs-accent);
+}
+
+.callout.callout-style-default.callout-note {
+  border-left-color: var(--obs-turquoise);
+}
+
+.callout.callout-style-default.callout-warning {
+  border-left-color: var(--obs-amber);
+}
+
+.callout.callout-style-default.callout-important {
+  border-left-color: var(--obs-red);
+}
+
+.btn-primary,
+.obs-toolbar .btn-outline-primary,
+.obs-cost-tool .btn-outline-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--obs-teal);
+  --bs-btn-border-color: var(--obs-teal);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--obs-ink);
+  --bs-btn-hover-border-color: var(--obs-ink);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--obs-ink);
+  --bs-btn-active-border-color: var(--obs-ink);
+  --bs-btn-focus-shadow-rgb: 10, 147, 150;
 }
 
 /* Tarjetas de indicadores clave (KPI) */
@@ -230,12 +301,12 @@ body.quarto-dark .obs-cost-table {
 /* Ajustes para Leaflet y Plotly en modo oscuro */
 [data-bs-theme="dark"] .leaflet-container,
 body.quarto-dark .leaflet-container {
-  background: #1b2128;
+  background: var(--obs-ink);
 }
 
 .leaflet-legend-obs {
   background: rgba(255, 255, 255, 0.92);
-  color: #1f2933;
+  color: var(--obs-ink);
   padding: 8px 10px;
   border-radius: 6px;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
