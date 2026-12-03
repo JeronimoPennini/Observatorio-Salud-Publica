@@ -158,12 +158,12 @@ div(
     )
   ),
   div(
-    class = "obs-control-group",
-    tags$label(`for` = "sel-anio-mapa", "Evolución temporal"),
+    class = "obs-control-group obs-timeline-control",
     div(
       class = "obs-timeline",
       div(
         class = "obs-timeline-controls",
+        tags$label(`for` = "sel-anio-mapa", "Evolución temporal"),
         tags$button(
           id = "btn-play-mapa", type = "button", class = "btn btn-primary",
           `aria-label` = "Reproducir evolución temporal", "▶ Reproducir"

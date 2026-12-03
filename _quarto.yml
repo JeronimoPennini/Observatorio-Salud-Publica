@@ -4,6 +4,7 @@ project:
   resources:
     - data/manual/remediar_botiquines_jurisdiccion_2022.csv
     - data/processed/daly_argentina_oms.csv
+    - assets/CV-Jeronimo-Pennini.pdf
   render:
     - "*.qmd"
     - "mortalidad/*.qmd"
@@ -57,14 +58,17 @@ website:
       - icon: linkedin
         href: https://www.linkedin.com/in/jeronimo-pennini/
         aria-label: "Mi LinkedIn"
+      - text: "Mi CV"
+        href: assets/CV-Jeronimo-Pennini.pdf
+        target: _blank
       - icon: github
         href: https://github.com/JeronimoPennini/Observatorio-Salud-Publica
         aria-label: "Repositorio en GitHub"
   page-footer:
-    center: |
+    left: |
       Página desarrollada por Jerónimo Pennini (Epidemiólogo).<br>
-      Herramientas utilizadas: RStudio, Quarto, Github y Antigravity.<br>
-      Fuentes: DEIS (Ministerio de Salud de la Nación), INDEC, geoAr, entre otras fuentes de acceso público
+      Herramientas utilizadas: RStudio, Quarto, Github y Antigravity.
+    right: "Fuentes: DEIS (Ministerio de Salud de la Nación), INDEC, geoAr, entre otras fuentes de acceso público"
 
 format:
   html:
