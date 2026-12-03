@@ -7,6 +7,7 @@ toc: true
 ```{r setup}
 library(data.table)
 library(ggplot2)
+source("../R/utils.R")
 source("../R/site_helpers.R")
 tasas <- cargar_tasas_mortalidad()[cod_causa == "total"]
 nacional <- tasas[cod_prov == "00" & sexo == "Ambos sexos"][order(anio)]
@@ -74,7 +75,7 @@ Los datos 2010–2021 usan proyecciones previas al Censo 2022; los de 2022–202
 
 ## El exceso estimado en 2020–2021 depende del escenario de referencia
 
-Se ajustó una tendencia lineal de tasas por los cinco grupos etarios disponibles para 2015–2019 y se proyectaron defunciones esperadas sobre la población observada. El exceso respecto de esa referencia suma `r fmt_entero(sum(exceso$`Exceso estimado`))` defunciones en 2020–2021.
+Se ajustó una tendencia lineal de tasas por los cinco grupos etarios disponibles para 2015–2019 y se proyectaron defunciones esperadas sobre la población observada. El exceso respecto de esa referencia suma `r fmt_entero(sum(exceso[["Exceso estimado"]]))` defunciones en 2020–2021.
 
 ```{r tabla-exceso}
 exceso[, `:=`(Observadas = fmt_entero(Observadas), Esperadas = fmt_entero(Esperadas), `Exceso estimado` = fmt_entero(`Exceso estimado`))]
