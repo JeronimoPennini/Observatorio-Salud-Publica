@@ -159,16 +159,27 @@ div(
   ),
   div(
     class = "obs-control-group",
-    tags$label(`for` = "sel-anio-mapa", "Año"),
-    tags$select(
-      id = "sel-anio-mapa",
-      lapply(anios_disp, function(a) {
-        tags$option(
-          value = as.character(a),
-          selected = if (a == anio_defecto) "selected" else NULL,
-          as.character(a)
-        )
-      })
+    tags$label(`for` = "sel-anio-mapa", "Evolución temporal"),
+    div(
+      class = "obs-timeline",
+      div(
+        class = "obs-timeline-controls",
+        tags$button(
+          id = "btn-play-mapa", type = "button", class = "btn btn-primary",
+          `aria-label` = "Reproducir evolución temporal", "▶ Reproducir"
+        ),
+        tags$output(id = "anio-actual-mapa", `for` = "sel-anio-mapa", anio_defecto)
+      ),
+      tags$input(
+        id = "sel-anio-mapa", type = "range",
+        min = min(anios_disp), max = max(anios_disp), step = 1,
+        value = anio_defecto, class = "obs-year-slider",
+        `aria-label` = "Año de mortalidad"
+      ),
+      div(
+        class = "obs-timeline-labels",
+        tags$span(min(anios_disp)), tags$span(max(anios_disp))
+      )
     )
   )
 )
@@ -349,6 +360,48 @@ function(el, x, data) {
 
   var groupSelect = document.getElementById('sel-causa-mapa');
   var categorySelect = document.getElementById('sel-subcausa-mapa');
+  var yearSlider = document.getElementById('sel-anio-mapa');
+  var yearOutput = document.getElementById('anio-actual-mapa');
+  var playButton = document.getElementById('btn-play-mapa');
+  var animationTimer = null;
+
+  function detenerAnimacion() {
+    if (animationTimer) window.clearInterval(animationTimer);
+    animationTimer = null;
+    playButton.textContent = '▶ Reproducir';
+    playButton.setAttribute('aria-label', 'Reproducir evolución temporal');
+  }
+
+  if (yearSlider && yearOutput) {
+    yearSlider.addEventListener('input', function() {
+      yearOutput.textContent = yearSlider.value;
+      actualizarMapa();
+    });
+  }
+
+  if (playButton && yearSlider) {
+    playButton.addEventListener('click', function() {
+      if (animationTimer) {
+        detenerAnimacion();
+        return;
+      }
+      if (Number(yearSlider.value) >= Number(yearSlider.max)) yearSlider.value = yearSlider.min;
+      playButton.textContent = '❚❚ Pausar';
+      playButton.setAttribute('aria-label', 'Pausar evolución temporal');
+      yearOutput.textContent = yearSlider.value;
+      actualizarMapa();
+      animationTimer = window.setInterval(function() {
+        var siguiente = Number(yearSlider.value) + Number(yearSlider.step || 1);
+        if (siguiente > Number(yearSlider.max)) {
+          detenerAnimacion();
+          return;
+        }
+        yearSlider.value = siguiente;
+        yearOutput.textContent = yearSlider.value;
+        actualizarMapa();
+      }, 900);
+    });
+  }
 
   function actualizarCategorias() {
     var options = data.subgrupos[groupSelect.value] || [];
@@ -362,7 +415,7 @@ function(el, x, data) {
   }
 
   groupSelect.addEventListener('change', actualizarCategorias);
-  ['sel-subcausa-mapa', 'sel-sexo-mapa', 'sel-anio-mapa'].forEach(function(id) {
+  ['sel-subcausa-mapa', 'sel-sexo-mapa'].forEach(function(id) {
     var node = document.getElementById(id);
     if (node) node.addEventListener('change', actualizarMapa);
   });

@@ -16,6 +16,7 @@
   --obs-border: #bbd8cf;
   --obs-text-muted: #415b61;
   --obs-shadow: 0 2px 10px rgb(38 70 83 / 8%);
+  --obs-radius: 0.85rem;
 }
 
 [data-bs-theme="dark"],
@@ -32,6 +33,46 @@ body.quarto-dark {
 body {
   --bs-link-color: var(--obs-accent);
   --bs-link-hover-color: var(--obs-accent);
+  line-height: 1.68;
+  letter-spacing: 0.005em;
+}
+
+#quarto-content {
+  font-size: 1.02rem;
+}
+
+#quarto-content h1,
+#quarto-content h2,
+#quarto-content h3 {
+  color: var(--obs-ink);
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+[data-bs-theme="dark"] #quarto-content h1,
+[data-bs-theme="dark"] #quarto-content h2,
+[data-bs-theme="dark"] #quarto-content h3,
+body.quarto-dark #quarto-content h1,
+body.quarto-dark #quarto-content h2,
+body.quarto-dark #quarto-content h3 {
+  color: #e5f3ef;
+}
+
+#quarto-content h2 {
+  margin-top: 2.7rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--obs-border);
+}
+
+#title-block-header .quarto-title .title {
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+#title-block-header .quarto-title .subtitle {
+  color: var(--obs-text-muted);
+  max-width: 62rem;
+  line-height: 1.5;
 }
 
 body.quarto-dark {
@@ -46,6 +87,7 @@ body.quarto-dark {
   --bs-navbar-brand-hover-color: var(--obs-mint);
   background-color: var(--obs-teal);
   border-bottom: 3px solid var(--obs-turquoise);
+  box-shadow: 0 4px 18px rgb(18 42 51 / 12%);
 }
 
 #quarto-header .navbar .nav-link,
@@ -58,6 +100,21 @@ body.quarto-dark {
 #quarto-header .navbar .nav-link:focus-visible,
 #quarto-header .navbar .nav-link.active {
   color: #fff;
+}
+
+#quarto-header .navbar .nav-link,
+#quarto-header .navbar .navbar-brand {
+  font-weight: 600;
+}
+
+#quarto-header .navbar .nav-link {
+  border-radius: 0.45rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#quarto-header .navbar .nav-link:hover,
+#quarto-header .navbar .nav-link:focus-visible {
+  background-color: rgb(255 255 255 / 10%);
 }
 
 .nav-card h3 a,
@@ -134,8 +191,8 @@ body.quarto-dark {
   background: var(--obs-surface);
   border: 1px solid var(--obs-border);
   border-top: 4px solid var(--obs-accent);
-  border-radius: 0.5rem;
-  padding: 1rem 1.15rem;
+  border-radius: var(--obs-radius);
+  padding: 1.2rem 1.25rem;
   box-shadow: var(--obs-shadow);
   display: flex;
   flex-direction: column;
@@ -152,7 +209,7 @@ body.quarto-dark {
 }
 
 .kpi-value {
-  font-size: 1.75rem;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
   font-weight: 700;
   line-height: 1.15;
   color: var(--obs-accent);
@@ -176,14 +233,16 @@ body.quarto-dark {
 .nav-card {
   background: var(--obs-surface-alt);
   border: 1px solid var(--obs-border);
-  border-radius: 0.5rem;
-  padding: 1.1rem 1.2rem;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  border-radius: var(--obs-radius);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--obs-shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .nav-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: var(--obs-accent);
+  box-shadow: 0 8px 22px rgb(38 70 83 / 13%);
 }
 
 .nav-card h3 {
@@ -226,6 +285,43 @@ body.quarto-dark {
   font-size: 0.92rem;
 }
 
+.obs-timeline {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.2rem 0.1rem 0;
+}
+
+.obs-timeline-controls,
+.obs-timeline-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.obs-timeline-controls {
+  justify-content: flex-start;
+}
+
+.obs-timeline-controls output {
+  min-width: 4.4rem;
+  color: var(--obs-accent);
+  font-size: 1.35rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.obs-year-slider {
+  width: 100%;
+  accent-color: var(--obs-turquoise);
+  cursor: pointer;
+}
+
+.obs-timeline-labels {
+  color: var(--obs-text-muted);
+  font-size: 0.78rem;
+}
+
 /* Barra resumen contextual debajo de controles */
 .obs-summary-strip {
   display: flex;
@@ -243,9 +339,39 @@ body.quarto-dark {
 .obs-widget-box {
   background: var(--obs-surface);
   border: 1px solid var(--obs-border);
-  border-radius: 0.5rem;
+  border-radius: var(--obs-radius);
   padding: 0.65rem;
   box-shadow: var(--obs-shadow);
+}
+
+/* Firma global y fuentes al pie de cada página */
+#quarto-footer {
+  margin-top: 3.5rem;
+  background: var(--obs-surface-alt);
+  border-top: 3px solid var(--obs-turquoise);
+}
+
+#quarto-footer .nav-footer {
+  justify-content: center;
+  text-align: center;
+  color: var(--obs-text-muted);
+  line-height: 1.7;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+#quarto-footer .nav-footer a {
+  color: var(--obs-accent);
+}
+
+::selection {
+  color: var(--obs-ink);
+  background: var(--obs-mint);
+}
+
+:focus-visible {
+  outline: 3px solid var(--obs-amber);
+  outline-offset: 3px;
 }
 
 .obs-heatmap-scroll {

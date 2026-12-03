@@ -54,12 +54,17 @@ website:
           - text: "Distribución de botiquines y tratamientos (2022)"
             href: remediar/distribucion.qmd
     right:
+      - icon: linkedin
+        href: https://www.linkedin.com/in/jeronimo-pennini/
+        aria-label: "Mi LinkedIn"
       - icon: github
         href: https://github.com/JeronimoPennini/Observatorio-Salud-Publica
         aria-label: "Repositorio en GitHub"
   page-footer:
-    left: "Observatorio de Salud Pública – Argentina"
-    right: "Fuentes: DEIS (Ministerio de Salud de la Nación), INDEC, geoAr"
+    center: |
+      Página desarrollada por Jerónimo Pennini (Epidemiólogo).<br>
+      Herramientas utilizadas: RStudio, Quarto, Github y Antigravity.<br>
+      Fuentes: DEIS (Ministerio de Salud de la Nación), INDEC, geoAr, entre otras fuentes de acceso público
 
 format:
   html:
