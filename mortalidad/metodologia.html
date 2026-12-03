@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Metodología y validación – Observatorio de Salud Pública</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-078b1a7e4c03c8fac7886304e7163184.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ad35117cbcc312011df8e9afd4660f0c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-078b1a7e4c03c8fac7886304e7163184.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="../site_libs/core-js-2.5.3/shim.min.js"></script>
+<script src="../site_libs/react-18.2.0/react.min.js"></script>
+<script src="../site_libs/react-18.2.0/react-dom.min.js"></script>
+<script src="../site_libs/reactwidget-2.0.0/react-tools.js"></script>
+<link href="../site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="../site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+<script src="../site_libs/reactable-binding-0.4.5/reactable.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Observatorio de Salud Pública</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-mortalidad" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Mortalidad</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-mortalidad">    
+        <li>
+    <a class="dropdown-item" href="../mortalidad/mapa.html">
+ <span class="dropdown-text">Mapa provincial</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../mortalidad/tendencias.html">
+ <span class="dropdown-text">Tendencias 2010–2024</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../mortalidad/tablas.html">
+ <span class="dropdown-text">Tablas y descarga</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../mortalidad/metodologia.html">
+ <span class="dropdown-text">Metodología y validación</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-medicamentos-esenciales" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Medicamentos esenciales</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-medicamentos-esenciales">    
+        <li>
+    <a class="dropdown-item" href="../remediar/index.html">
+ <span class="dropdown-text">Resumen del monitor</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../remediar/listado.html">
+ <span class="dropdown-text">Qué salió y para qué sirve (2021 vs.&nbsp;2026)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../remediar/exposicion.html">
+ <span class="dropdown-text">Población expuesta por provincia</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/JeronimoPennini/Observatorio-Salud-Publica"> <i class="bi bi-github" role="img" aria-label="Repositorio en GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#fuentes-de-datos" id="toc-fuentes-de-datos" class="nav-link active" data-scroll-target="#fuentes-de-datos">1. Fuentes de datos</a></li>
+  <li><a href="#grupos-de-causas-cie-10" id="toc-grupos-de-causas-cie-10" class="nav-link" data-scroll-target="#grupos-de-causas-cie-10">2. Grupos de causas CIE-10</a></li>
+  <li><a href="#fórmulas-tasa-bruta-estandarización-directa-e-ic-95" id="toc-fórmulas-tasa-bruta-estandarización-directa-e-ic-95" class="nav-link" data-scroll-target="#fórmulas-tasa-bruta-estandarización-directa-e-ic-95">3. Fórmulas: tasa bruta, estandarización directa e IC 95%</a>
+  <ul class="collapse">
+  <li><a href="#tasa-bruta-de-mortalidad" id="toc-tasa-bruta-de-mortalidad" class="nav-link" data-scroll-target="#tasa-bruta-de-mortalidad">Tasa bruta de mortalidad</a></li>
+  <li><a href="#tasa-ajustada-por-edad-método-directo-estándar-oms-20002025" id="toc-tasa-ajustada-por-edad-método-directo-estándar-oms-20002025" class="nav-link" data-scroll-target="#tasa-ajustada-por-edad-método-directo-estándar-oms-20002025">Tasa ajustada por edad (método directo, estándar OMS 2000–2025)</a></li>
+  <li><a href="#intervalos-de-confianza-del-95-fay-feuer-1997" id="toc-intervalos-de-confianza-del-95-fay-feuer-1997" class="nav-link" data-scroll-target="#intervalos-de-confianza-del-95-fay-feuer-1997">Intervalos de confianza del 95% (Fay &amp; Feuer, 1997)</a></li>
+  </ul></li>
+  <li><a href="#empalme-de-proyecciones-poblacionales-censo-2010-censo-2022" id="toc-empalme-de-proyecciones-poblacionales-censo-2010-censo-2022" class="nav-link" data-scroll-target="#empalme-de-proyecciones-poblacionales-censo-2010-censo-2022">4. Empalme de proyecciones poblacionales (Censo 2010 / Censo 2022)</a></li>
+  <li><a href="#registro-de-exclusiones-20102024" id="toc-registro-de-exclusiones-20102024" class="nav-link" data-scroll-target="#registro-de-exclusiones-20102024">5. Registro de exclusiones (<code>2010–2024</code>)</a></li>
+  <li><a href="#validación-nacional-contra-serie-histórica-deis-20052024" id="toc-validación-nacional-contra-serie-histórica-deis-20052024" class="nav-link" data-scroll-target="#validación-nacional-contra-serie-histórica-deis-20052024">6. Validación nacional contra serie histórica DEIS (<code>2005–2024</code>)</a></li>
+  <li><a href="#limitaciones-metodológicas" id="toc-limitaciones-metodológicas" class="nav-link" data-scroll-target="#limitaciones-metodológicas">7. Limitaciones metodológicas</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Metodología y validación</h1>
+<p class="subtitle lead">Fuentes oficiales, clasificación CIE-10, estandarización OMS, empalme censal y auditoría de datos</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="fuentes-de-datos" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes-de-datos">1. Fuentes de datos</h2>
+<ol type="1">
+<li><strong>Defunciones registradas (DEIS – Ministerio de Salud de la Nación):</strong>
+<ul>
+<li>Bases abiertas de defunciones ocurridas y registradas en la República Argentina (<code>datos.salud.gob.ar</code>): serie <code>2005–2022</code> y archivos anuales <code>2023</code> y <code>2024</code>, desagregadas por jurisdicción de residencia habitual, sexo, grupo etario en 5 tramos y código CIE-10 de 3 caracteres.</li>
+<li>Serie histórica oficial DEIS por jurisdicción (<code>1914–2024</code>), utilizada como patrón de contraste para verificar la consistencia exacta de los totales anuales nacionales.</li>
+</ul></li>
+<li><strong>Denominadores poblacionales (INDEC):</strong>
+<ul>
+<li>Período <code>2010–2021</code>: proyecciones provinciales por sexo y grupos quinquenales de edad <code>2010–2040</code> elaboradas sobre la base del <strong>Censo Nacional 2010</strong> (<code>c2_proyecciones_prov_2010_2040.xls</code>).</li>
+<li>Período <code>2022–2024</code>: proyecciones provinciales por sexo y grupos quinquenales de edad <code>2022–2040</code> elaboradas sobre la base del <strong>Censo Nacional 2022</strong> (<code>proyecciones_jurisdicciones_2022_2040_base.csv</code> y cuadro de validación <code>proyecciones_jurisdicciones_2022_2040_c1.xlsx</code>).</li>
+</ul></li>
+<li><strong>Cartografía provincial (<code>geoAr</code>):</strong>
+<ul>
+<li>Polígonos provinciales simplificados vinculados mediante el código censal INDEC de 2 dígitos (<code>cod_prov</code>) para las 24 jurisdicciones.</li>
+</ul></li>
+</ol>
+</section>
+<section id="grupos-de-causas-cie-10" class="level2">
+<h2 class="anchored" data-anchor-id="grupos-de-causas-cie-10">2. Grupos de causas CIE-10</h2>
+<p>Las defunciones se clasifican en 10 categorías. La categoría 1 (<code>Todas las causas</code>) abarca el universo total de códigos válidos (<code>A00–Y98</code>, incluyendo los códigos especiales <code>U</code>), mientras que las <strong>categorías 2 a 10 conforman una partición mutuamente excluyente y exhaustiva</strong> cuya suma iguala exactamente el total para cada año, jurisdicción, sexo y grupo etario.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-f7065816ac09c9d99c1d" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-f7065816ac09c9d99c1d">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"orden":[1,2,3,4,5,6,7,8,9,10],"cod_causa":["total","circulatorias","tumores_malignos","respiratorias","infecciosas","externas","diabetes","covid19","mal_definidas","resto"],"grupo_causa":["Todas las causas","Enfermedades del sistema circulatorio","Tumores malignos","Enfermedades del sistema respiratorio","Enfermedades infecciosas y parasitarias","Causas externas","Diabetes mellitus","COVID-19","Causas mal definidas","Resto de causas"],"rango_cie10":["A00-Y98 (incluye códigos U)","I00-I99","C00-C97","J00-J99","A00-B99","V01-Y98","E10-E14","U07.1, U07.2, U10.9 (excluye U12)","R00-R99","Resto de códigos CIE-10 válidos"]},"columns":[{"id":"orden","name":"#","type":"numeric","width":50,"align":"center"},{"id":"cod_causa","name":"Identificador","type":"character","width":150},{"id":"grupo_causa","name":"Grupo de causas","type":"character","minWidth":240},{"id":"rango_cie10","name":"Códigos CIE-10 incluidos","type":"character","minWidth":220}],"pagination":false,"striped":true,"compact":true,"dataKey":"bff811fda5eb18bfaffdf2c78899c867"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Nota sobre COVID-19 (<code>U07.1</code>, <code>U07.2</code>, <code>U10.9</code>):</strong> En los archivos abiertos de DEIS los códigos se publican truncados a 3 caracteres, por lo que <code>COVID-19</code> agrupa <code>U07</code> y <code>U10</code>. Se excluye explícitamente el código <code>U12</code> (eventos adversos atribuidos a vacunas contra la COVID-19), que se asigna a <code>Resto de causas</code>.</p>
+</blockquote>
+</section>
+<section id="fórmulas-tasa-bruta-estandarización-directa-e-ic-95" class="level2">
+<h2 class="anchored" data-anchor-id="fórmulas-tasa-bruta-estandarización-directa-e-ic-95">3. Fórmulas: tasa bruta, estandarización directa e IC 95%</h2>
+<section id="tasa-bruta-de-mortalidad" class="level3">
+<h3 class="anchored" data-anchor-id="tasa-bruta-de-mortalidad">Tasa bruta de mortalidad</h3>
+<p>Para la jurisdicción <span class="math inline">\(j\)</span> en el año <span class="math inline">\(t\)</span>, la tasa bruta de mortalidad por <code>100.000</code> habitantes se define como el cociente entre el total de defunciones observadas en los 5 grupos etarios válidos y la población total proyectada:</p>
+<p><span class="math display">\[
+TB_{j,t} = \frac{\sum_{a=1}^{5} d_{j,t,a}}{\sum_{a=1}^{5} P_{j,t,a}} \times 100.000
+\]</span></p>
+</section>
+<section id="tasa-ajustada-por-edad-método-directo-estándar-oms-20002025" class="level3">
+<h3 class="anchored" data-anchor-id="tasa-ajustada-por-edad-método-directo-estándar-oms-20002025">Tasa ajustada por edad (método directo, estándar OMS 2000–2025)</h3>
+<p>Para eliminar el efecto de las diferencias en la estructura etaria entre provincias y a lo largo del tiempo, se calcula la tasa ajustada por el método directo utilizando los pesos de la <strong>población estándar mundial de la OMS 2000–2025</strong> (Ahmad et al., 2001):</p>
+<p><span class="math display">\[
+TA_{j,t} = \left( \sum_{a=1}^{5} w_a \cdot \frac{d_{j,t,a}}{P_{j,t,a}} \right) \times 100.000, \qquad \sum_{a=1}^{5} w_a = 1
+\]</span></p>
+<p>Dado que los registros abiertos de DEIS agrupan la edad en <strong>5 tramos</strong> (<code>0–14</code>, <code>15–34</code>, <code>35–54</code>, <code>55–74</code> y <code>75 y más</code>), tanto las proyecciones quinquenales del INDEC como los 21 tramos quinquenales publicados por Ahmad et al.&nbsp;(2001) —cuya suma nominal es 100,035% antes de normalizar a <code>1</code>— se agregaron a esos mismos 5 grupos etarios:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-5ce283090e1233c9af82" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-5ce283090e1233c9af82">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"grupo_edad_5":["01. 0 a 14","02. 15 a 34","03. 35 a 54","04. 55 a 74","05. 75 y más"],"tramos_quinquenales":["0-4, 5-9, 10-14","15-19, 20-24, 25-29, 30-34","35-39, 40-44, 45-49, 50-54","55-59, 60-64, 65-69, 70-74","75-79, 80-84, 85-89, 90-94, 95-99, 100 y más"],"pct_original":[26.15,32.23,25.15,13.44,3.065],"peso_oms":[0.261408507022542,0.322187234467936,0.251412005797971,0.13435297645824,0.0306392762533113]},"columns":[{"id":"grupo_edad_5","name":"Grupo etario DEIS","type":"character","minWidth":140},{"id":"tramos_quinquenales","name":"Grupos quinquenales agregados","type":"character","minWidth":240},{"id":"pct_original","name":"Suma % OMS (Ahmad et al.)","type":"numeric","format":{"cell":{"suffix":"%","digits":3,"locales":"es-AR"},"aggregated":{"suffix":"%","digits":3,"locales":"es-AR"}},"align":"right"},{"id":"peso_oms","name":"Peso normalizado (w_a)","type":"numeric","format":{"cell":{"digits":6,"locales":"es-AR"},"aggregated":{"digits":6,"locales":"es-AR"}},"align":"right"}],"pagination":false,"striped":true,"compact":true,"dataKey":"857ee5046262fbf26616a504c533c07f"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p><strong>Alternativa metodológica documentada:</strong> si se dispusiera de los microdatos completos de DEIS con edad desagregada en grupos quinquenales (<code>0–4</code>, <code>5–9</code>, …, <code>100 y más</code>), el ajuste directo podría aplicarse sobre los 21 estratos originales de Ahmad et al.&nbsp;(2001). Agrupar en 5 tramos amplios puede dejar heterogeneidad residual dentro de intervalos largos (particularmente en <code>55–74</code> y <code>75 y más</code>), pero preserva la comparabilidad interna entre jurisdicciones y años al aplicar exactamente los mismos ponderadores en toda la serie.</p>
+</section>
+<section id="intervalos-de-confianza-del-95-fay-feuer-1997" class="level3">
+<h3 class="anchored" data-anchor-id="intervalos-de-confianza-del-95-fay-feuer-1997">Intervalos de confianza del 95% (Fay &amp; Feuer, 1997)</h3>
+<p>Los intervalos de confianza del 95% de las tasas ajustadas se calculan mediante el método exacto basado en la <strong>distribución Gamma</strong> (Fay &amp; Feuer, 1997), adecuado incluso en jurisdicciones pequeñas o causas poco frecuentes con conteos bajos. Sea:</p>
+<p><span class="math display">\[
+y = \sum_{a=1}^{5} w_a \frac{d_a}{P_a}, \qquad
+v = \sum_{a=1}^{5} w_a^2 \frac{d_a}{P_a^2}, \qquad
+w_{\max} = \max_{a \in \{1,\dots,5\}} \left(\frac{w_a}{P_a}\right)
+\]</span></p>
+<p>Cuando <span class="math inline">\(D = \sum_{a=1}^{5} d_a &gt; 0\)</span>:</p>
+<p><span class="math display">\[
+IC_{\text{inf}} = Q_{\Gamma}\!\left(0{,}025;\; \text{forma} = \frac{y^2}{v},\; \text{escala} = \frac{v}{y}\right) \times 100.000
+\]</span></p>
+<p><span class="math display">\[
+IC_{\text{sup}} = Q_{\Gamma}\!\left(0{,}975;\; \text{forma} = \frac{(y + w_{\max})^2}{v + w_{\max}^2},\; \text{escala} = \frac{v + w_{\max}^2}{y + w_{\max}}\right) \times 100.000
+\]</span></p>
+<p>Cuando <span class="math inline">\(D = 0\)</span>, se toma <span class="math inline">\(IC_{\text{inf}} = 0\)</span> y <span class="math inline">\(IC_{\text{sup}} = Q_{\Gamma}(0{,}975;\; \text{forma} = 1,\; \text{escala} = w_{\max}) \times 100.000\)</span>.</p>
+</section>
+</section>
+<section id="empalme-de-proyecciones-poblacionales-censo-2010-censo-2022" class="level2">
+<h2 class="anchored" data-anchor-id="empalme-de-proyecciones-poblacionales-censo-2010-censo-2022">4. Empalme de proyecciones poblacionales (Censo 2010 / Censo 2022)</h2>
+<p>La serie <code>2010–2024</code> empalma dos fuentes oficiales de denominadores del INDEC:</p>
+<ul>
+<li><strong>2010–2021:</strong> proyecciones provinciales base <strong>Censo 2010</strong>.</li>
+<li><strong>2022–2024:</strong> proyecciones provinciales base <strong>Censo 2022</strong>.</li>
+</ul>
+<p>Durante la validación del archivo abierto <code>proyecciones_jurisdicciones_2022_2040_base.csv</code> se verificó que la codificación de <code>Sexo</code> está invertida respecto de DEIS (<code>Sexo == 1</code> corresponde a Mujeres y <code>Sexo == 2</code> a Varones). Esta asignación se contrastó explícitamente contra el Cuadro 1.1 oficial (<code>proyecciones_jurisdicciones_2022_2040_c1.xlsx</code>) antes del cálculo de tasas.</p>
+<p>Al comparar el último año con denominador base Censo 2010 (<code>2021</code>: 45.808.747 habitantes) frente al primer año con denominador base Censo 2022 (<code>2022</code>: 46.135.579 habitantes), el cambio neto en la población nacional proyectada es de 326.832 habitantes (0,71%). Este empalme puede introducir una discontinuidad leve en las tasas entre 2021 y 2022 atribuible al cambio de base censal y no únicamente a la dinámica demográfica o epidemiológica.</p>
+</section>
+<section id="registro-de-exclusiones-20102024" class="level2">
+<h2 class="anchored" data-anchor-id="registro-de-exclusiones-20102024">5. Registro de exclusiones (<code>2010–2024</code>)</h2>
+<p>Para garantizar el cierre contable exacto entre la suma de las 24 provincias y el Total del país (<code>"00"</code>), y entre <code>Varones + Mujeres = Ambos sexos</code>, se excluyen del cálculo de tasas los registros con:</p>
+<ol type="1">
+<li><strong>Jurisdicción desconocida o en el exterior:</strong> códigos <code>98</code> (exterior) y <code>99</code> (sin especificar).</li>
+<li><strong>Edad sin especificar:</strong> grupo <code>99. Sin especificar</code>.</li>
+<li><strong>Sexo indeterminado o desconocido:</strong> códigos <code>sexo_id</code> <code>3</code> y <code>9</code>.</li>
+</ol>
+<p>En todo el período <code>2010–2024</code> se observaron 5.255.540 defunciones totales en DEIS, de las cuales 5.208.784 integran el cálculo de tasas y 46.756 fueron excluidas (0,890% del total). El porcentaje anual de exclusión osciló entre 0,529% (2013) y 1,813% (2020).</p>
+<p>En la tabla siguiente, las columnas <strong>marginales</strong> contabilizan cada condición por separado (pueden superponerse en un mismo registro), mientras que las columnas <strong>secuenciales</strong> aplican el orden <code>jurisdicción → edad → sexo</code> sin doble conteo de modo que: <code>Total observado − Excl. jurisdicción − Excl. edad − Excl. sexo = Defunciones válidas</code>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-b58aa0bfe32bb679ef67" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-b58aa0bfe32bb679ef67">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"anio":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"total_observado":[318602,319059,319539,326197,325539,333407,352992,341688,336823,341728,376219,436799,397115,353428,376405],"marg_prov_98_exterior":[641,249,250,272,304,394,1105,547,191,293,171,149,273,142,255],"marg_prov_99_sin_info":[606,1003,589,533,596,653,765,511,1125,1040,1218,1090,1187,1352,1742],"marg_edad_sin_esp":[901,774,896,703,601,1709,1790,1940,1904,2010,2932,1755,999,1424,1417],"marg_sexo_indet_desc":[321,271,491,400,337,183,245,736,465,1200,3170,2768,26,55,56],"excl_prov_desconocida":[1247,1252,839,805,900,1047,1870,1058,1316,1333,1389,1239,1460,1494,1997],"excl_edad_desconocida":[869,743,860,674,568,1635,1621,1823,1682,1783,2677,1334,715,862,736],"excl_sexo_desconocido":[214,187,293,247,255,97,211,641,400,1129,2756,2429,24,19,26],"defunciones_validas":[316272,316877,317547,324471,323816,330628,349290,338166,333425,337483,369397,431797,394916,351053,373646],"pct_excluidas":[0.731,0.684,0.623,0.529,0.529,0.834,1.049,1.031,1.009,1.242,1.813,1.145,0.554,0.672,0.733]},"columns":[{"id":"anio","name":"Año","type":"numeric","minWidth":65,"align":"center"},{"id":"total_observado","name":"Total DEIS","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"marg_prov_98_exterior","name":"Marg. exterior (98)","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"marg_prov_99_sin_info","name":"Marg. prov. 99","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"marg_edad_sin_esp","name":"Marg. edad s/e","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"marg_sexo_indet_desc","name":"Marg. sexo 3/9","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"excl_prov_desconocida","name":"Excl. seq. prov.","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"excl_edad_desconocida","name":"Excl. seq. edad","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"excl_sexo_desconocido","name":"Excl. seq. sexo","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"defunciones_validas","name":"Válidas tasas","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right","style":{"fontWeight":"600"}},{"id":"pct_excluidas","name":"% excluidas","type":"numeric","format":{"cell":{"suffix":"%","digits":3,"locales":"es-AR"},"aggregated":{"suffix":"%","digits":3,"locales":"es-AR"}},"align":"right"}],"pagination":false,"highlight":true,"striped":true,"compact":true,"dataKey":"779c20a2d732fbee85106fc44cc2210a"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="obs-source-note">
+<strong>Fuente: </strong>DEIS (Ministerio de Salud de la Nación), archivo procesado defunciones_excluidas.csv. <span>Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026.</span>
+</div>
+</section>
+<section id="validación-nacional-contra-serie-histórica-deis-20052024" class="level2">
+<h2 class="anchored" data-anchor-id="validación-nacional-contra-serie-histórica-deis-20052024">6. Validación nacional contra serie histórica DEIS (<code>2005–2024</code>)</h2>
+<p>Se contrastó la suma anual de defunciones de los archivos abiertos CSV de DEIS contra la serie histórica oficial (<code>1914–2024</code>). En los 20 años validados (2005–2024), la diferencia máxima absoluta observada fue de <strong>0</strong> defunciones.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-32e69ec03977afcf76e3" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-32e69ec03977afcf76e3">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"anio":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"csv_abierto_nacional":[293529,292313,315852,302133,304525,318602,319059,319539,326197,325539,333407,352992,341688,336823,341728,376219,436799,397115,353428,376405],"deis_anuario_nacional":[293529,292313,315852,302133,304525,318602,319059,319539,326197,325539,333407,352992,341688,336823,341728,376219,436799,397115,353428,376405],"diferencia":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"defunciones_validas_tasas":["NA","NA","NA","NA","NA",316272,316877,317547,324471,323816,330628,349290,338166,333425,337483,369397,431797,394916,351053,373646],"pct_excluidas":["NA","NA","NA","NA","NA",0.731,0.684,0.623,0.529,0.529,0.834,1.049,1.031,1.009,1.242,1.813,1.145,0.554,0.672,0.733]},"columns":[{"id":"anio","name":"Año","type":"numeric","minWidth":70,"align":"center"},{"id":"csv_abierto_nacional","name":"Suma CSV abiertos DEIS","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"deis_anuario_nacional","name":"Serie histórica DEIS","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"diferencia","name":"Diferencia","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"align":"right"},{"id":"defunciones_validas_tasas","name":"Válidas en tasas (2010–2024)","type":"numeric","format":{"cell":{"separators":true,"locales":"es-AR"},"aggregated":{"separators":true,"locales":"es-AR"}},"na":"—","align":"right"},{"id":"pct_excluidas","name":"% excluidas","type":"numeric","format":{"cell":{"suffix":"%","digits":3,"locales":"es-AR"},"aggregated":{"suffix":"%","digits":3,"locales":"es-AR"}},"na":"—","align":"right"}],"pagination":false,"highlight":true,"striped":true,"compact":true,"dataKey":"1e0b436ddb01976171b06d7e73a69a6b"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="obs-source-note">
+<strong>Fuente: </strong>DEIS (Ministerio de Salud de la Nación), archivo procesado validacion_nacional_deis.csv. <span>Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026.</span>
+</div>
+</section>
+<section id="limitaciones-metodológicas" class="level2">
+<h2 class="anchored" data-anchor-id="limitaciones-metodológicas">7. Limitaciones metodológicas</h2>
+<ul>
+<li><strong>Calidad diferencial de certificación por causa:</strong> la proporción de defunciones asignadas a <strong>Causas mal definidas (<code>R00–R99</code>)</strong> varía entre jurisdicciones y años, lo que puede subestimar las tasas de causas específicas en provincias con mayor peso de códigos poco especificados.</li>
+<li><strong>Agregación etaria en 5 tramos:</strong> el uso de 5 grupos etarios condicionado por los CSV abiertos de DEIS puede dejar variación etaria residual dentro de estratos amplios (en especial en <code>75 y más</code>) frente a una estandarización en 21 grupos quinquenales.</li>
+<li><strong>Empalme de bases censales en 2021–2022:</strong> el cambio de denominadores entre proyecciones base Censo 2010 (<code>2010–2021</code>) y base Censo 2022 (<code>2022–2024</code>) introduce un ajuste de nivel poblacional independiente de la mortalidad observada.</li>
+<li><strong>Criterio de residencia:</strong> las tasas se construyen por <strong>jurisdicción de residencia habitual</strong> del fallecido (excluyendo residentes en el exterior y sin especificar) y no por jurisdicción de ocurrencia del fallecimiento.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Observatorio de Salud Pública – Argentina</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Fuentes: DEIS (Ministerio de Salud de la Nación), INDEC, geoAr</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

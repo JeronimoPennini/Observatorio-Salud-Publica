@@ -1,0 +1,184 @@
+[
+  {
+    "objectID": "remediar/listado.html",
+    "href": "remediar/listado.html",
+    "title": "Qué salió y para qué sirve (2021 vs. 2026)",
+    "section": "",
+    "text": "NotaAlcance metodológico (exposición y línea de base)\n\n\n\nEste módulo describe qué medicamentos e indicaciones integraron o dejaron de integrar el listado nacional de referencia del Programa Remediar entre la Resolución MS 3424/2021 y la Resolución MS 1447/2026. Muestra exposición potencial al cambio normativo y funciona como línea de base, no mide impacto clínico ni resultados en salud ni reemplaza las compras propias que realicen las jurisdicciones provinciales."
+  },
+  {
+    "objectID": "remediar/listado.html#indicadores-comparativos",
+    "href": "remediar/listado.html#indicadores-comparativos",
+    "title": "Qué salió y para qué sirve (2021 vs. 2026)",
+    "section": "Indicadores comparativos",
+    "text": "Indicadores comparativos\n\n\n\n\nListado 2021 (Res. 3424/2021)\n128\nPresentaciones farmacéuticas en 101 códigos ATC distintos.\n\n\nListado 2026 (Res. 1447/2026)\n6\nPrincipios activos (DCI) sin forma farmacéutica ni concentración en el anexo.\n\n\nPermanencia y reemplazos\n3 / 3\n3 códigos ATC permanecen (Aspirina, HCTZ, Rosuvastatina) y 3 son reemplazos cardiovasculares.\n\n\nGrupos ATC cubiertos\n12 → 2\nSe excluyen 98 códigos ATC de 2021 en 10 grupos anatómicos completos.\n\n\n\n\n\nFuente: Anexos oficiales del Boletín Oficial de la República Argentina: Res. MS 3424/2021 (IF-2021-71437038-APN-DNMYTS#MS) y Res. MS 1447/2026 (IF-2026-74566510-APN-DNMYTS#MS). Clasificación WHOCC ATC/DDD. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "remediar/listado.html#distribución-por-grupo-terapéutico-atc-nivel-1",
+    "href": "remediar/listado.html#distribución-por-grupo-terapéutico-atc-nivel-1",
+    "title": "Qué salió y para qué sirve (2021 vs. 2026)",
+    "section": "Distribución por grupo terapéutico (ATC nivel 1)",
+    "text": "Distribución por grupo terapéutico (ATC nivel 1)\n\n\n\n\n\n\n\n\n\nFuente: Anexos oficiales BORA: Res. MS 3424/2021 (128 presentaciones) y Res. MS 1447/2026 (6 principios activos DCI). Clasificación WHOCC ATC. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "remediar/listado.html#tabla-interactiva-y-descarga-134-registros",
+    "href": "remediar/listado.html#tabla-interactiva-y-descarga-134-registros",
+    "title": "Qué salió y para qué sirve (2021 vs. 2026)",
+    "section": "Tabla interactiva y descarga (134 registros)",
+    "text": "Tabla interactiva y descarga (134 registros)\n\n\n\n\n\nResolución\n\n\n\n\n\n\n\n\nGrupo ATC\n\n\n\n\n\n\n\n\nEstado comparativo\n\n\n\n\n\n\n\n\nProblema de salud\n\n\n\n\n\n\n\n\n\n\nLos códigos ATC de 4 caracteres corresponden a ítems donde el anexo agrupa sales o no especifica sal/dosis.\nDescargar CSV (selección actual)\n\n\n\n\n\n\n\n\n\n\nFuente: Resoluciones MS 3424/2021 y 1447/2026 (Boletín Oficial). Notas ATC: A12AA (calcio citrato/carbonato), B03AD/B03AA (sales de hierro), G03AA (noretisterona+estradiol inyectable), A11JA (vitaminas A+C+D), A07CA (SRO), A11CC (vitamina D sin especificar D2/D3); Aspirina 2026 asignada a B01AC06 por el objeto cardiovascular de la Res. 1447/2026. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "remediar/exposicion.html",
+    "href": "remediar/exposicion.html",
+    "title": "Población expuesta por provincia",
+    "section": "",
+    "text": "NotaAlcance y fuentes utilizadas (Módulo 2)\n\n\n\n\nCobertura pública exclusiva por provincia (universo completo): Censo Nacional 2022 (INDEC, Resultados definitivos). Se informa tanto el criterio estricto \"Solo sistema público\" (sin obra social, prepaga ni plan estatal: 35,77%) como el criterio ampliado \"Sin obra social ni prepaga\" (sumando programas/planes estatales como Sumar/Incluir Salud: 39,09%).\nValidación temporal con EPH (2026 (1° sem.)): la Encuesta Permanente de Hogares del INDEC cubre únicamente 31 aglomerados urbanos (no incluye población rural ni localidades menores) y agrupa planes/seguros públicos dentro de \"Sólo sistema público\" (35,5% en 2026 (1° sem.)). Sirve para monitorear la tendencia reciente urbana, no para estimar totales provinciales rurales.\nPrevalencias provinciales (ENFR): se utiliza la 4ª Encuesta Nacional de Factores de Riesgo (ENFR 2018) (última edición definitiva publicada por INDEC y Ministerio de Salud; localidades de 5.000+ hab., población de 18+ años). Condiciones no disponibles: patologías con medicamentos excluidos en la Res. 1447/2026 que no tienen cuadros provinciales publicados en la 4ª ENFR 2018 (como asma/EPOC, hipotiroidismo, epilepsia, infecciones agudas, Chagas o tuberculosis) no se estiman ni se imputan, y quedan fuera del mapa.\nAnticoncepción / salud sexual y reproductiva: se cuantifica específicamente el universo de mujeres de 15 a 49 años con cobertura pública exclusiva del Censo 2022 por jurisdicción."
+  },
+  {
+    "objectID": "remediar/exposicion.html#indicadores-nacionales-de-exposición",
+    "href": "remediar/exposicion.html#indicadores-nacionales-de-exposición",
+    "title": "Población expuesta por provincia",
+    "section": "Indicadores nacionales de exposición",
+    "text": "Indicadores nacionales de exposición\n\n\n\n\nSolo sistema público (Censo 2022)\n35,8%\n16.317.432 personas sin obra social, prepaga ni plan estatal (39,1% sin OS/prepaga).\n\n\nEPH 31 aglomerados (2026 (1° sem.))\n35,5%\nSolo sistema público urbano (33,3% en 2022 (2° sem.)). Cobertura exclusivamente urbana.\n\n\nMujeres 15–49 años solo público (Censo 2022)\n41,2%\n4.953.824 mujeres en edad fértil expuestas en anticoncepción y SSR.\n\n\nPrevalencias 18+ (4ª ENFR 2018)\n12,7% DBT · 34,7% HTA\nAutorreporte nacional. Colesterol elevado: 28,9% · Tabaquismo: 22,2%.\n\n\n\n\n\nFuente: INDEC Censo 2022 (Cuadros 1 y 2 de Salud), INDEC EPH (1° semestre 2026) y 4ª ENFR 2018 (INDEC/MSAL). Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "remediar/exposicion.html#mapa-provincial-interactivo-de-exposición",
+    "href": "remediar/exposicion.html#mapa-provincial-interactivo-de-exposición",
+    "title": "Población expuesta por provincia",
+    "section": "Mapa provincial interactivo de exposición",
+    "text": "Mapa provincial interactivo de exposición\n\n\n\n\nIndicador territorial\n\nPoblación con solo sistema público (%)\nSin obra social ni prepaga (% incl. planes estatales)\nMujeres 15–49 años con solo sistema público (%) – SSR/anticoncepción\nPrevalencia de presión arterial elevada – autorreporte 18+ (%)\nPrevalencia de glucemia elevada / diabetes – autorreporte 18+ (%)\nPrevalencia de colesterol elevado – autorreporte 18+ (%)\nPrevalencia de consumo de cigarrillos 18+ (%)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFuente: INDEC Censo 2022 (Cuadros 1 y 2), 4ª ENFR 2018 (INDEC/MSAL) y polígonos geoAr. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "remediar/exposicion.html#validación-temporal-urbana-encuesta-permanente-de-hogares-2s-2016-1s-2026",
+    "href": "remediar/exposicion.html#validación-temporal-urbana-encuesta-permanente-de-hogares-2s-2016-1s-2026",
+    "title": "Población expuesta por provincia",
+    "section": "Validación temporal urbana: Encuesta Permanente de Hogares (2S 2016 – 1S 2026)",
+    "text": "Validación temporal urbana: Encuesta Permanente de Hogares (2S 2016 – 1S 2026)\nLa serie semestral de la EPH permite observar la evolución reciente de la dependencia exclusiva del sistema público en los 31 aglomerados urbanos (30,1 millones de personas en 2026 (1° sem.)). A diferencia del Censo 2022, la EPH no releva zonas rurales ni localidades pequeñas, y en su tabulado agrega los planes/seguros públicos dentro de \"Sólo sistema público\".\n\n\n\n\n\n\n\n\n\nFuente: INDEC, Encuesta Permanente de Hogares (eph_indicadores_hogares_1_sem_2026.xls). Cobertura restringida a 31 aglomerados urbanos. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "remediar/exposicion.html#tabla-provincial-descargable-25-jurisdicciones",
+    "href": "remediar/exposicion.html#tabla-provincial-descargable-25-jurisdicciones",
+    "title": "Población expuesta por provincia",
+    "section": "Tabla provincial descargable (25 jurisdicciones)",
+    "text": "Tabla provincial descargable (25 jurisdicciones)\n\n\n\nCenso 2022 (población en viviendas particulares) y 4ª ENFR 2018 (autorreporte 18+ en localidades de 5.000+ hab.).\nDescargar CSV\n\n\n\n\n\n\n\n\n\n\nFuente: INDEC Censo 2022 (Resultados definitivos) e INDEC/MSAL 4ª ENFR (2018). Condiciones sin tabulado provincial en 4ª ENFR 2018 (asma/EPOC, hipotiroidismo, epilepsia, infecciones agudas, Chagas, tuberculosis) se excluyen sin imputación. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "mortalidad/tablas.html",
+    "href": "mortalidad/tablas.html",
+    "title": "Tablas de mortalidad y descarga",
+    "section": "",
+    "text": "Utilizá los selectores superiores, la búsqueda global o los filtros por columna para explorar las 11.250 filas de la serie 2010–2024. El botón de exportación descarga en formato CSV las filas actualmente filtradas.\n\n\n\n\n\nAño\n\n\n\n\n\n\n\n\nJurisdicción\n\n\n\n\n\n\n\n\nSexo\n\n\n\n\n\n\n\n\nGrupo de causas\n\n\n\n\n\n\n\n\n\n\nTasas expresadas por 100.000 habitantes. IC 95% exacto por distribución Gamma (Fay & Feuer, 1997).\nDescargar CSV (selección actual)\n\n\n\n\n\n\n\n\n\n\nFuente: DEIS (Ministerio de Salud de la Nación, defunciones 2010–2024) e INDEC (proyecciones base Censo 2010 para 2010–2021 y base Censo 2022 para 2022–2024). Estandarización directa OMS 2000–2025. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "mortalidad/mapa.html",
+    "href": "mortalidad/mapa.html",
+    "title": "Mapa provincial de mortalidad",
+    "section": "",
+    "text": "Seleccioná el grupo de causas CIE-10, el sexo y el año para explorar la distribución geográfica de la mortalidad ajustada por edad. Hacé clic sobre cualquier jurisdicción para consultar el detalle de tasas, intervalo de confianza del 95% y cantidad de defunciones (n).\n\n\n\n\nGrupo de causas (CIE-10)\n\nTodas las causas (A00-Y98 (incluye códigos U))\nEnfermedades del sistema circulatorio (I00-I99)\nTumores malignos (C00-C97)\nEnfermedades del sistema respiratorio (J00-J99)\nEnfermedades infecciosas y parasitarias (A00-B99)\nCausas externas (V01-Y98)\nDiabetes mellitus (E10-E14)\nCOVID-19 (U07.1, U07.2, U10.9 (excluye U12))\nCausas mal definidas (R00-R99)\nResto de causas (Resto de códigos CIE-10 válidos)\n\n\n\nSexo\n\nAmbos sexos\nVarones\nMujeres\n\n\n\nAño\n\n2024\n2023\n2022\n2021\n2020\n2019\n2018\n2017\n2016\n2015\n2014\n2013\n2012\n2011\n2010\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFuente: DEIS (Ministerio de Salud de la Nación, defunciones 2010–2024), INDEC (proyecciones base Censo 2010 y base Censo 2022) y polígonos simplificados de geoAr. Método directo OMS 2000–2025 e IC 95% Gamma (Fay & Feuer, 1997). Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Observatorio de Salud Pública – Argentina",
+    "section": "",
+    "text": "Este observatorio reúne indicadores reproducibles sobre la mortalidad en las 24 jurisdicciones subnacionales de la República Argentina durante el período 2010–2024 y monitorea, en una segunda línea de trabajo, la exposición poblacional a cambios en el acceso a medicamentos esenciales."
+  },
+  {
+    "objectID": "index.html#indicadores-clave-2024",
+    "href": "index.html#indicadores-clave-2024",
+    "title": "Observatorio de Salud Pública – Argentina",
+    "section": "Indicadores clave (2024)",
+    "text": "Indicadores clave (2024)\n\n\n\n\nDefunciones totales (2024)\n373.646\nIncluidas en cálculo de tasas (de 376.405 totales DEIS; 0,73% excluidas por falta de jurisdicción, edad o sexo).\n\n\nTasa ajustada nacional (2024)\n572,89\nPor 100.000 hab. (IC 95%: 571,00–574,78). Tasa bruta: 806,98 por 100.000.\n\n\nPrincipal causa específica (2024)\nEnfermedades del sistema circulatorio\n104.479 defunciones (28,0% del total). Tasa ajustada: 152,88 por 100.000.\n\n\nBrecha jurisdiccional (2024)\n1,83×\nMáxima: Chaco (809,44) vs. mínima: CABA (441,34 por 100.000).\n\n\n\n\n\nFuente: DEIS (Ministerio de Salud de la Nación, defunciones 2010–2024) e INDEC (proyecciones base Censo 2010 para 2010–2021 y base Censo 2022 para 2022–2024). Estandarización directa OMS 2000–2025. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "index.html#exploración-por-módulos",
+    "href": "index.html#exploración-por-módulos",
+    "title": "Observatorio de Salud Pública – Argentina",
+    "section": "Exploración por módulos",
+    "text": "Exploración por módulos\n\n\n\n\n\nMapa provincial\n\nDistribución geográfica de las tasas ajustadas y brutas por causa, sexo y año en las 24 jurisdicciones, con intervalos de confianza del 95%.\n\n\n\nTendencias 2010–2024\n\nSeries temporales interactivas por jurisdicción comparadas frente al Total del país, con selección de grupo de causas CIE-10 y sexo.\n\n\n\nTablas y descarga\n\nConsulta completa de las 11.250 combinaciones año × jurisdicción × sexo × causa con filtros y exportación CSV.\n\n\n\nMetodología y validación\n\nFuentes DEIS/INDEC, clasificación CIE-10, fórmulas de estandarización OMS 2000–2025 e IC Gamma, empalme censal 2010/2022 y auditoría de exclusiones."
+  },
+  {
+    "objectID": "index.html#resumen-nacional-por-grupo-de-causas-2024-ambos-sexos",
+    "href": "index.html#resumen-nacional-por-grupo-de-causas-2024-ambos-sexos",
+    "title": "Observatorio de Salud Pública – Argentina",
+    "section": "Resumen nacional por grupo de causas (2024, ambos sexos)",
+    "text": "Resumen nacional por grupo de causas (2024, ambos sexos)\n\n\n\n\n\n\n\nFuente: DEIS (Ministerio de Salud de la Nación, defunciones 2010–2024) e INDEC (proyecciones base Censo 2010 para 2010–2021 y base Censo 2022 para 2022–2024). Estandarización directa OMS 2000–2025. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "mortalidad/metodologia.html",
+    "href": "mortalidad/metodologia.html",
+    "title": "Metodología y validación",
+    "section": "",
+    "text": "Defunciones registradas (DEIS – Ministerio de Salud de la Nación):\n\nBases abiertas de defunciones ocurridas y registradas en la República Argentina (datos.salud.gob.ar): serie 2005–2022 y archivos anuales 2023 y 2024, desagregadas por jurisdicción de residencia habitual, sexo, grupo etario en 5 tramos y código CIE-10 de 3 caracteres.\nSerie histórica oficial DEIS por jurisdicción (1914–2024), utilizada como patrón de contraste para verificar la consistencia exacta de los totales anuales nacionales.\n\nDenominadores poblacionales (INDEC):\n\nPeríodo 2010–2021: proyecciones provinciales por sexo y grupos quinquenales de edad 2010–2040 elaboradas sobre la base del Censo Nacional 2010 (c2_proyecciones_prov_2010_2040.xls).\nPeríodo 2022–2024: proyecciones provinciales por sexo y grupos quinquenales de edad 2022–2040 elaboradas sobre la base del Censo Nacional 2022 (proyecciones_jurisdicciones_2022_2040_base.csv y cuadro de validación proyecciones_jurisdicciones_2022_2040_c1.xlsx).\n\nCartografía provincial (geoAr):\n\nPolígonos provinciales simplificados vinculados mediante el código censal INDEC de 2 dígitos (cod_prov) para las 24 jurisdicciones."
+  },
+  {
+    "objectID": "mortalidad/metodologia.html#fuentes-de-datos",
+    "href": "mortalidad/metodologia.html#fuentes-de-datos",
+    "title": "Metodología y validación",
+    "section": "",
+    "text": "Defunciones registradas (DEIS – Ministerio de Salud de la Nación):\n\nBases abiertas de defunciones ocurridas y registradas en la República Argentina (datos.salud.gob.ar): serie 2005–2022 y archivos anuales 2023 y 2024, desagregadas por jurisdicción de residencia habitual, sexo, grupo etario en 5 tramos y código CIE-10 de 3 caracteres.\nSerie histórica oficial DEIS por jurisdicción (1914–2024), utilizada como patrón de contraste para verificar la consistencia exacta de los totales anuales nacionales.\n\nDenominadores poblacionales (INDEC):\n\nPeríodo 2010–2021: proyecciones provinciales por sexo y grupos quinquenales de edad 2010–2040 elaboradas sobre la base del Censo Nacional 2010 (c2_proyecciones_prov_2010_2040.xls).\nPeríodo 2022–2024: proyecciones provinciales por sexo y grupos quinquenales de edad 2022–2040 elaboradas sobre la base del Censo Nacional 2022 (proyecciones_jurisdicciones_2022_2040_base.csv y cuadro de validación proyecciones_jurisdicciones_2022_2040_c1.xlsx).\n\nCartografía provincial (geoAr):\n\nPolígonos provinciales simplificados vinculados mediante el código censal INDEC de 2 dígitos (cod_prov) para las 24 jurisdicciones."
+  },
+  {
+    "objectID": "mortalidad/metodologia.html#grupos-de-causas-cie-10",
+    "href": "mortalidad/metodologia.html#grupos-de-causas-cie-10",
+    "title": "Metodología y validación",
+    "section": "2. Grupos de causas CIE-10",
+    "text": "2. Grupos de causas CIE-10\nLas defunciones se clasifican en 10 categorías. La categoría 1 (Todas las causas) abarca el universo total de códigos válidos (A00–Y98, incluyendo los códigos especiales U), mientras que las categorías 2 a 10 conforman una partición mutuamente excluyente y exhaustiva cuya suma iguala exactamente el total para cada año, jurisdicción, sexo y grupo etario.\n\n\n\n\n\n\n\nNota sobre COVID-19 (U07.1, U07.2, U10.9): En los archivos abiertos de DEIS los códigos se publican truncados a 3 caracteres, por lo que COVID-19 agrupa U07 y U10. Se excluye explícitamente el código U12 (eventos adversos atribuidos a vacunas contra la COVID-19), que se asigna a Resto de causas."
+  },
+  {
+    "objectID": "mortalidad/metodologia.html#fórmulas-tasa-bruta-estandarización-directa-e-ic-95",
+    "href": "mortalidad/metodologia.html#fórmulas-tasa-bruta-estandarización-directa-e-ic-95",
+    "title": "Metodología y validación",
+    "section": "3. Fórmulas: tasa bruta, estandarización directa e IC 95%",
+    "text": "3. Fórmulas: tasa bruta, estandarización directa e IC 95%\n\nTasa bruta de mortalidad\nPara la jurisdicción \\(j\\) en el año \\(t\\), la tasa bruta de mortalidad por 100.000 habitantes se define como el cociente entre el total de defunciones observadas en los 5 grupos etarios válidos y la población total proyectada:\n\\[\nTB_{j,t} = \\frac{\\sum_{a=1}^{5} d_{j,t,a}}{\\sum_{a=1}^{5} P_{j,t,a}} \\times 100.000\n\\]\n\n\nTasa ajustada por edad (método directo, estándar OMS 2000–2025)\nPara eliminar el efecto de las diferencias en la estructura etaria entre provincias y a lo largo del tiempo, se calcula la tasa ajustada por el método directo utilizando los pesos de la población estándar mundial de la OMS 2000–2025 (Ahmad et al., 2001):\n\\[\nTA_{j,t} = \\left( \\sum_{a=1}^{5} w_a \\cdot \\frac{d_{j,t,a}}{P_{j,t,a}} \\right) \\times 100.000, \\qquad \\sum_{a=1}^{5} w_a = 1\n\\]\nDado que los registros abiertos de DEIS agrupan la edad en 5 tramos (0–14, 15–34, 35–54, 55–74 y 75 y más), tanto las proyecciones quinquenales del INDEC como los 21 tramos quinquenales publicados por Ahmad et al. (2001) —cuya suma nominal es 100,035% antes de normalizar a 1— se agregaron a esos mismos 5 grupos etarios:\n\n\n\n\n\n\nAlternativa metodológica documentada: si se dispusiera de los microdatos completos de DEIS con edad desagregada en grupos quinquenales (0–4, 5–9, …, 100 y más), el ajuste directo podría aplicarse sobre los 21 estratos originales de Ahmad et al. (2001). Agrupar en 5 tramos amplios puede dejar heterogeneidad residual dentro de intervalos largos (particularmente en 55–74 y 75 y más), pero preserva la comparabilidad interna entre jurisdicciones y años al aplicar exactamente los mismos ponderadores en toda la serie.\n\n\nIntervalos de confianza del 95% (Fay & Feuer, 1997)\nLos intervalos de confianza del 95% de las tasas ajustadas se calculan mediante el método exacto basado en la distribución Gamma (Fay & Feuer, 1997), adecuado incluso en jurisdicciones pequeñas o causas poco frecuentes con conteos bajos. Sea:\n\\[\ny = \\sum_{a=1}^{5} w_a \\frac{d_a}{P_a}, \\qquad\nv = \\sum_{a=1}^{5} w_a^2 \\frac{d_a}{P_a^2}, \\qquad\nw_{\\max} = \\max_{a \\in \\{1,\\dots,5\\}} \\left(\\frac{w_a}{P_a}\\right)\n\\]\nCuando \\(D = \\sum_{a=1}^{5} d_a &gt; 0\\):\n\\[\nIC_{\\text{inf}} = Q_{\\Gamma}\\!\\left(0{,}025;\\; \\text{forma} = \\frac{y^2}{v},\\; \\text{escala} = \\frac{v}{y}\\right) \\times 100.000\n\\]\n\\[\nIC_{\\text{sup}} = Q_{\\Gamma}\\!\\left(0{,}975;\\; \\text{forma} = \\frac{(y + w_{\\max})^2}{v + w_{\\max}^2},\\; \\text{escala} = \\frac{v + w_{\\max}^2}{y + w_{\\max}}\\right) \\times 100.000\n\\]\nCuando \\(D = 0\\), se toma \\(IC_{\\text{inf}} = 0\\) y \\(IC_{\\text{sup}} = Q_{\\Gamma}(0{,}975;\\; \\text{forma} = 1,\\; \\text{escala} = w_{\\max}) \\times 100.000\\)."
+  },
+  {
+    "objectID": "mortalidad/metodologia.html#empalme-de-proyecciones-poblacionales-censo-2010-censo-2022",
+    "href": "mortalidad/metodologia.html#empalme-de-proyecciones-poblacionales-censo-2010-censo-2022",
+    "title": "Metodología y validación",
+    "section": "4. Empalme de proyecciones poblacionales (Censo 2010 / Censo 2022)",
+    "text": "4. Empalme de proyecciones poblacionales (Censo 2010 / Censo 2022)\nLa serie 2010–2024 empalma dos fuentes oficiales de denominadores del INDEC:\n\n2010–2021: proyecciones provinciales base Censo 2010.\n2022–2024: proyecciones provinciales base Censo 2022.\n\nDurante la validación del archivo abierto proyecciones_jurisdicciones_2022_2040_base.csv se verificó que la codificación de Sexo está invertida respecto de DEIS (Sexo == 1 corresponde a Mujeres y Sexo == 2 a Varones). Esta asignación se contrastó explícitamente contra el Cuadro 1.1 oficial (proyecciones_jurisdicciones_2022_2040_c1.xlsx) antes del cálculo de tasas.\nAl comparar el último año con denominador base Censo 2010 (2021: 45.808.747 habitantes) frente al primer año con denominador base Censo 2022 (2022: 46.135.579 habitantes), el cambio neto en la población nacional proyectada es de 326.832 habitantes (0,71%). Este empalme puede introducir una discontinuidad leve en las tasas entre 2021 y 2022 atribuible al cambio de base censal y no únicamente a la dinámica demográfica o epidemiológica."
+  },
+  {
+    "objectID": "mortalidad/metodologia.html#registro-de-exclusiones-20102024",
+    "href": "mortalidad/metodologia.html#registro-de-exclusiones-20102024",
+    "title": "Metodología y validación",
+    "section": "5. Registro de exclusiones (2010–2024)",
+    "text": "5. Registro de exclusiones (2010–2024)\nPara garantizar el cierre contable exacto entre la suma de las 24 provincias y el Total del país (\"00\"), y entre Varones + Mujeres = Ambos sexos, se excluyen del cálculo de tasas los registros con:\n\nJurisdicción desconocida o en el exterior: códigos 98 (exterior) y 99 (sin especificar).\nEdad sin especificar: grupo 99. Sin especificar.\nSexo indeterminado o desconocido: códigos sexo_id 3 y 9.\n\nEn todo el período 2010–2024 se observaron 5.255.540 defunciones totales en DEIS, de las cuales 5.208.784 integran el cálculo de tasas y 46.756 fueron excluidas (0,890% del total). El porcentaje anual de exclusión osciló entre 0,529% (2013) y 1,813% (2020).\nEn la tabla siguiente, las columnas marginales contabilizan cada condición por separado (pueden superponerse en un mismo registro), mientras que las columnas secuenciales aplican el orden jurisdicción → edad → sexo sin doble conteo de modo que: Total observado − Excl. jurisdicción − Excl. edad − Excl. sexo = Defunciones válidas.\n\n\n\n\n\n\n\nFuente: DEIS (Ministerio de Salud de la Nación), archivo procesado defunciones_excluidas.csv. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "mortalidad/metodologia.html#validación-nacional-contra-serie-histórica-deis-20052024",
+    "href": "mortalidad/metodologia.html#validación-nacional-contra-serie-histórica-deis-20052024",
+    "title": "Metodología y validación",
+    "section": "6. Validación nacional contra serie histórica DEIS (2005–2024)",
+    "text": "6. Validación nacional contra serie histórica DEIS (2005–2024)\nSe contrastó la suma anual de defunciones de los archivos abiertos CSV de DEIS contra la serie histórica oficial (1914–2024). En los 20 años validados (2005–2024), la diferencia máxima absoluta observada fue de 0 defunciones.\n\n\n\n\n\n\n\nFuente: DEIS (Ministerio de Salud de la Nación), archivo procesado validacion_nacional_deis.csv. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "mortalidad/metodologia.html#limitaciones-metodológicas",
+    "href": "mortalidad/metodologia.html#limitaciones-metodológicas",
+    "title": "Metodología y validación",
+    "section": "7. Limitaciones metodológicas",
+    "text": "7. Limitaciones metodológicas\n\nCalidad diferencial de certificación por causa: la proporción de defunciones asignadas a Causas mal definidas (R00–R99) varía entre jurisdicciones y años, lo que puede subestimar las tasas de causas específicas en provincias con mayor peso de códigos poco especificados.\nAgregación etaria en 5 tramos: el uso de 5 grupos etarios condicionado por los CSV abiertos de DEIS puede dejar variación etaria residual dentro de estratos amplios (en especial en 75 y más) frente a una estandarización en 21 grupos quinquenales.\nEmpalme de bases censales en 2021–2022: el cambio de denominadores entre proyecciones base Censo 2010 (2010–2021) y base Censo 2022 (2022–2024) introduce un ajuste de nivel poblacional independiente de la mortalidad observada.\nCriterio de residencia: las tasas se construyen por jurisdicción de residencia habitual del fallecido (excluyendo residentes en el exterior y sin especificar) y no por jurisdicción de ocurrencia del fallecimiento."
+  },
+  {
+    "objectID": "mortalidad/tendencias.html",
+    "href": "mortalidad/tendencias.html",
+    "title": "Tendencias de mortalidad (2010–2024)",
+    "section": "",
+    "text": "Hacé doble clic sobre una jurisdicción en la leyenda para aislarla y compararla con facilidad, o un clic simple para ocultar/mostrar líneas. La línea roja gruesa representa el Total País y la línea vertical punteada marca el empalme de denominadores censales (2010–2021 base Censo 2010 vs. 2022–2024 base Censo 2022).\n\n\n\n\nGrupo de causas (CIE-10)\n\nTodas las causas (A00-Y98 (incluye códigos U))\nEnfermedades del sistema circulatorio (I00-I99)\nTumores malignos (C00-C97)\nEnfermedades del sistema respiratorio (J00-J99)\nEnfermedades infecciosas y parasitarias (A00-B99)\nCausas externas (V01-Y98)\nDiabetes mellitus (E10-E14)\nCOVID-19 (U07.1, U07.2, U10.9 (excluye U12))\nCausas mal definidas (R00-R99)\nResto de causas (Resto de códigos CIE-10 válidos)\n\n\n\nSexo\n\nAmbos sexos\nVarones\nMujeres\n\n\n\nIndicador\n\nTasa ajustada por edad (OMS)\nTasa bruta\n\n\n\n\n\n\nSugerencia: doble clic en la leyenda para aislar una provincia; clic simple para activar/ocultar.\nMostrar todas las jurisdicciones\n\n\n\n\n\n\n\n\n\n\n\n\nFuente: DEIS (Ministerio de Salud de la Nación, defunciones 2010–2024) e INDEC (proyecciones base Censo 2010 para 2010–2021 y base Censo 2022 para 2022–2024). Estandarización directa OMS 2000–2025. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
+    "objectID": "remediar/index.html",
+    "href": "remediar/index.html",
+    "title": "Monitor de acceso a medicamentos esenciales (Remediar)",
+    "section": "",
+    "text": "ImportanteAlcance metodológico estricto\n\n\n\nEste monitor mide exposición al cambio de política nacional de medicamentos esenciales (qué fármacos dejaron de integrar el vademécum de referencia, qué poblaciones y provincias presentan mayor cobertura pública exclusiva y carga epidemiológica asociada, y cuál es el costo estimado de reemplazo de bolsillo). No mide impacto en resultados clínicos ni mortalidad; funciona como línea de base reproducible para una evaluación futura."
+  },
+  {
+    "objectID": "remediar/index.html#módulos-del-monitor",
+    "href": "remediar/index.html#módulos-del-monitor",
+    "title": "Monitor de acceso a medicamentos esenciales (Remediar)",
+    "section": "Módulos del monitor",
+    "text": "Módulos del monitor\n\n\n\n\n\n1. Qué salió y para qué sirve\n\nComparación completa de los anexos oficiales de la Res. MS 3424/2021 (128 ítems) y la Res. MS 1447/2026 (6 principios activos DCI) con clasificación WHO ATC.\n\n\n\n2. Población expuesta por provincia\n\nCobertura pública exclusiva por provincia (Censo 2022 y validación EPH en 31 aglomerados), mujeres 15–49 años y prevalencias de la 4ª ENFR (2018).\n\n\n3. Distribución de botiquines (en construcción)\nSeguimiento mensual de envíos jurisdiccionales de botiquines y tratamientos.\n\n\n4–5. Costo de bolsillo y contexto (en construcción)\nCalculadora interactiva de gasto mensual de bolsillo y marco normativo del Plan Nacional de Salud Vascular 2026–2030.\n\n\n\n\n\nFuente: Boletín Oficial de la República Argentina (Resoluciones MS 3424/2021 y 1447/2026). Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  }
+]

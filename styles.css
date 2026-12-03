@@ -1,0 +1,238 @@
+/* Estilos del Observatorio de Salud Pública – compatibles con modo claro y oscuro */
+
+:root {
+  --obs-accent: #0f5c78;
+  --obs-accent-soft: rgba(15, 92, 120, 0.08);
+  --obs-surface: #ffffff;
+  --obs-surface-alt: #f7f9fb;
+  --obs-border: #dce4ec;
+  --obs-text-muted: #5c6873;
+  --obs-shadow: 0 2px 10px rgba(15, 35, 52, 0.06);
+}
+
+[data-bs-theme="dark"],
+body.quarto-dark {
+  --obs-accent: #5cb8d8;
+  --obs-accent-soft: rgba(92, 184, 216, 0.12);
+  --obs-surface: #1e242b;
+  --obs-surface-alt: #252d36;
+  --obs-border: #36414d;
+  --obs-text-muted: #a4b0bc;
+  --obs-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* Tarjetas de indicadores clave (KPI) */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.75rem 0;
+}
+
+.kpi-card {
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-border);
+  border-top: 4px solid var(--obs-accent);
+  border-radius: 0.5rem;
+  padding: 1rem 1.15rem;
+  box-shadow: var(--obs-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--obs-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--obs-accent);
+  margin-bottom: 0.35rem;
+}
+
+.kpi-detail {
+  font-size: 0.85rem;
+  color: var(--obs-text-muted);
+  line-height: 1.35;
+}
+
+/* Tarjetas de navegación en portada */
+.nav-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem 0;
+}
+
+.nav-card {
+  background: var(--obs-surface-alt);
+  border: 1px solid var(--obs-border);
+  border-radius: 0.5rem;
+  padding: 1.1rem 1.2rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--obs-accent);
+}
+
+.nav-card h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+/* Panel de filtros interactivos */
+.obs-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  background: var(--obs-surface-alt);
+  border: 1px solid var(--obs-border);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.obs-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.obs-control-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--obs-text-muted);
+  margin-bottom: 0;
+}
+
+.obs-control-group select {
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--obs-border);
+  background-color: var(--obs-surface);
+  color: inherit;
+  font-size: 0.92rem;
+}
+
+/* Barra resumen contextual debajo de controles */
+.obs-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  background: var(--obs-accent-soft);
+  border-left: 4px solid var(--obs-accent);
+  border-radius: 0.35rem;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Contenedores de widgets */
+.obs-widget-box {
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-border);
+  border-radius: 0.5rem;
+  padding: 0.65rem;
+  box-shadow: var(--obs-shadow);
+}
+
+/* Pie de fuente y fecha debajo de cada gráfico, mapa y tabla */
+.obs-source-note {
+  font-size: 0.82rem;
+  color: var(--obs-text-muted);
+  margin-top: 0.55rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+/* Botón de descarga CSV */
+.obs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Ajustes para Leaflet y Plotly en modo oscuro */
+[data-bs-theme="dark"] .leaflet-container,
+body.quarto-dark .leaflet-container {
+  background: #1b2128;
+}
+
+.leaflet-legend-obs {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f2933;
+  padding: 8px 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.leaflet-legend-obs .legend-title {
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.leaflet-legend-obs .legend-scale {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leaflet-legend-obs .legend-bar {
+  width: 140px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.leaflet-legend-obs .legend-labels {
+  display: flex;
+  justify-content: space-between;
+  width: 140px;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+/* Reactable en modo oscuro */
+[data-bs-theme="dark"] .ReactTable,
+body.quarto-dark .ReactTable {
+  background-color: var(--obs-surface);
+  color: #e4e8ec;
+}
+
+[data-bs-theme="dark"] .ReactTable input,
+body.quarto-dark .ReactTable input,
+[data-bs-theme="dark"] .ReactTable select,
+body.quarto-dark .ReactTable select {
+  background-color: var(--obs-surface-alt);
+  color: #e4e8ec;
+  border-color: var(--obs-border);
+}
+
+@media (min-width: 1100px) {
+  .kpi-grid,
+  .nav-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .kpi-value {
+    font-size: 1.45rem;
+  }
+}
