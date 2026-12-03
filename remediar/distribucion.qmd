@@ -1,5 +1,5 @@
 ---
-title: "Distribución territorial de botiquines"
+title: "Distribución territorial de botiquines y tratamientos"
 subtitle: "Línea de base jurisdiccional publicada para 2022"
 page-layout: full
 toc: false
@@ -11,8 +11,20 @@ library(plotly)
 library(reactable)
 source("../R/site_helpers.R")
 
-envios <- fread(ruta_proyecto("data/manual/remediar_botiquines_jurisdiccion_2022.csv"))
-poblacion <- fread(ruta_proyecto("data/processed/remediar_exposicion_prov.csv"))
+envios <- fread(ruta_proyecto("data/manual/remediar_botiquines_jurisdiccion_2022.csv"),
+                colClasses = c(cod_prov = "character"))
+poblacion <- fread(ruta_proyecto("data/processed/remediar_exposicion_prov.csv"),
+                   colClasses = c(cod_prov = "character"))[cod_prov != "00"]
+stopifnot(
+  nrow(envios) == 24L, anyDuplicated(envios$cod_prov) == 0L,
+  nrow(poblacion) == 24L, anyDuplicated(poblacion$cod_prov) == 0L,
+  setequal(envios$cod_prov, poblacion$cod_prov),
+  all(envios$anio == 2022L), all(envios$botiquines > 0),
+  all(envios$tratamientos > 0),
+  sum(envios$botiquines) == 183360,
+  sum(envios$tratamientos) == 37947215,
+  all(poblacion$pob_total > 0)
+)
 envios <- merge(envios, poblacion[, .(cod_prov, nombre_corto, pob_total)], by = "cod_prov")
 envios[, botiquines_por_100mil := 100000 * botiquines / pob_total]
 envios[, pct_total := 100 * botiquines / sum(botiquines)]
@@ -27,6 +39,8 @@ min_envios <- envios[.N]
 ## Alcance temporal
 
 La fuente disponible en este módulo es un **corte anual de 2022**, no una serie mensual ni una medición posterior a la Resolución 1447/2026. Sirve como referencia histórica de distribución territorial; no permite atribuir cambios a la resolución ni evaluar suficiencia, recepción efectiva o disponibilidad en cada centro de salud.
+
+Para incorporar el seguimiento mensual se necesitan registros de botiquines y tratamientos distribuidos por mes y jurisdicción, con la fecha de corte y el alcance de cada período. El portal oficial ofrece una consulta de estado de envíos por establecimiento. [Información para equipos de salud de Remediar](https://www.argentina.gob.ar/salud/remediar/info-equipos-salud).
 :::
 
 ## Resumen del corte
@@ -39,6 +53,10 @@ div(
       div(class = "kpi-value", fmt_entero(total_jurisdiccional)),
       div(class = "kpi-detail", "Suma de las 24 jurisdicciones informadas en el cuadro del informe.")),
   div(class = "kpi-card",
+      div(class = "kpi-label", "Tratamientos distribuidos"),
+      div(class = "kpi-value", fmt_entero(sum(envios$tratamientos))),
+      div(class = "kpi-detail", "Suma de las 24 jurisdicciones.")),
+  div(class = "kpi-card",
       div(class = "kpi-label", "Mayor cantidad informada"),
       div(class = "kpi-value", max_envios$nombre_corto),
       div(class = "kpi-detail", paste0(fmt_entero(max_envios$botiquines), " botiquines en 2022."))),
@@ -50,6 +68,8 @@ div(
 ```
 
 ## Botiquines informados por jurisdicción
+
+[Descargar el detalle jurisdiccional de 2022 (CSV)](../data/manual/remediar_botiquines_jurisdiccion_2022.csv){download="remediar_botiquines_jurisdiccion_2022.csv"}
 
 ```{r grafico-botiquines}
 grafico_dt <- copy(envios)
@@ -82,6 +102,7 @@ plot_ly(
 tabla_envios <- envios[, .(
   Jurisdicción = nombre_corto,
   Botiquines = botiquines,
+  Tratamientos = tratamientos,
   `Porcentaje del detalle` = round(pct_total, 2),
   `Botiquines por 100.000 habitantes` = round(botiquines_por_100mil, 2)
 )]
@@ -96,6 +117,7 @@ reactable(
   columns = list(
     Jurisdicción = colDef(align = "left"),
     Botiquines = colDef(format = colFormat(separators = TRUE, locales = "es-AR")),
+    Tratamientos = colDef(format = colFormat(separators = TRUE, locales = "es-AR")),
     `Porcentaje del detalle` = colDef(format = colFormat(suffix = "%", digits = 2, locales = "es-AR")),
     `Botiquines por 100.000 habitantes` = colDef(format = colFormat(digits = 2, locales = "es-AR"))
   )
@@ -104,12 +126,14 @@ reactable(
 
 La tasa por 100.000 habitantes es una razón descriptiva usando la población total del Censo 2022. No ajusta por cantidad de CAPS, población efectivamente atendida, composición del botiquín ni necesidades sanitarias.
 
+El programa contabiliza los tratamientos a partir de las unidades de medicamento necesarias para cubrir una prescripción según sus criterios operativos. La cifra describe el volumen distribuido a los centros de salud.
+
 ::: {.callout-warning}
 ## Diferencia entre cuadros del informe
 
 El detalle por jurisdicción suma `r fmt_entero(total_jurisdiccional)` botiquines. El informe también comunica **280.358 botiquines** como total anual, incluyendo botiquines de otros programas y direcciones del Ministerio. Son universos distintos y no deben confundirse.
 :::
 
-Fuente: [Programa Nacional Remediar, Informe de Gestión 2022](https://www.argentina.gob.ar/sites/default/files/bancos/2023-03/remediar-informe-gestion-2022.pdf), cuadro “Botiquines distribuidos por jurisdicción” (p. 9) y metas físicas 2022 (p. 10). La población se toma del Censo 2022 procesado en el módulo de exposición.
+Los cuadros jurisdiccionales de tratamientos y botiquines y la definición de las metas físicas figuran en las páginas 8–10 del informe. La población se toma del Censo 2022 procesado en el módulo de exposición. [Programa Nacional Remediar, Informe de Gestión 2022](https://www.argentina.gob.ar/sites/default/files/bancos/2023-03/remediar-informe-gestion-2022.pdf).
 
 `r nota_fuente("Programa Nacional Remediar, Informe de Gestión 2022 (detalle jurisdiccional); INDEC, Censo 2022 (denominador poblacional).", "data/manual/remediar_botiquines_jurisdiccion_2022.csv")`

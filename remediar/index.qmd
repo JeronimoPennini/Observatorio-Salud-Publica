@@ -17,7 +17,7 @@ l26 <- fread(ruta_proyecto("data/manual/listado_2026.csv"), encoding = "UTF-8")
 ::: {.callout-important}
 ## Alcance metodológico estricto
 
-Este monitor mide **exposición** al cambio de política nacional de medicamentos esenciales (qué fármacos dejaron de integrar el vademécum de referencia, qué poblaciones y provincias presentan mayor cobertura pública exclusiva y carga epidemiológica asociada, y cuál es el costo estimado de reemplazo de bolsillo). **No mide impacto en resultados clínicos ni mortalidad**; funciona como **línea de base reproducible** para una evaluación futura.
+El monitor reúne una comparación de los listados oficiales, indicadores previos al cambio sobre cobertura pública y carga epidemiológica, una línea de base de distribución y una calculadora de gasto para escenarios ingresados por quien consulta. Estos módulos describen la **exposición potencial** al cambio normativo.
 :::
 
 ## Módulos del monitor
@@ -41,18 +41,13 @@ div(
   ),
   div(
     class = "nav-card",
-    h3("3. Distribución de botiquines (en construcción)"),
-    p("Seguimiento mensual de envíos jurisdiccionales de botiquines y tratamientos.")
-  ),
-  div(
-    class = "nav-card",
     h3(tags$a(href = "costo.html", "3. Calculadora de gasto mensual")),
     p("Estimá un escenario con precios y cantidades que ingreses. La herramienta no precarga valores ni recomienda tratamientos.")
   ),
   div(
     class = "nav-card",
-    h3(tags$a(href = "distribucion.html", "4. Distribución de botiquines (2022)")),
-    p("Línea de base anual por jurisdicción a partir del Informe de Gestión 2022. No representa una serie mensual ni un corte posterior a 2026.")
+    h3(tags$a(href = "distribucion.html", "4. Distribución de botiquines y tratamientos (2022)")),
+    p("Línea de base anual con gráfico, tabla y descarga del detalle para las 24 jurisdicciones.")
   )
 )
 ```

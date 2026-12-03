@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - data/manual/remediar_botiquines_jurisdiccion_2022.csv
   render:
     - "*.qmd"
     - "mortalidad/*.qmd"
@@ -36,7 +38,7 @@ website:
             href: remediar/exposicion.qmd
           - text: "Calculadora de gasto mensual"
             href: remediar/costo.qmd
-          - text: "Distribución de botiquines (2022)"
+          - text: "Distribución de botiquines y tratamientos (2022)"
             href: remediar/distribucion.qmd
     right:
       - icon: github
