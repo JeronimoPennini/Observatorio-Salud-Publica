@@ -101,7 +101,9 @@ Las cifras nacionales de 2023–2024 provienen de informes oficiales; las de 202
 
 ## Evolución nacional de tratamientos
 
-```{r grafico-serie-tratamientos, fig-alt="Gráfico de tratamientos de Remediar informados a nivel nacional entre 2022 y 2025. Las cifras descienden de 37,1 millones en 2022 a 14,1 millones en 2025; las fuentes y sus diferencias de alcance se detallan en la tabla."}
+```{r}
+#| label: grafico-serie-tratamientos
+#| fig-alt: "Gráfico de tratamientos de Remediar informados a nivel nacional entre 2022 y 2025. Las cifras descienden de 37,1 millones en 2022 a 14,1 millones en 2025; las fuentes y sus diferencias de alcance se detallan en la tabla."
 serie_graf <- copy(serie_nacional)
 serie_graf[, tratamientos_millones := tratamientos / 1e6]
 ggplot(serie_graf, aes(x = anio, y = tratamientos_millones)) +

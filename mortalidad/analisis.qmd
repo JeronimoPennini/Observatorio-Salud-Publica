@@ -83,7 +83,9 @@ No es una estimación oficial: no incorpora incertidumbre del modelo, cambios de
 
 El gráfico ordena las jurisdicciones por tasa ajustada. Las barras son IC 95 % gamma de Fay–Feuer. El color resume un contraste Wald contra la tasa nacional, con ajuste de Holm; es una aproximación estadística y no una explicación causal.
 
-```{r grafico-jurisdicciones, fig-alt="Ranking de 24 jurisdicciones por tasa ajustada de mortalidad, con intervalos de confianza del 95 por ciento y contraste aproximado frente al total nacional."}
+```{r}
+#| label: grafico-jurisdicciones
+#| fig-alt: "Ranking de 24 jurisdicciones por tasa ajustada de mortalidad, con intervalos de confianza del 95 por ciento y contraste aproximado frente al total nacional."
 graf_jur <- copy(territorio)
 graf_jur[, nombre_corto := factor(nombre_corto, levels = rev(nombre_corto))]
 ggplot(graf_jur, aes(x = tasa_ajustada, y = nombre_corto, color = contraste)) +
@@ -107,7 +109,9 @@ La tasa más alta fue la de `r territorio[1, nombre_corto]` (`r fmt_num(territor
 
 En `r ultimo`, las tasas ajustadas fueron `r fmt_num(varones$tasa_ajustada, 0)` en varones y `r fmt_num(mujeres$tasa_ajustada, 0)` en mujeres por 100.000 (razón V/M: `r fmt_num(varones$tasa_ajustada / mujeres$tasa_ajustada, 2)`).
 
-```{r grafico-sexo-edad, fig-alt="Tasas específicas de mortalidad de mujeres y varones por cinco grupos amplios de edad."}
+```{r}
+#| label: grafico-sexo-edad
+#| fig-alt: "Tasas específicas de mortalidad de mujeres y varones por cinco grupos amplios de edad."
 sex_edad <- edad[anio == ultimo]
 ggplot(sex_edad, aes(x = grupo_edad_5, y = tasa, color = sexo, group = sexo)) +
   geom_line(linewidth = .8) + geom_point(size = 2.4) +

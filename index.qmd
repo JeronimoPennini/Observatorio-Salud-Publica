@@ -172,7 +172,9 @@ div(
 
 La línea resume la tasa ajustada por edad para todas las causas. El aumento de 2020–2021 coincide con la pandemia; la serie descriptiva no separa el efecto de COVID-19 de otros factores. El quiebre punteado señala el cambio de base de proyecciones del Censo 2010 al Censo 2022.
 
-```{r grafico-portada-tendencia, fig-alt="Serie de la tasa nacional ajustada por edad, todas las causas, de 2010 a 2024. Se señala el período de pandemia de 2020 a 2021 y el empalme de proyecciones censales de 2022."}
+```{r}
+#| label: grafico-portada-tendencia
+#| fig-alt: "Serie de la tasa nacional ajustada por edad, todas las causas, de 2010 a 2024. Se señala el período de pandemia de 2020 a 2021 y el empalme de proyecciones censales de 2022."
 ggplot(serie_nacional, aes(x = anio, y = tasa_ajustada)) +
   geom_line(color = "#264653", linewidth = 1) +
   geom_point(color = "#2a9d8f", size = 2) +
