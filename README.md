@@ -8,6 +8,8 @@ Sitio web estático y flujo de análisis reproducible en **R + Quarto** sobre la
 
 ## Qué incluye actualmente
 
+- **DALYs (`daly.qmd`):** mapa de rectángulos interactivo para las estimaciones nacionales de carga de enfermedad de la OMS, con vistas por grupo de causas y tipo de cáncer, filtros de edad y sexo, y descarga CSV.
+
 - **Portada (`index.qmd`):** tarjetas de indicadores clave del último año disponible (`2024`) y resumen nacional de los 10 grupos de causas CIE-10 generados directamente desde los datos procesados.
 - **Mapa provincial (`mortalidad/mapa.qmd`):** mapa coroplético `leaflet` de las 24 jurisdicciones con selectores de grupo de causas CIE-10, sexo y año (`2010–2024`), leyenda dinámica e intervalos de confianza del 95% (Gamma, Fay & Feuer, 1997).
 - **Tendencias (`mortalidad/tendencias.qmd`):** series temporales interactivas `plotly` comparando las 24 jurisdicciones frente al **Total País**, con aislamiento desde la leyenda y señalización del empalme de bases censales `2010–2021` / `2022–2024`.
@@ -61,6 +63,8 @@ Rscript R/01_descarga.R
 Rscript R/02_limpieza.R
 Rscript R/03_tasas.R
 ```
+
+El CSV de DALYs se puede regenerar con `python R/06_daly_oms.py <directorio>` usando Python con `openpyxl`. El directorio debe contener los ocho archivos XLSX de DALYs por país, edad y sexo de [Global Health Estimates 2023 de la OMS](https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys), guardados como `AAAA.xlsx`. El sitio renderiza con el subconjunto argentino versionado.
 
 ## Publicación automática
 

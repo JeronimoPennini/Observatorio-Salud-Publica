@@ -249,6 +249,29 @@ body.quarto-dark {
   box-shadow: var(--obs-shadow);
 }
 
+.obs-daly-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.9rem;
+}
+
+.obs-daly-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.obs-daly-legend > span > span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.2rem;
+}
+
+#daly-explorer details {
+  margin: 1rem 0;
+}
+
 /* Pie de fuente y fecha debajo de cada gráfico, mapa y tabla */
 .obs-source-note {
   font-size: 0.82rem;

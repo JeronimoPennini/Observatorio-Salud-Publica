@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - data/manual/remediar_botiquines_jurisdiccion_2022.csv
+    - data/processed/daly_argentina_oms.csv
   render:
     - "*.qmd"
     - "mortalidad/*.qmd"
@@ -30,6 +31,8 @@ website:
             href: mortalidad/tablas.qmd
           - text: "Metodología y validación"
             href: mortalidad/metodologia.qmd
+      - text: "DALYs"
+        href: daly.qmd
       - text: "Remediar"
         menu:
           - text: "Resumen del monitor"

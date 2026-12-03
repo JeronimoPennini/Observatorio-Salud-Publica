@@ -1,0 +1,67 @@
+---
+title: "DALYs en Argentina"
+subtitle: "Años de vida saludable perdidos por causa, edad y sexo"
+page-layout: full
+toc: false
+---
+
+Un DALY equivale a un año de vida saludable perdido. El indicador suma los años perdidos por muerte prematura y los años vividos con discapacidad. Cada rectángulo representa una causa y su superficie indica cuánto aporta al total de la vista seleccionada.
+
+```{r explorer}
+library(data.table)
+library(htmltools)
+library(plotly)
+source("R/site_helpers.R")
+
+daly <- fread(ruta_proyecto("data/processed/daly_argentina_oms.csv"), encoding = "UTF-8")
+years <- sort(unique(daly$anio), decreasing = TRUE)
+
+filter_field <- function(id, label, choices, labels = choices) {
+  div(
+    class = "obs-control-group",
+    tags$label(`for` = id, label),
+    tags$select(id = id, Map(function(value, text) tags$option(value = value, text), choices, labels))
+  )
+}
+
+div(
+  id = "daly-explorer",
+  div(
+    class = "obs-controls",
+    filter_field("daly-view", "Causas", c("cancer", "grupos"), c("Tipos de cáncer", "Grupos de causas")),
+    filter_field("daly-year", "Año", years),
+    filter_field("daly-sex", "Sexo", c("Persons", "Females", "Males"), c("Ambos sexos", "Mujeres", "Varones")),
+    filter_field("daly-age", "Edad", c("All ages", "0-4", "5-14", "15-29", "30-49", "50-59", "60-69", "70+"),
+                 c("Todas las edades", "0–4", "5–14", "15–29", "30–49", "50–59", "60–69", "70 y más")),
+    filter_field("daly-unit", "Medida", c("daly", "tasa"), c("DALYs totales", "DALYs por 100.000 habitantes"))
+  ),
+  tags$p(id = "daly-summary", class = "obs-summary-strip", role = "status"),
+  tags$p(id = "daly-legend", class = "obs-daly-legend"),
+  div(
+    class = "obs-widget-box",
+    htmlwidgets::onRender(
+      plot_ly(type = "treemap", labels = "Cargando", parents = "", values = 1, height = 550),
+      paste(readLines(ruta_proyecto("assets/daly.js"), encoding = "UTF-8"), collapse = "\n"),
+      data = as.list(daly)
+    )
+  ),
+  tags$details(
+    tags$summary("Ver los valores del gráfico"),
+    div(class = "table-responsive", tags$table(
+      class = "table",
+      tags$caption("Causas de la selección actual, ordenadas por DALYs"),
+      tags$thead(tags$tr(tags$th(scope = "col", "Causa"), tags$th(scope = "col", "DALYs"),
+                        tags$th(scope = "col", "DALYs por 100.000"), tags$th(scope = "col", "% de la vista"))),
+      tags$tbody(id = "daly-table")
+    ))
+  )
+)
+```
+
+[Descargar datos de Argentina (CSV)](data/processed/daly_argentina_oms.csv){download="daly_argentina_oms.csv"}
+
+Los datos son estimaciones **nacionales** para los cortes de 2000, 2010, 2015 y 2019–2023. Las tasas por 100.000 usan la población del mismo año, sexo y grupo de edad informada por la OMS. Son tasas brutas. Al cambiar de total a tasa, la proporción de cada rectángulo se mantiene porque todas las causas usan el mismo denominador. En la vista de cáncer, el porcentaje se calcula sobre los tumores malignos. Las causas con valor cero quedan visibles en la tabla.
+
+Fuente: [OMS, Global Health Estimates 2023 — carga de enfermedad por causa, edad, sexo y país](https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys).
+
+[Explorar la mortalidad provincial](mortalidad/mapa.qmd)
