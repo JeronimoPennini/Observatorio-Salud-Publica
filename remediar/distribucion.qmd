@@ -31,9 +31,9 @@ stopifnot(nrow(envios) == 24L, anyDuplicated(envios$cod_prov) == 0L,
 envios <- merge(envios, cobertura[, .(cod_prov, nombre_corto, pob_total, sin_os_prepaga,
                                       pct_sin_os_prepaga)], by = "cod_prov")
 envios[, `:=`(
-  botiquines_por_100mil_sin_cobertura := 1e5 * botiquines / sin_os_prepaga,
-  tratamientos_por_1000_sin_cobertura := 1e3 * tratamientos / sin_os_prepaga,
-  tratamientos_por_botiquin := tratamientos / botiquines
+  botiquines_por_100mil_sin_cobertura = 1e5 * botiquines / sin_os_prepaga,
+  tratamientos_por_1000_sin_cobertura = 1e3 * tratamientos / sin_os_prepaga,
+  tratamientos_por_botiquin = tratamientos / botiquines
 )]
 setorder(envios, -botiquines_por_100mil_sin_cobertura)
 mayor_tasa <- envios[1]
