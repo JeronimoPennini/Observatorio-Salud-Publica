@@ -46,7 +46,7 @@ Compará la mortalidad por causa, sexo y año en las `r n_provincias` jurisdicci
 
 ::: {.obs-quick-links}
 [Explorar el mapa](mortalidad/mapa.qmd){.btn .btn-primary}
-[Leer el análisis](#lectura-epidemiologica){.btn .btn-outline-primary}
+[Leer los hallazgos](#lectura-epidemiologica){.btn .btn-outline-primary}
 [Explorar los DALYs](daly.qmd){.btn .btn-outline-primary}
 [Abrir el monitor Remediar](remediar/index.qmd){.btn .btn-outline-primary}
 :::
@@ -109,13 +109,15 @@ div(
 
 `r nota_fuente()`
 
-## Lectura epidemiológica {#lectura-epidemiologica}
+## Hallazgos epidemiológicos {#lectura-epidemiologica}
 
 - **Evolución nacional.** La tasa ajustada pasó de `r fmt_num(nac_base$tasa_ajustada)` en `r nac_base$anio` a `r fmt_num(nac_total$tasa_ajustada)` en `r anio_max` por 100.000 habitantes. El cambio fue de `r cambio_tasa_label` %. [Ver tendencias](mortalidad/tendencias.qmd).
 - **Razón de mortalidad por sexo.** En `r anio_max`, la tasa ajustada por edad fue de **`r fmt_num(tasa_varones / tasa_mujeres)` en varones por cada 1 en mujeres**. Las tasas fueron de `r fmt_num(tasa_varones)` y `r fmt_num(tasa_mujeres)` por 100.000 habitantes, respectivamente. [Explorar por sexo](mortalidad/tablas.qmd).
 - **Concentración por causas.** `r paste(causas_frecuentes$grupo_causa, collapse = ", ")` reunieron el `r fmt_num(pct_causas_frecuentes, 1)` % de las defunciones incluidas en `r anio_max`. [Consultar el desglose](#resumen-nacional).
 
 Las comparaciones usan tasas ajustadas por edad. La participación de cada causa se calcula sobre el número de defunciones incluidas. [Metodología y validación](mortalidad/metodologia.qmd).
+
+[Ver el análisis epidemiológico completo](mortalidad/analisis.qmd)
 
 ## Exploración por módulos
 

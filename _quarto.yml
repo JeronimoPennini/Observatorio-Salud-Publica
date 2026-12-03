@@ -21,8 +21,10 @@ website:
         href: index.qmd
       - text: "Mortalidad"
         menu:
-          - text: "Lectura epidemiológica"
+          - text: "Hallazgos epidemiológicos"
             href: index.qmd#lectura-epidemiologica
+          - text: "Análisis epidemiológico"
+            href: mortalidad/analisis.qmd
           - text: "Mapa provincial"
             href: mortalidad/mapa.qmd
           - text: "Tendencias 2010–2024"
@@ -37,6 +39,8 @@ website:
         menu:
           - text: "Resumen del monitor"
             href: remediar/index.qmd
+          - text: "Análisis epidemiológico"
+            href: remediar/analisis.qmd
           - text: "Qué salió y para qué sirve (2021 vs. 2026)"
             href: remediar/listado.qmd
           - text: "Población expuesta por provincia"

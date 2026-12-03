@@ -7,6 +7,8 @@ toc: false
 
 Un DALY equivale a un año de vida saludable perdido. El indicador suma los años perdidos por muerte prematura y los años vividos con discapacidad. Cada rectángulo representa una causa y su superficie indica cuánto aporta al total de la vista seleccionada.
 
+**Ámbito geográfico:** Argentina, total nacional. La serie de la OMS usada en el gráfico publica estimaciones por país. Para comparar provincias están disponibles las [tasas de mortalidad por jurisdicción](mortalidad/mapa.qmd).
+
 ```{r explorer}
 library(data.table)
 library(htmltools)

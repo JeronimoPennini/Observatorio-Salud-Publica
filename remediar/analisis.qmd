@@ -1,0 +1,38 @@
+---
+title: "Análisis epidemiológico de Remediar"
+subtitle: "Cambio normativo y exposición de las personas con cobertura pública exclusiva"
+toc: true
+---
+
+```{r setup}
+library(data.table)
+source("../R/site_helpers.R")
+cobertura <- as.data.table(readRDS(ruta_proyecto("data/processed/remediar_exposicion_prov.rds")))
+pais <- cobertura[cod_prov == "00"]
+jurisdicciones <- cobertura[cod_prov != "00"][order(-pct_solo_publico)]
+mayor <- jurisdicciones[1]
+menor <- jurisdicciones[.N]
+volumen <- jurisdicciones[which.max(solo_publico)]
+```
+
+## Qué cambió
+
+En octubre de 2026, la Resolución 1447/2026 derogó el listado general de medicamentos esenciales de 2021 y aprobó un listado para la prevención y el tratamiento de enfermedades vasculares en el primer nivel de atención. El [comparador del Observatorio](listado.qmd) muestra los principios activos y las presentaciones de cada anexo. El Ministerio informó que acordó un botiquín de transición hasta fines de 2026 para dar tiempo a las jurisdicciones a organizar sus compras. La disponibilidad efectiva depende de los envíos, el stock y la reposición de cada centro de salud. [Resolución 1447/2026](https://www.argentina.gob.ar/normativa/nacional/norma-431254/texto) · [Comunicado del Ministerio de Salud](https://www.argentina.gob.ar/noticias/el-programa-remediar-se-reformula-para-priorizar-la-atencion-de-enfermedades-vasculares).
+
+## Quiénes están más expuestos
+
+En el Censo 2022, `r fmt_entero(pais$solo_publico)` personas en viviendas particulares declararon depender exclusivamente del sistema público, el **`r fmt_num(pais$pct_solo_publico, 1)` %** del total de ese universo. En mujeres de 15 a 49 años la proporción fue de `r fmt_num(pais$pct_muj_15_49_solo_publico, 1)` %. La participación provincial fue de `r fmt_num(mayor$pct_solo_publico, 1)` % en `r mayor$nombre_corto` y `r fmt_num(menor$pct_solo_publico, 1)` % en `r menor$nombre_corto`, los extremos observados. En términos absolutos, `r volumen$nombre_corto` reunió la mayor cantidad, con `r fmt_entero(volumen$solo_publico)` personas. Estas cifras describen cobertura declarada en 2022. El número de personas que usa cada medicamento requiere registros de dispensación o una encuesta específica. [Resultados del Censo 2022, INDEC](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165?lang=es) · [Explorar la cobertura por provincia](exposicion.qmd).
+
+En la 4.ª ENFR, el `r fmt_num(pais$enfr_hta_pct, 1)` % declaró presión arterial elevada y el `r fmt_num(pais$enfr_dbt_pct, 1)` % declaró glucemia elevada o diabetes. Son antecedentes de 2018 en adultos de localidades de 5.000 habitantes o más, para el conjunto de coberturas. Estimar cuántas personas tienen a la vez una condición, cobertura pública exclusiva y una indicación farmacológica requiere datos que midan conjuntamente esas características. [Resultados definitivos de la 4.ª ENFR](https://www.indec.gob.ar/ftp/cuadros/publicaciones/enfr_2018_resultados_definitivos.pdf).
+
+## Cómo podría afectar el acceso
+
+Para quienes antes retiraban en un CAPS un medicamento ausente del nuevo listado, la continuidad depende de que exista provisión provincial, municipal o de otro programa, y de que pueda obtenerse a tiempo. Si la provisión gratuita se interrumpe, las personas pueden afrontar más viajes y consultas, pagar de bolsillo o demorar el tratamiento. Los tratamientos crónicos que requieren reposiciones periódicas son especialmente sensibles a ese mecanismo. A su vez, la priorización vascular podría mejorar la continuidad de los medicamentos incluidos allí donde haya stock y dispensación regular.
+
+Una evaluación histórica de Remediar encontró un efecto redistributivo de la provisión gratuita sobre el gasto en medicamentos. Ese antecedente ayuda a entender el riesgo económico de perder una fuente gratuita. La magnitud posterior a 2026 dependerá de cuánto cubran las jurisdicciones y de qué ocurra con la dispensa efectiva. [Estudio de impacto redistributivo en la Revista Argentina de Salud Pública](https://rasp.msal.gov.ar/index.php/rasp/article/view/259).
+
+## Cómo medir el impacto
+
+Los primeros resultados a observar son días sin stock por medicamento, proporción de recetas dispensadas completas, tiempo entre reposiciones y gasto de bolsillo. Para distinguir el efecto de la reforma de tendencias previas y de otros cambios, hacen falta mediciones comparables antes y después, por CAPS o jurisdicción, con fechas de transición y registros de compras alternativas. Una serie temporal interrumpida podría evaluar cambios de nivel y tendencia si se dispone de suficientes observaciones y se consideran estacionalidad y cambios simultáneos. [Bernal, Cummins y Gasparrini, metodología de series temporales interrumpidas](https://doi.org/10.1093/ije/dyw098).
+
+La [línea de base de distribución](distribucion.qmd) describe envíos de 2022. Los efectos sobre acceso, continuidad terapéutica y resultados clínicos quedan por medir.

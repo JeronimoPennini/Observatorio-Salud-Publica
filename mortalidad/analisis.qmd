@@ -1,0 +1,78 @@
+---
+title: "Análisis epidemiológico"
+subtitle: "Mortalidad por todas las causas en Argentina, 2010–2024"
+toc: true
+---
+
+```{r setup}
+library(data.table)
+source("../R/site_helpers.R")
+
+tasas <- cargar_tasas_mortalidad()[cod_causa == "total"]
+nacional <- tasas[cod_prov == "00" & sexo == "Ambos sexos"][order(anio)]
+ultimo <- max(nacional$anio)
+serie <- setNames(nacional$tasa_ajustada, nacional$anio)
+pico <- nacional[which.max(tasa_ajustada)]
+cambio <- function(inicio, fin) fmt_num(100 * (serie[[fin]] / serie[[inicio]] - 1), 1)
+
+territorio <- tasas[anio == ultimo & cod_prov != "00" & sexo == "Ambos sexos"][order(-tasa_ajustada)]
+alta <- territorio[1]
+baja <- territorio[.N]
+sexos <- tasas[anio == ultimo & cod_prov == "00" & sexo != "Ambos sexos"]
+varones <- sexos[sexo == "Varones"]
+mujeres <- sexos[sexo == "Mujeres"]
+
+def <- as.data.table(readRDS(ruta_proyecto("data/processed/defunciones_limpias.rds")))
+pob <- as.data.table(readRDS(ruta_proyecto("data/processed/poblacion_limpia.rds")))
+claves <- c("anio", "cod_prov", "sexo", "grupo_edad_5")
+edad <- merge(
+  def[anio %in% c(2019L, 2021L, ultimo) & cod_prov == "00" & cod_causa == "total"],
+  pob[anio %in% c(2019L, 2021L, ultimo) & cod_prov == "00"],
+  by = claves
+)
+stopifnot(nrow(edad) == 45L, !anyDuplicated(edad[, ..claves]), all(edad$poblacion > 0))
+edad[, tasa := 1e5 * defunciones / poblacion]
+edad_ultimo <- edad[anio == ultimo & sexo == "Ambos sexos"][order(grupo_edad_5)]
+stopifnot(sum(edad_ultimo$defunciones) == nacional[anio == ultimo, defunciones])
+edad_tabla <- dcast(edad[anio == ultimo], grupo_edad_5 ~ sexo, value.var = "tasa")
+edad_tiempo <- dcast(edad[sexo == "Ambos sexos"], grupo_edad_5 ~ anio, value.var = "tasa")
+```
+
+## Evolución temporal
+
+La tasa nacional ajustada por edad pasó de `r fmt_num(serie[["2010"]])` por 100.000 habitantes en 2010 a `r fmt_num(serie[["2019"]])` en 2019. En 2020 alcanzó `r fmt_num(serie[["2020"]])` y llegó al máximo de la serie en `r pico$anio`, con `r fmt_num(pico$tasa_ajustada)` por 100.000. Entre 2019 y 2021 aumentó un `r cambio("2019", "2021")` %. El aumento coincide con la pandemia. La serie de todas las causas por sí sola no permite separar la mortalidad atribuida a COVID-19 de otros cambios concurrentes.
+
+Entre 2022 y 2024 el cambio fue de `r cambio("2022", "2024")` %. Dentro de ese período, la tasa bajó a `r fmt_num(serie[["2023"]])` en 2023 y subió un `r cambio("2023", "2024")` % en 2024, hasta `r fmt_num(serie[["2024"]])` por 100.000. Las comparaciones que atraviesan 2021–2022 incluyen un cambio en las proyecciones demográficas del INDEC. [Explorar tendencias por causa y jurisdicción](tendencias.qmd).
+
+## Diferencias entre jurisdicciones
+
+En `r ultimo`, `r alta$nombre_corto` tuvo la mayor tasa ajustada observada, con `r fmt_num(alta$tasa_ajustada)` por 100.000 (IC 95 % `r fmt_num(alta$ic_inf)`–`r fmt_num(alta$ic_sup)`). El valor más bajo se observó en `r baja$nombre_corto`, con `r fmt_num(baja$tasa_ajustada)` (IC 95 % `r fmt_num(baja$ic_inf)`–`r fmt_num(baja$ic_sup)`). La razón entre ambas tasas fue de `r fmt_num(alta$tasa_ajustada / baja$tasa_ajustada)` y la diferencia absoluta de `r fmt_num(alta$tasa_ajustada - baja$tasa_ajustada)` por 100.000.
+
+El ajuste aplica una distribución por edad común. Los intervalos cuantifican la variabilidad estadística de cada tasa. Las diferencias también pueden reflejar perfiles de causas, condiciones de vida, acceso a atención o diferencias en los registros. Se trata de comparaciones descriptivas entre poblaciones. [Explorar el mapa provincial](mapa.qmd).
+
+## Diferencias entre sexos
+
+En `r ultimo`, la tasa ajustada fue de `r fmt_num(varones$tasa_ajustada)` por 100.000 en varones y de `r fmt_num(mujeres$tasa_ajustada)` en mujeres. Esto equivale a `r fmt_num(varones$tasa_ajustada / mujeres$tasa_ajustada)` en varones por cada 1 en mujeres, con una diferencia de `r fmt_num(varones$tasa_ajustada - mujeres$tasa_ajustada)` por 100.000. El cociente compara tasas, que usan las poblaciones de cada sexo como denominador. El detalle por edad permite ver cuánto cambia esa brecha según el tramo.
+
+## Diferencias entre grupos etarios
+
+En `r ultimo`, el grupo de 75 años y más concentró el `r fmt_num(100 * tail(edad_ultimo$defunciones, 1) / sum(edad_ultimo$defunciones), 1)` % de las defunciones incluidas. Su tasa fue de `r fmt_num(tail(edad_ultimo$tasa, 1))` por 100.000 personas de ese grupo. La proporción de defunciones describe el peso del grupo en el total, mientras que la tasa indica su frecuencia en relación con el tamaño del grupo.
+
+```{r age-table}
+tabla <- merge(edad_tiempo, edad_tabla[, .(grupo_edad_5, Mujeres, Varones)], by = "grupo_edad_5")
+tabla[, grupo_edad_5 := c("0–14", "15–34", "35–54", "55–74", "75 y más")]
+for (columna in setdiff(names(tabla), "grupo_edad_5")) {
+  tabla[, (columna) := fmt_num(get(columna), 1)]
+}
+knitr::kable(
+  tabla,
+  col.names = c("Edad", "2019", "2021", as.character(ultimo), paste("Mujeres", ultimo), paste("Varones", ultimo)),
+  caption = "Defunciones por 100.000 habitantes del mismo grupo etario. Las columnas por año corresponden a ambos sexos."
+)
+```
+
+Los tramos amplios pueden reunir edades con mortalidad muy diferente. Para comparar el total de una jurisdicción con otra se usan las tasas ajustadas, mientras que para comparar edades se usan las tasas específicas del cuadro.
+
+## Fuentes y método
+
+Las tasas combinan defunciones registradas por la DEIS y proyecciones de población del INDEC. Las tasas ajustadas aplican el método directo con la población estándar mundial de la OMS y los IC 95 % se calcularon con el método gamma de Fay y Feuer. La [metodología del Observatorio](metodologia.qmd) documenta pesos, exclusiones y validación nacional. [Fay y Feuer, 1997](https://wonder.cdc.gov/controller/pdf/FayFeuerConfidenceIntervals.pdf).
