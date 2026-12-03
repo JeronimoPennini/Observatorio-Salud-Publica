@@ -63,6 +63,20 @@
     "text": "Tabla provincial descargable (25 jurisdicciones)\n\n\n\nCenso 2022 (población en viviendas particulares) y 4ª ENFR 2018 (autorreporte 18+ en localidades de 5.000+ hab.).\nDescargar CSV\n\n\n\n\n\n\n\n\n\n\nFuente: INDEC Censo 2022 (Resultados definitivos) e INDEC/MSAL 4ª ENFR (2018). Condiciones sin tabulado provincial en 4ª ENFR 2018 (asma/EPOC, hipotiroidismo, epilepsia, infecciones agudas, Chagas, tuberculosis) se excluyen sin imputación. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
   },
   {
+    "objectID": "remediar/costo.html",
+    "href": "remediar/costo.html",
+    "title": "Calculadora de gasto mensual de bolsillo",
+    "section": "",
+    "text": "Esta herramienta permite sumar un escenario de gasto mensual para medicamentos. Ingresá el precio por envase y la cantidad de envases al mes que quieras considerar. El resultado se calcula en tu navegador y no se guarda ni se envía."
+  },
+  {
+    "objectID": "remediar/costo.html#fórmula",
+    "href": "remediar/costo.html#fórmula",
+    "title": "Calculadora de gasto mensual de bolsillo",
+    "section": "Fórmula",
+    "text": "Fórmula\nPara cada fila se calcula precio por envase × envases al mes. El total suma los subtotales ingresados. Se pueden usar cantidades fraccionarias cuando corresponda a un prorrateo; el resultado es una estimación aritmética del escenario, no un gasto observado.\nLos valores ingresados solo se procesan en el navegador durante la sesión; la página no precarga precios ni los transmite a un servidor."
+  },
+  {
     "objectID": "mortalidad/tablas.html",
     "href": "mortalidad/tablas.html",
     "title": "Tablas de mortalidad y descarga",
@@ -168,17 +182,38 @@
     "text": "Hacé doble clic sobre una jurisdicción en la leyenda para aislarla y compararla con facilidad, o un clic simple para ocultar/mostrar líneas. La línea roja gruesa representa el Total País y la línea vertical punteada marca el empalme de denominadores censales (2010–2021 base Censo 2010 vs. 2022–2024 base Censo 2022).\n\n\n\n\nGrupo de causas (CIE-10)\n\nTodas las causas (A00-Y98 (incluye códigos U))\nEnfermedades del sistema circulatorio (I00-I99)\nTumores malignos (C00-C97)\nEnfermedades del sistema respiratorio (J00-J99)\nEnfermedades infecciosas y parasitarias (A00-B99)\nCausas externas (V01-Y98)\nDiabetes mellitus (E10-E14)\nCOVID-19 (U07.1, U07.2, U10.9 (excluye U12))\nCausas mal definidas (R00-R99)\nResto de causas (Resto de códigos CIE-10 válidos)\n\n\n\nSexo\n\nAmbos sexos\nVarones\nMujeres\n\n\n\nIndicador\n\nTasa ajustada por edad (OMS)\nTasa bruta\n\n\n\n\n\n\nSugerencia: doble clic en la leyenda para aislar una provincia; clic simple para activar/ocultar.\nMostrar todas las jurisdicciones\n\n\n\n\n\n\n\n\n\n\n\n\nFuente: DEIS (Ministerio de Salud de la Nación, defunciones 2010–2024) e INDEC (proyecciones base Censo 2010 para 2010–2021 y base Censo 2022 para 2022–2024). Estandarización directa OMS 2000–2025. Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
   },
   {
+    "objectID": "remediar/distribucion.html",
+    "href": "remediar/distribucion.html",
+    "title": "Distribución territorial de botiquines y tratamientos",
+    "section": "",
+    "text": "NotaAlcance temporal\n\n\n\nLa fuente disponible en este módulo es un corte anual de 2022, no una serie mensual ni una medición posterior a la Resolución 1447/2026. Sirve como referencia histórica de distribución territorial; no permite atribuir cambios a la resolución ni evaluar suficiencia, recepción efectiva o disponibilidad en cada centro de salud.\nPara incorporar el seguimiento mensual se necesitan registros de botiquines y tratamientos distribuidos por mes y jurisdicción, con la fecha de corte y el alcance de cada período. El portal oficial ofrece una consulta de estado de envíos por establecimiento. Información para equipos de salud de Remediar."
+  },
+  {
+    "objectID": "remediar/distribucion.html#resumen-del-corte",
+    "href": "remediar/distribucion.html#resumen-del-corte",
+    "title": "Distribución territorial de botiquines y tratamientos",
+    "section": "Resumen del corte",
+    "text": "Resumen del corte\n\n\n\n\nBotiquines del detalle jurisdiccional\n183.360\nSuma de las 24 jurisdicciones informadas en el cuadro del informe.\n\n\nTratamientos distribuidos\n37.947.215\nSuma de las 24 jurisdicciones.\n\n\nMayor cantidad informada\nBuenos Aires\n40.418 botiquines en 2022.\n\n\nMenor cantidad informada\nTierra del Fuego\n591 botiquines en 2022."
+  },
+  {
+    "objectID": "remediar/distribucion.html#botiquines-informados-por-jurisdicción",
+    "href": "remediar/distribucion.html#botiquines-informados-por-jurisdicción",
+    "title": "Distribución territorial de botiquines y tratamientos",
+    "section": "Botiquines informados por jurisdicción",
+    "text": "Botiquines informados por jurisdicción\nDescargar el detalle jurisdiccional de 2022 (CSV)\n\n\n\n\n\n\n\n\n\n\n\n\nLa tasa por 100.000 habitantes es una razón descriptiva usando la población total del Censo 2022. No ajusta por cantidad de CAPS, población efectivamente atendida, composición del botiquín ni necesidades sanitarias.\nEl programa contabiliza los tratamientos a partir de las unidades de medicamento necesarias para cubrir una prescripción según sus criterios operativos. La cifra describe el volumen distribuido a los centros de salud.\n\n\n\n\n\n\nAdvertenciaDiferencia entre cuadros del informe\n\n\n\nEl detalle por jurisdicción suma 183.360 botiquines. El informe también comunica 280.358 botiquines como total anual, incluyendo botiquines de otros programas y direcciones del Ministerio. Son universos distintos y no deben confundirse.\n\n\nLos cuadros jurisdiccionales de tratamientos y botiquines y la definición de las metas físicas figuran en las páginas 8–10 del informe. La población se toma del Censo 2022 procesado en el módulo de exposición. Programa Nacional Remediar, Informe de Gestión 2022.\n\nFuente: Programa Nacional Remediar, Informe de Gestión 2022 (detalle jurisdiccional); INDEC, Censo 2022 (denominador poblacional). Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+  },
+  {
     "objectID": "remediar/index.html",
     "href": "remediar/index.html",
     "title": "Monitor de acceso a medicamentos esenciales (Remediar)",
     "section": "",
-    "text": "ImportanteAlcance metodológico estricto\n\n\n\nEste monitor mide exposición al cambio de política nacional de medicamentos esenciales (qué fármacos dejaron de integrar el vademécum de referencia, qué poblaciones y provincias presentan mayor cobertura pública exclusiva y carga epidemiológica asociada, y cuál es el costo estimado de reemplazo de bolsillo). No mide impacto en resultados clínicos ni mortalidad; funciona como línea de base reproducible para una evaluación futura."
+    "text": "ImportanteAlcance metodológico estricto\n\n\n\nEl monitor reúne una comparación de los listados oficiales, indicadores previos al cambio sobre cobertura pública y carga epidemiológica, una línea de base de distribución y una calculadora de gasto para escenarios ingresados por quien consulta. Estos módulos describen la exposición potencial al cambio normativo."
   },
   {
     "objectID": "remediar/index.html#módulos-del-monitor",
     "href": "remediar/index.html#módulos-del-monitor",
     "title": "Monitor de acceso a medicamentos esenciales (Remediar)",
     "section": "Módulos del monitor",
-    "text": "Módulos del monitor\n\n\n\n\n\n1. Qué salió y para qué sirve\n\nComparación completa de los anexos oficiales de la Res. MS 3424/2021 (128 ítems) y la Res. MS 1447/2026 (6 principios activos DCI) con clasificación WHO ATC.\n\n\n\n2. Población expuesta por provincia\n\nCobertura pública exclusiva por provincia (Censo 2022 y validación EPH en 31 aglomerados), mujeres 15–49 años y prevalencias de la 4ª ENFR (2018).\n\n\n3. Distribución de botiquines (en construcción)\nSeguimiento mensual de envíos jurisdiccionales de botiquines y tratamientos.\n\n\n4–5. Costo de bolsillo y contexto (en construcción)\nCalculadora interactiva de gasto mensual de bolsillo y marco normativo del Plan Nacional de Salud Vascular 2026–2030.\n\n\n\n\n\nFuente: Boletín Oficial de la República Argentina (Resoluciones MS 3424/2021 y 1447/2026). Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
+    "text": "Módulos del monitor\n\n\n\n\n\n1. Qué salió y para qué sirve\n\nComparación completa de los anexos oficiales de la Res. MS 3424/2021 (128 ítems) y la Res. MS 1447/2026 (6 principios activos DCI) con clasificación WHO ATC.\n\n\n\n2. Población expuesta por provincia\n\nCobertura pública exclusiva por provincia (Censo 2022 y validación EPH en 31 aglomerados), mujeres 15–49 años y prevalencias de la 4ª ENFR (2018).\n\n\n\n3. Calculadora de gasto mensual\n\nEstimá un escenario con precios y cantidades que ingreses. La herramienta no precarga valores ni recomienda tratamientos.\n\n\n\n4. Distribución de botiquines y tratamientos (2022)\n\nLínea de base anual con gráfico, tabla y descarga del detalle para las 24 jurisdicciones.\n\n\n\n\n\nFuente: Boletín Oficial de la República Argentina (Resoluciones MS 3424/2021 y 1447/2026). Actualización de base procesada: 03/12/2026 · Renderizado: 03/12/2026."
   }
 ]
