@@ -34,7 +34,11 @@ base <- merge(def[anio %in% 2015:2021 & cod_prov == "00" & sexo == "Ambos sexos"
 base[, tasa := 1e5 * defunciones / poblacion]
 modelos <- base[anio %in% 2015:2019, .(modelo = list(lm(tasa ~ anio))), by = "grupo_edad_5"]
 pred <- merge(base[anio %in% 2020:2021], modelos, by = "grupo_edad_5")
-pred[, esperadas := pmax(0, predict(modelo[[1]], newdata = .SD) * poblacion / 1e5), by = .(grupo_edad_5, anio)]
+pred[, esperadas := {
+  modelo_edad <- modelo[[1]]
+  tasa_esperada <- predict(modelo_edad, newdata = data.frame(anio = as.numeric(.BY$anio)))
+  pmax(0, tasa_esperada * poblacion / 1e5)
+}, by = .(grupo_edad_5, anio)]
 exceso <- pred[, .(Observadas = sum(defunciones), Esperadas = sum(esperadas)), by = anio]
 exceso[, `Exceso estimado` := Observadas - Esperadas]
 
