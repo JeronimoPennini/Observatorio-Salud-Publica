@@ -420,7 +420,7 @@ fig_eph <- plot_ly(eph_dt, x = ~etiqueta, height = 390) |>
     hovertemplate = "<b>%{x}</b><br>Estimación: %{y:.1f}%<br>IC 95 % aprox.: %{customdata[0]:.1f}–%{customdata[1]:.1f}%<extra></extra>"
   ) |>
   add_trace(
-    y = ~pct_hasta_17_solo_pub,
+    data = eph_dt, x = ~etiqueta, y = ~pct_hasta_17_solo_pub,
     name = "Hasta 17 años",
     type = "scatter",
     mode = "lines",
@@ -428,7 +428,7 @@ fig_eph <- plot_ly(eph_dt, x = ~etiqueta, height = 390) |>
     hovertemplate = "<b>%{x}</b><br>Hasta 17 años: %{y:.1f}%<extra></extra>"
   ) |>
   add_trace(
-    y = ~pct_18_64_solo_pub,
+    data = eph_dt, x = ~etiqueta, y = ~pct_18_64_solo_pub,
     name = "18 a 64 años",
     type = "scatter",
     mode = "lines",
@@ -436,7 +436,7 @@ fig_eph <- plot_ly(eph_dt, x = ~etiqueta, height = 390) |>
     hovertemplate = "<b>%{x}</b><br>18 a 64 años: %{y:.1f}%<extra></extra>"
   ) |>
   add_trace(
-    y = ~pct_65_mas_solo_pub,
+    data = eph_dt, x = ~etiqueta, y = ~pct_65_mas_solo_pub,
     name = "65 años y más",
     type = "scatter",
     mode = "lines",

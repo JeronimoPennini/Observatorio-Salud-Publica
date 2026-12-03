@@ -56,10 +56,11 @@ variacion_22_25 <- 100 * (serie_nacional[anio == 2025, tratamientos] /
                            serie_nacional[anio == 2022, tratamientos] - 1)
 
 geo <- readRDS(ruta_proyecto("data/processed/provincias_geo.rds"))
-mapa_dt <- merge(geo, envios, by = "cod_prov", all = FALSE, sort = FALSE)
+geo_mapa <- geo[, "cod_prov", drop = FALSE]
+mapa_dt <- merge(geo_mapa, envios, by = "cod_prov", all = FALSE, sort = FALSE)
 mapa_dt <- mapa_dt[match(geo$cod_prov, mapa_dt$cod_prov), ]
 prov_exposicion <- merge(cobertura, caidas[, .(cod_prov, caida_tratamientos_pct)], by = "cod_prov")
-mapa_caidas <- merge(geo, prov_exposicion, by = "cod_prov", all = FALSE, sort = FALSE)
+mapa_caidas <- merge(geo_mapa, prov_exposicion, by = "cod_prov", all = FALSE, sort = FALSE)
 mapa_caidas <- mapa_caidas[match(geo$cod_prov, mapa_caidas$cod_prov), ]
 setorder(prov_exposicion, -caida_tratamientos_pct)
 ```

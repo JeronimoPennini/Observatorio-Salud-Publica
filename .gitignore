@@ -2,6 +2,9 @@
 data/raw/*
 !data/raw/.gitkeep
 
+# Herramientas locales instaladas para renderizar el sitio
+.tools/
+
 # R / Quarto / renv temporales
 .Rproj.user
 .Rhistory
