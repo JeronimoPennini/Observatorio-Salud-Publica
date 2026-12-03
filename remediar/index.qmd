@@ -46,8 +46,13 @@ div(
   ),
   div(
     class = "nav-card",
-    h3("4–5. Costo de bolsillo y contexto (en construcción)"),
-    p("Calculadora interactiva de gasto mensual de bolsillo y marco normativo del Plan Nacional de Salud Vascular 2026–2030.")
+    h3(tags$a(href = "costo.html", "3. Calculadora de gasto mensual")),
+    p("Estimá un escenario con precios y cantidades que ingreses. La herramienta no precarga valores ni recomienda tratamientos.")
+  ),
+  div(
+    class = "nav-card",
+    h3(tags$a(href = "distribucion.html", "4. Distribución de botiquines (2022)")),
+    p("Línea de base anual por jurisdicción a partir del Informe de Gestión 2022. No representa una serie mensual ni un corte posterior a 2026.")
   )
 )
 ```

@@ -1,0 +1,98 @@
+---
+title: "Calculadora de gasto mensual de bolsillo"
+subtitle: "Escenario personalizable con precios y cantidades ingresados por quien consulta"
+page-layout: full
+toc: false
+---
+
+Esta herramienta permite sumar un escenario de gasto mensual para medicamentos. Ingresá el **precio por envase** y la **cantidad de envases al mes** que quieras considerar. El resultado se calcula en tu navegador y no se guarda ni se envía.
+
+::: {.callout-warning}
+## Cómo interpretar el resultado
+
+La calculadora no contiene precios de mercado, no determina cobertura o elegibilidad y no recomienda medicamentos, dosis ni tratamientos. Los importes dependen exclusivamente de los datos que ingreses. Para decisiones de tratamiento o cobertura, consultá a un profesional de salud y a tu cobertura correspondiente.
+:::
+
+```{=html}
+<div class="obs-cost-tool" id="cost-tool">
+  <div class="obs-cost-intro">
+    <p>Podés usar una fila por medicamento o presentación. Los nombres son editables y las filas vacías no se incluyen en el total.</p>
+  </div>
+  <div class="table-responsive">
+    <table class="table obs-cost-table">
+      <thead>
+        <tr><th scope="col">Medicamento / presentación</th><th scope="col">Precio por envase ($)</th><th scope="col">Envases al mes</th><th scope="col">Subtotal mensual</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><label class="visually-hidden" for="cost-name-1">Medicamento o presentación, fila 1</label><input id="cost-name-1" class="form-control cost-name" type="text" placeholder="Ej.: medicamento A"></td>
+          <td><label class="visually-hidden" for="cost-price-1">Precio por envase, fila 1</label><input id="cost-price-1" class="form-control cost-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></td>
+          <td><label class="visually-hidden" for="cost-qty-1">Envases al mes, fila 1</label><input id="cost-qty-1" class="form-control cost-qty" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></td>
+          <td class="cost-subtotal" aria-live="polite">$ 0</td>
+        </tr>
+        <tr>
+          <td><label class="visually-hidden" for="cost-name-2">Medicamento o presentación, fila 2</label><input id="cost-name-2" class="form-control cost-name" type="text" placeholder="Ej.: medicamento B"></td>
+          <td><label class="visually-hidden" for="cost-price-2">Precio por envase, fila 2</label><input id="cost-price-2" class="form-control cost-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></td>
+          <td><label class="visually-hidden" for="cost-qty-2">Envases al mes, fila 2</label><input id="cost-qty-2" class="form-control cost-qty" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></td>
+          <td class="cost-subtotal" aria-live="polite">$ 0</td>
+        </tr>
+        <tr>
+          <td><label class="visually-hidden" for="cost-name-3">Medicamento o presentación, fila 3</label><input id="cost-name-3" class="form-control cost-name" type="text" placeholder="Ej.: medicamento C"></td>
+          <td><label class="visually-hidden" for="cost-price-3">Precio por envase, fila 3</label><input id="cost-price-3" class="form-control cost-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></td>
+          <td><label class="visually-hidden" for="cost-qty-3">Envases al mes, fila 3</label><input id="cost-qty-3" class="form-control cost-qty" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></td>
+          <td class="cost-subtotal" aria-live="polite">$ 0</td>
+        </tr>
+        <tr>
+          <td><label class="visually-hidden" for="cost-name-4">Medicamento o presentación, fila 4</label><input id="cost-name-4" class="form-control cost-name" type="text" placeholder="Ej.: medicamento D"></td>
+          <td><label class="visually-hidden" for="cost-price-4">Precio por envase, fila 4</label><input id="cost-price-4" class="form-control cost-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></td>
+          <td><label class="visually-hidden" for="cost-qty-4">Envases al mes, fila 4</label><input id="cost-qty-4" class="form-control cost-qty" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></td>
+          <td class="cost-subtotal" aria-live="polite">$ 0</td>
+        </tr>
+        <tr>
+          <td><label class="visually-hidden" for="cost-name-5">Medicamento o presentación, fila 5</label><input id="cost-name-5" class="form-control cost-name" type="text" placeholder="Ej.: medicamento E"></td>
+          <td><label class="visually-hidden" for="cost-price-5">Precio por envase, fila 5</label><input id="cost-price-5" class="form-control cost-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></td>
+          <td><label class="visually-hidden" for="cost-qty-5">Envases al mes, fila 5</label><input id="cost-qty-5" class="form-control cost-qty" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></td>
+          <td class="cost-subtotal" aria-live="polite">$ 0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="obs-cost-total" role="status" aria-live="polite">
+    <span>Total mensual del escenario</span>
+    <strong id="cost-total">$ 0</strong>
+  </div>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="cost-reset">Limpiar campos</button>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('cost-tool');
+  if (!root) return;
+  const money = new Intl.NumberFormat('es-AR', {
+    style: 'currency', currency: 'ARS', maximumFractionDigits: 2
+  });
+  const update = () => {
+    let total = 0;
+    root.querySelectorAll('tbody tr').forEach((row) => {
+      const price = Math.max(0, Number(row.querySelector('.cost-price').value) || 0);
+      const quantity = Math.max(0, Number(row.querySelector('.cost-qty').value) || 0);
+      const subtotal = price * quantity;
+      total += subtotal;
+      row.querySelector('.cost-subtotal').textContent = money.format(subtotal);
+    });
+    root.querySelector('#cost-total').textContent = money.format(total);
+  };
+  root.querySelectorAll('input').forEach((input) => input.addEventListener('input', update));
+  root.querySelector('#cost-reset').addEventListener('click', () => {
+    root.querySelectorAll('input').forEach((input) => { input.value = ''; });
+    update();
+    root.querySelector('#cost-name-1').focus();
+  });
+})();
+</script>
+```
+
+## Fórmula
+
+Para cada fila se calcula `precio por envase × envases al mes`. El total suma los subtotales ingresados. Se pueden usar cantidades fraccionarias cuando corresponda a un prorrateo; el resultado es una estimación aritmética del escenario, no un gasto observado.
+
+Los valores ingresados solo se procesan en el navegador durante la sesión; la página no precarga precios ni los transmite a un servidor.

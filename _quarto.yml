@@ -34,6 +34,10 @@ website:
             href: remediar/listado.qmd
           - text: "Población expuesta por provincia"
             href: remediar/exposicion.qmd
+          - text: "Calculadora de gasto mensual"
+            href: remediar/costo.qmd
+          - text: "Distribución de botiquines (2022)"
+            href: remediar/distribucion.qmd
     right:
       - icon: github
         href: https://github.com/JeronimoPennini/Observatorio-Salud-Publica

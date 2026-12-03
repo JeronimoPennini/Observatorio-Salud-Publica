@@ -13,6 +13,7 @@ Sitio web estático y flujo de análisis reproducible en **R + Quarto** sobre la
 - **Tendencias (`mortalidad/tendencias.qmd`):** series temporales interactivas `plotly` comparando las 24 jurisdicciones frente al **Total País**, con aislamiento desde la leyenda y señalización del empalme de bases censales `2010–2021` / `2022–2024`.
 - **Tablas y descarga (`mortalidad/tablas.qmd`):** tabla `reactable` + `crosstalk` con las `11.250` combinaciones año × jurisdicción × sexo × causa, filtros combinables, búsqueda global y descarga CSV.
 - **Metodología y validación (`mortalidad/metodologia.qmd`):** definición exhaustiva de causas CIE-10, estandarización directa OMS 2000–2025 (Ahmad et al., 2001) en 5 tramos etarios, empalme censal Censo 2010/2022, registro anual de exclusiones y validación nacional contra la serie histórica DEIS (`diferencia = 0` entre 2005 y 2024).
+- **Monitor Remediar (`remediar/`):** comparación de listados 2021/2026, exposición provincial con fuentes de INDEC/ENFR, una calculadora local de gasto con datos ingresados por quien consulta y una línea de base de botiquines distribuidos por jurisdicción en 2022.
 
 ## Fuentes oficiales y fecha de descarga
 
@@ -75,7 +76,11 @@ El workflow [`.github/workflows/publish.yml`](.github/workflows/publish.yml) res
 │   ├── tablas.qmd              # Tabla interactiva y descarga CSV (reactable)
 │   └── metodologia.qmd         # Metodología CIE-10, OMS, IC Gamma y auditoría
 ├── remediar/
-│   └── index.qmd               # Módulo de medicamentos esenciales (en desarrollo)
+│   ├── index.qmd               # Resumen del monitor de medicamentos esenciales
+│   ├── listado.qmd              # Comparación de los listados 2021 y 2026
+│   ├── exposicion.qmd           # Exposición provincial
+│   ├── costo.qmd                # Calculadora de gasto con datos ingresados por quien consulta
+│   └── distribucion.qmd         # Línea de base jurisdiccional de botiquines 2022
 ├── R/
 │   ├── 01_descarga.R           # Descarga reproducible de DEIS, INDEC y geoAr
 │   ├── 02_limpieza.R           # Armonización, exclusiones y validación nacional

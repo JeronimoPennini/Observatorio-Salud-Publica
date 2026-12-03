@@ -1,0 +1,115 @@
+---
+title: "Distribución territorial de botiquines"
+subtitle: "Línea de base jurisdiccional publicada para 2022"
+page-layout: full
+toc: false
+---
+
+```{r setup-distribucion}
+library(data.table)
+library(plotly)
+library(reactable)
+source("../R/site_helpers.R")
+
+envios <- fread(ruta_proyecto("data/manual/remediar_botiquines_jurisdiccion_2022.csv"))
+poblacion <- fread(ruta_proyecto("data/processed/remediar_exposicion_prov.csv"))
+envios <- merge(envios, poblacion[, .(cod_prov, nombre_corto, pob_total)], by = "cod_prov")
+envios[, botiquines_por_100mil := 100000 * botiquines / pob_total]
+envios[, pct_total := 100 * botiquines / sum(botiquines)]
+setorder(envios, -botiquines)
+
+total_jurisdiccional <- sum(envios$botiquines)
+max_envios <- envios[1]
+min_envios <- envios[.N]
+```
+
+::: {.callout-note}
+## Alcance temporal
+
+La fuente disponible en este módulo es un **corte anual de 2022**, no una serie mensual ni una medición posterior a la Resolución 1447/2026. Sirve como referencia histórica de distribución territorial; no permite atribuir cambios a la resolución ni evaluar suficiencia, recepción efectiva o disponibilidad en cada centro de salud.
+:::
+
+## Resumen del corte
+
+```{r kpi-distribucion}
+div(
+  class = "kpi-grid",
+  div(class = "kpi-card",
+      div(class = "kpi-label", "Botiquines del detalle jurisdiccional"),
+      div(class = "kpi-value", fmt_entero(total_jurisdiccional)),
+      div(class = "kpi-detail", "Suma de las 24 jurisdicciones informadas en el cuadro del informe.")),
+  div(class = "kpi-card",
+      div(class = "kpi-label", "Mayor cantidad informada"),
+      div(class = "kpi-value", max_envios$nombre_corto),
+      div(class = "kpi-detail", paste0(fmt_entero(max_envios$botiquines), " botiquines en 2022."))),
+  div(class = "kpi-card",
+      div(class = "kpi-label", "Menor cantidad informada"),
+      div(class = "kpi-value", min_envios$nombre_corto),
+      div(class = "kpi-detail", paste0(fmt_entero(min_envios$botiquines), " botiquines en 2022.")))
+)
+```
+
+## Botiquines informados por jurisdicción
+
+```{r grafico-botiquines}
+grafico_dt <- copy(envios)
+grafico_dt[, nombre_corto := factor(nombre_corto, levels = rev(envios$nombre_corto))]
+plot_ly(
+  grafico_dt,
+  x = ~botiquines,
+  y = ~nombre_corto,
+  type = "bar",
+  orientation = "h",
+  text = ~fmt_entero(botiquines),
+  textposition = "outside",
+  hovertemplate = paste0(
+    "<b>%{y}</b><br>Botiquines: %{x:,}<br>Proporción del detalle: %{customdata:.1f}%",
+    "<extra></extra>"
+  ),
+  customdata = ~pct_total,
+  marker = list(color = "#0f5c78")
+) |>
+  layout(
+    xaxis = list(title = "Botiquines", rangemode = "tozero", separatethousands = TRUE),
+    yaxis = list(title = "", automargin = TRUE),
+    margin = list(l = 130, r = 45, t = 20, b = 55),
+    showlegend = FALSE
+  ) |>
+  config(displayModeBar = FALSE, locale = "es")
+```
+
+```{r tabla-botiquines}
+tabla_envios <- envios[, .(
+  Jurisdicción = nombre_corto,
+  Botiquines = botiquines,
+  `Porcentaje del detalle` = round(pct_total, 2),
+  `Botiquines por 100.000 habitantes` = round(botiquines_por_100mil, 2)
+)]
+reactable(
+  tabla_envios,
+  searchable = TRUE,
+  pagination = FALSE,
+  striped = TRUE,
+  highlight = TRUE,
+  defaultSorted = "Botiquines",
+  defaultSortOrder = "desc",
+  columns = list(
+    Jurisdicción = colDef(align = "left"),
+    Botiquines = colDef(format = colFormat(separators = TRUE, locales = "es-AR")),
+    `Porcentaje del detalle` = colDef(format = colFormat(suffix = "%", digits = 2, locales = "es-AR")),
+    `Botiquines por 100.000 habitantes` = colDef(format = colFormat(digits = 2, locales = "es-AR"))
+  )
+)
+```
+
+La tasa por 100.000 habitantes es una razón descriptiva usando la población total del Censo 2022. No ajusta por cantidad de CAPS, población efectivamente atendida, composición del botiquín ni necesidades sanitarias.
+
+::: {.callout-warning}
+## Diferencia entre cuadros del informe
+
+El detalle por jurisdicción suma `r fmt_entero(total_jurisdiccional)` botiquines. El informe también comunica **280.358 botiquines** como total anual, incluyendo botiquines de otros programas y direcciones del Ministerio. Son universos distintos y no deben confundirse.
+:::
+
+Fuente: [Programa Nacional Remediar, Informe de Gestión 2022](https://www.argentina.gob.ar/sites/default/files/bancos/2023-03/remediar-informe-gestion-2022.pdf), cuadro “Botiquines distribuidos por jurisdicción” (p. 9) y metas físicas 2022 (p. 10). La población se toma del Censo 2022 procesado en el módulo de exposición.
+
+`r nota_fuente("Programa Nacional Remediar, Informe de Gestión 2022 (detalle jurisdiccional); INDEC, Censo 2022 (denominador poblacional).", "data/manual/remediar_botiquines_jurisdiccion_2022.csv")`
