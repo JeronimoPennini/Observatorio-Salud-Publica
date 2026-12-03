@@ -1,6 +1,6 @@
 ---
-title: "Distribución territorial de botiquines y tratamientos"
-subtitle: "Línea de base jurisdiccional publicada para 2022"
+title: "Distribución territorial y evolución de Remediar"
+subtitle: "Serie nacional de tratamientos y referencia provincial de cobertura y botiquines"
 page-layout: full
 toc: false
 ---
@@ -8,133 +8,236 @@ toc: false
 ```{r setup-distribucion}
 library(data.table)
 library(htmltools)
-library(plotly)
-library(reactable)
+library(ggplot2)
+library(sf)
+library(leaflet)
 source("../R/site_helpers.R")
 
 envios <- fread(ruta_proyecto("data/manual/remediar_botiquines_jurisdiccion_2022.csv"),
                 colClasses = c(cod_prov = "character"))
-poblacion <- fread(ruta_proyecto("data/processed/remediar_exposicion_prov.csv"),
-                   colClasses = c(cod_prov = "character"))[cod_prov != "00"]
-stopifnot(
-  nrow(envios) == 24L, anyDuplicated(envios$cod_prov) == 0L,
-  nrow(poblacion) == 24L, anyDuplicated(poblacion$cod_prov) == 0L,
-  setequal(envios$cod_prov, poblacion$cod_prov),
-  all(envios$anio == 2022L), all(envios$botiquines > 0),
-  all(envios$tratamientos > 0),
-  sum(envios$botiquines) == 183360,
-  sum(envios$tratamientos) == 37947215,
-  all(poblacion$pob_total > 0)
-)
-envios <- merge(envios, poblacion[, .(cod_prov, nombre_corto, pob_total)], by = "cod_prov")
-envios[, botiquines_por_100mil := 100000 * botiquines / pob_total]
-envios[, pct_total := 100 * botiquines / sum(botiquines)]
-setorder(envios, -botiquines)
+cobertura <- fread(ruta_proyecto("data/processed/remediar_exposicion_prov.csv"),
+                    colClasses = c(cod_prov = "character"))[cod_prov != "00"]
+caidas <- fread(ruta_proyecto("data/manual/remediar_caida_tratamientos_2024_2025.csv"),
+                colClasses = c(cod_prov = "character"))
+stopifnot(nrow(envios) == 24L, anyDuplicated(envios$cod_prov) == 0L,
+          nrow(cobertura) == 24L, anyDuplicated(cobertura$cod_prov) == 0L,
+          setequal(envios$cod_prov, cobertura$cod_prov),
+          nrow(caidas) == 24L, anyDuplicated(caidas$cod_prov) == 0L,
+          setequal(caidas$cod_prov, cobertura$cod_prov),
+          all(envios$anio == 2022L), all(envios$botiquines > 0),
+          all(envios$tratamientos > 0), sum(envios$botiquines) == 183360,
+          sum(envios$tratamientos) == 37947215, all(cobertura$sin_os_prepaga > 0))
 
-total_jurisdiccional <- sum(envios$botiquines)
-max_envios <- envios[1]
-min_envios <- envios[.N]
+envios <- merge(envios, cobertura[, .(cod_prov, nombre_corto, pob_total, sin_os_prepaga,
+                                      pct_sin_os_prepaga)], by = "cod_prov")
+envios[, `:=`(
+  botiquines_por_100mil_sin_cobertura := 1e5 * botiquines / sin_os_prepaga,
+  tratamientos_por_1000_sin_cobertura := 1e3 * tratamientos / sin_os_prepaga,
+  tratamientos_por_botiquin := tratamientos / botiquines
+)]
+setorder(envios, -botiquines_por_100mil_sin_cobertura)
+mayor_tasa <- envios[1]
+menor_tasa <- envios[.N]
+
+# Serie publicada de tratamientos: las fuentes informan cortes y universos que
+# no son idénticos; se conserva la fuente junto a cada observación.
+serie_nacional <- data.table(
+  anio = c(2022L, 2023L, 2024L, 2025L),
+  tratamientos = c(37100000, 29822132, 28988769, 14100000),
+  fuente_corta = c("CEPA/CIIPS", "Ejecución 2023", "Informe de gestión 2024", "CEPA/CIIPS"),
+  url = c(
+    "https://centrocepa.com.ar/documentos/informes/879-ajuste-en-medicamentos-el-caso-del-programa-remediar-datos-a-octubre-2026",
+    "https://www4.hcdn.gob.ar/dependencias/dsecretaria/Periodo2024/PDF2024/TP2024/0004-JGM-2024.pdf",
+    "https://www.argentina.gob.ar/sites/default/files/ministerio-de-salud-tomoii-2024.pdf",
+    "https://centrocepa.com.ar/documentos/informes/879-ajuste-en-medicamentos-el-caso-del-programa-remediar-datos-a-octubre-2026"
+  )
+)
+variacion_22_25 <- 100 * (serie_nacional[anio == 2025, tratamientos] /
+                           serie_nacional[anio == 2022, tratamientos] - 1)
+
+geo <- readRDS(ruta_proyecto("data/processed/provincias_geo.rds"))
+mapa_dt <- merge(geo, envios, by = "cod_prov", all = FALSE, sort = FALSE)
+mapa_dt <- mapa_dt[match(geo$cod_prov, mapa_dt$cod_prov), ]
+prov_exposicion <- merge(cobertura, caidas[, .(cod_prov, caida_tratamientos_pct)], by = "cod_prov")
+mapa_caidas <- merge(geo, prov_exposicion, by = "cod_prov", all = FALSE, sort = FALSE)
+mapa_caidas <- mapa_caidas[match(geo$cod_prov, mapa_caidas$cod_prov), ]
+setorder(prov_exposicion, -caida_tratamientos_pct)
 ```
 
 ::: {.callout-note}
-## Alcance temporal
+## Qué muestran estos datos
 
-La fuente disponible en este módulo es un **corte anual de 2022**, no una serie mensual ni una medición posterior a la Resolución 1447/2026. Sirve como referencia histórica de distribución territorial; no permite atribuir cambios a la resolución ni evaluar suficiencia, recepción efectiva o disponibilidad en cada centro de salud.
+La serie nacional más reciente disponible en fuentes públicas consultadas llega a 2025. Los informes publican cifras con cortes y universos que pueden diferir; se identifica la fuente en cada año y no se interpreta la serie como una medición homogénea de entregas provinciales. El desglose absoluto descargable de este sitio corresponde a **2022**. No encontramos una serie pública de cantidades absolutas de botiquines, tratamientos y CAPS por provincia para cada año de 2023 a 2026; sí está publicada la variación porcentual provincial de tratamientos entre 2024 y 2025, que se presenta más abajo.
 
-Para incorporar el seguimiento mensual se necesitan registros de botiquines y tratamientos distribuidos por mes y jurisdicción, con la fecha de corte y el alcance de cada período. El portal oficial ofrece una consulta de estado de envíos por establecimiento. [Información para equipos de salud de Remediar](https://www.argentina.gob.ar/salud/remediar/info-equipos-salud).
+El [informe de CEPA con datos a octubre de 2026](https://centrocepa.com.ar/documentos/informes/879-ajuste-en-medicamentos-el-caso-del-programa-remediar-datos-a-octubre-2026) cita **4.131 centros abastecidos en la última entrega de 2025** y **4.202 en la primera entrega de 2026**. Son dos cortes de entrega, no un total anual ni una serie completa de CAPS abastecidos. Para consultar el tablero de transferencias por provincia, revisar [SIR Medicamentos](https://sirmedicamentos.msal.gov.ar/ind_Transferencias_por_Provincia/ShowInd_Transferencias_por_ProvinciaTable.aspx).
 :::
 
-## Resumen del corte
+## Señales recientes
 
 ```{r kpi-distribucion}
 div(
   class = "kpi-grid",
   div(class = "kpi-card",
-      div(class = "kpi-label", "Botiquines del detalle jurisdiccional"),
-      div(class = "kpi-value", fmt_entero(total_jurisdiccional)),
-      div(class = "kpi-detail", "Suma de las 24 jurisdicciones informadas en el cuadro del informe.")),
+      div(class = "kpi-label", "Tratamientos informados · 2025"),
+      div(class = "kpi-value", "14,1 millones"),
+      div(class = "kpi-detail", "Cifra publicada por CEPA con datos a octubre de 2026.")),
   div(class = "kpi-card",
-      div(class = "kpi-label", "Tratamientos distribuidos"),
-      div(class = "kpi-value", fmt_entero(sum(envios$tratamientos))),
-      div(class = "kpi-detail", "Suma de las 24 jurisdicciones.")),
+      div(class = "kpi-label", "Cambio 2022–2025"),
+      div(class = "kpi-value", paste0(fmt_num(variacion_22_25, 0), "%")),
+      div(class = "kpi-detail", "Comparación de los dos puntos de la serie citada por CEPA.")),
   div(class = "kpi-card",
-      div(class = "kpi-label", "Mayor cantidad informada"),
-      div(class = "kpi-value", max_envios$nombre_corto),
-      div(class = "kpi-detail", paste0(fmt_entero(max_envios$botiquines), " botiquines en 2022."))),
+      div(class = "kpi-label", "CAPS en cortes recientes"),
+      div(class = "kpi-value", "4.131 → 4.202"),
+      div(class = "kpi-detail", "Última entrega 2025 y primera entrega 2026, respectivamente.")),
   div(class = "kpi-card",
-      div(class = "kpi-label", "Menor cantidad informada"),
-      div(class = "kpi-value", min_envios$nombre_corto),
-      div(class = "kpi-detail", paste0(fmt_entero(min_envios$botiquines), " botiquines en 2022.")))
+      div(class = "kpi-label", "Mayor tasa de botiquines · base 2022"),
+      div(class = "kpi-value", mayor_tasa$nombre_corto),
+      div(class = "kpi-detail", paste0(fmt_num(mayor_tasa$botiquines_por_100mil_sin_cobertura, 1),
+                                       " botiquines por 100.000 personas sin obra social o prepaga.")))
 )
 ```
 
-## Botiquines informados por jurisdicción
+Las cifras nacionales de 2023–2024 provienen de informes oficiales; las de 2022 y 2025 corresponden a la serie de CEPA/CIIPS que cita datos oficiales. Consultá los enlaces año por año en la tabla. El informe de ejecución presupuestaria 2024 presenta un total distinto por su corte/metodología de ejecución; el valor aquí consignado es el informe de gestión del Ministerio que usa la serie comparativa. Los centros abastecidos corresponden a cortes puntuales de entrega.
 
-[Descargar el detalle jurisdiccional de 2022 (CSV)](../data/manual/remediar_botiquines_jurisdiccion_2022.csv){download="remediar_botiquines_jurisdiccion_2022.csv"}
+## Evolución nacional de tratamientos
 
-```{r grafico-botiquines}
-grafico_dt <- copy(envios)
-grafico_dt[, nombre_corto := factor(nombre_corto, levels = rev(envios$nombre_corto))]
-plot_ly(
-  grafico_dt,
-  x = ~botiquines,
-  y = ~nombre_corto,
-  type = "bar",
-  orientation = "h",
-  text = ~fmt_entero(botiquines),
-  textposition = "outside",
-  hovertemplate = paste0(
-    "<b>%{y}</b><br>Botiquines: %{x:,}<br>Proporción del detalle: %{customdata:.1f}%",
-    "<extra></extra>"
-  ),
-  customdata = ~pct_total,
-  marker = list(color = "#264653")
-) |>
-  layout(
-    xaxis = list(title = "Botiquines", rangemode = "tozero", separatethousands = TRUE),
-    yaxis = list(title = "", automargin = TRUE),
-    margin = list(l = 130, r = 45, t = 20, b = 55),
-    showlegend = FALSE
-  ) |>
-  config(displayModeBar = FALSE, locale = "es")
+```{r grafico-serie-tratamientos, fig-alt="Gráfico de tratamientos de Remediar informados a nivel nacional entre 2022 y 2025. Las cifras descienden de 37,1 millones en 2022 a 14,1 millones en 2025; las fuentes y sus diferencias de alcance se detallan en la tabla."}
+serie_graf <- copy(serie_nacional)
+serie_graf[, tratamientos_millones := tratamientos / 1e6]
+ggplot(serie_graf, aes(x = anio, y = tratamientos_millones)) +
+  geom_line(color = "#264653", linewidth = 1.2) +
+  geom_point(color = "#2a9d8f", size = 3.5) +
+  geom_text(aes(label = paste0(fmt_num(tratamientos_millones, 1), " M")),
+            vjust = -0.9, color = "#122a33", size = 3.7) +
+  scale_x_continuous(breaks = serie_graf$anio) +
+  scale_y_continuous(labels = function(x) paste0(x, " M"), expand = expansion(mult = c(0.04, 0.2))) +
+  labs(x = "Año", y = "Tratamientos informados", caption = "Fuentes mixtas; revisar alcance por año en la tabla.") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(), axis.title = element_text(color = "#264653"))
 ```
 
+```{r tabla-serie-nacional}
+serie_tabla <- serie_nacional[, .(
+  Año = anio,
+  Tratamientos = fmt_entero(tratamientos),
+  Fuente = paste0('<a href="', url, '">', fuente_corta, '</a>')
+)]
+knitr::kable(serie_tabla[, .(Año, Tratamientos, Fuente)],
+             caption = "Tratamientos informados por año y fuente", escape = FALSE)
+```
+
+Los valores no permiten estimar disponibilidad, dispensación completa de recetas ni consumo individual. Los puntos de distintos informes requieren cautela: el alcance operativo y los cortes de reporte cambiaron. La reducción observada es descriptiva y no identifica por sí sola sus causas.
+
+## Diferencias provinciales recientes y cobertura de salud
+
+Entre 2024 y 2025, el volumen de tratamientos dispensados cayó en las 24 jurisdicciones. La reducción publicada varió entre 2,3 % en Río Negro y 72,4 % en Chaco; el promedio nacional informado fue 51,4 %. El mapa muestra la caída porcentual, mientras que la tabla permite leerla junto a la proporción de población sin obra social o prepaga del Censo 2022.
+
+```{r mapa-caidas-provinciales}
+pal_caida <- colorNumeric(c("#70b8b1", "#e9c46a", "#f4a261", "#a4412b"),
+                          domain = mapa_caidas$caida_tratamientos_pct)
+leaflet(mapa_caidas, height = 540, options = leafletOptions(minZoom = 3, maxZoom = 8)) |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas) |>
+  addPolygons(
+    layerId = ~cod_prov,
+    fillColor = ~pal_caida(caida_tratamientos_pct), fillOpacity = 0.82,
+    color = "#52666a", weight = 1,
+    label = ~paste0(nombre_corto, ": caída de ", fmt_num(caida_tratamientos_pct, 1),
+                    "% en tratamientos dispensados, 2024–2025"),
+    popup = ~paste0("<strong>", nombre_corto, "</strong><br>Caída de tratamientos: ",
+                    fmt_num(caida_tratamientos_pct, 1), "% (2024–2025)<br>",
+                    "Sin obra social/prepaga en Censo 2022: ",
+                    fmt_num(pct_sin_os_prepaga, 1), "%"),
+    highlightOptions = highlightOptions(weight = 2, color = "#122a33", bringToFront = TRUE)
+  ) |>
+  addLegend("bottomright", pal = pal_caida, values = ~caida_tratamientos_pct,
+            title = "Caída de tratamientos (%)<br>2024–2025", labFormat = labelFormat(digits = 0),
+            opacity = 0.9)
+```
+
+La exposición potencial puede ser mayor donde coinciden una proporción elevada sin cobertura y una reducción marcada de tratamientos. La tabla muestra ambos indicadores sin combinarlos en una puntuación, porque son períodos y medidas diferentes y no permiten estimar cuántas personas quedaron sin tratamiento.
+
+[Descargar la variación provincial 2024–2025 (CSV)](../data/manual/remediar_caida_tratamientos_2024_2025.csv){download="remediar_caida_tratamientos_2024_2025.csv"}
+
+```{r tabla-exposicion}
+tabla_exposicion <- prov_exposicion[order(-pct_sin_os_prepaga), .(
+  Jurisdicción = nombre_corto,
+  `Sin obra social/prepaga · Censo 2022 (%)` = fmt_num(pct_sin_os_prepaga, 1),
+  `Población sin obra social/prepaga` = fmt_entero(sin_os_prepaga),
+  `Caída de tratamientos 2024–2025 (%)` = fmt_num(caida_tratamientos_pct, 1)
+)]
+htmltools::div(
+  class = "table-responsive",
+  htmltools::HTML(as.character(knitr::kable(tabla_exposicion, format = "html")))
+)
+```
+
+La variación jurisdiccional de tratamientos fue publicada por [CIIPS/IECS, Pulso CiPS n.º 8 (2026)](https://ciips.iecs.org.ar/wp-content/uploads/2026/06/reporte-CIIPS-8-2.pdf). La cobertura procede del [Censo 2022 del INDEC](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165?lang=es). No se dispone aquí de los conteos absolutos por provincia para ambos años, por lo que el mapa compara porcentajes de cambio y no cantidades ni tasas por persona.
+
+## Distribución territorial y población potencialmente expuesta · 2022
+
+El mapa y la tabla combinan el detalle jurisdiccional de botiquines y tratamientos de 2022 con el Censo 2022. La tasa usa como denominador a las personas que declararon no tener obra social ni prepaga (incluye cobertura pública exclusiva y plan estatal). Es un indicador de distribución relativa, no de suficiencia ni de acceso efectivo.
+
+```{r mapa-remediar}
+pal_remediar <- colorNumeric(c("#fff4d8", "#e9c46a", "#f4a261", "#e76f51", "#a4412b"),
+                             domain = mapa_dt$botiquines_por_100mil_sin_cobertura)
+leaflet(mapa_dt, height = 540, options = leafletOptions(minZoom = 3, maxZoom = 8)) |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas) |>
+  addPolygons(
+    layerId = ~cod_prov,
+    fillColor = ~pal_remediar(botiquines_por_100mil_sin_cobertura),
+    fillOpacity = 0.8, color = "#52666a", weight = 1,
+    label = ~paste0(nombre_corto, ": ", round(botiquines_por_100mil_sin_cobertura),
+                    " botiquines por 100.000 personas sin obra social o prepaga"),
+    popup = ~paste0("<strong>", nombre_corto, "</strong><br>",
+                    format(round(botiquines_por_100mil_sin_cobertura), big.mark = "."),
+                    " botiquines por 100.000 personas sin obra social o prepaga (2022)"),
+    highlightOptions = highlightOptions(weight = 2, color = "#122a33", bringToFront = TRUE)
+  ) |>
+  addLegend("bottomright", pal = pal_remediar,
+            values = ~botiquines_por_100mil_sin_cobertura,
+            title = htmltools::HTML("Botiquines por 100.000<br>sin obra social/prepaga"),
+            labFormat = labelFormat(digits = 0), opacity = 0.9)
+```
+
+**Mayor tasa observada:** `r mayor_tasa$nombre_corto` (`r fmt_num(mayor_tasa$botiquines_por_100mil_sin_cobertura, 0)` por 100.000). **Menor tasa:** `r menor_tasa$nombre_corto` (`r fmt_num(menor_tasa$botiquines_por_100mil_sin_cobertura, 0)`). La variación puede reflejar criterios de asignación, número y tipo de CAPS, necesidades, composición de botiquines y población atendida; no equivale a cobertura efectiva.
+
+### Detalle por jurisdicción
+
+[Descargar el detalle de 2022 (CSV)](../data/manual/remediar_botiquines_jurisdiccion_2022.csv){download="remediar_botiquines_jurisdiccion_2022.csv"}
+
 ```{r tabla-botiquines}
-tabla_envios <- envios[, .(
+tabla_envios <- copy(envios)
+tabla_envios[, `:=`(
+  botiquines = fmt_entero(botiquines),
+  tratamientos = fmt_entero(tratamientos),
+  sin_os_prepaga = fmt_entero(sin_os_prepaga),
+  botiquines_por_100mil_sin_cobertura = fmt_num(botiquines_por_100mil_sin_cobertura, 0),
+  tratamientos_por_1000_sin_cobertura = fmt_num(tratamientos_por_1000_sin_cobertura, 1),
+  tratamientos_por_botiquin = fmt_num(tratamientos_por_botiquin, 0)
+)]
+tabla_envios <- tabla_envios[, .(
   Jurisdicción = nombre_corto,
   Botiquines = botiquines,
   Tratamientos = tratamientos,
-  `Porcentaje del detalle` = round(pct_total, 2),
-  `Botiquines por 100.000 habitantes` = round(botiquines_por_100mil, 2)
+  `Tratamientos por botiquín` = tratamientos_por_botiquin,
+  `Población sin obra social/prepaga` = sin_os_prepaga,
+  `Botiquines por 100.000 personas sin cobertura` = botiquines_por_100mil_sin_cobertura,
+  `Tratamientos por 1.000 personas sin cobertura` = tratamientos_por_1000_sin_cobertura
 )]
-reactable(
-  tabla_envios,
-  searchable = TRUE,
-  pagination = FALSE,
-  striped = TRUE,
-  highlight = TRUE,
-  defaultSorted = "Botiquines",
-  defaultSortOrder = "desc",
-  columns = list(
-    Jurisdicción = colDef(align = "left"),
-    Botiquines = colDef(format = colFormat(separators = TRUE, locales = "es-AR")),
-    Tratamientos = colDef(format = colFormat(separators = TRUE, locales = "es-AR")),
-    `Porcentaje del detalle` = colDef(format = colFormat(suffix = "%", digits = 2, locales = "es-AR")),
-    `Botiquines por 100.000 habitantes` = colDef(format = colFormat(digits = 2, locales = "es-AR"))
-  )
+htmltools::div(
+  class = "table-responsive",
+  htmltools::HTML(as.character(knitr::kable(tabla_envios, format = "html")))
 )
 ```
 
-La tasa por 100.000 habitantes es una razón descriptiva usando la población total del Censo 2022. No ajusta por cantidad de CAPS, población efectivamente atendida, composición del botiquín ni necesidades sanitarias.
-
-El programa contabiliza los tratamientos a partir de las unidades de medicamento necesarias para cubrir una prescripción según sus criterios operativos. La cifra describe el volumen distribuido a los centros de salud.
+El promedio de tratamientos por botiquín describe el tamaño medio de la entrega, no su composición farmacológica. La población del denominador se observó en el Censo 2022 y se mantiene fija en esta comparación.
 
 ::: {.callout-warning}
-## Diferencia entre cuadros del informe
+## Límites de interpretación
 
-El detalle por jurisdicción suma `r fmt_entero(total_jurisdiccional)` botiquines. El informe también comunica **280.358 botiquines** como total anual, incluyendo botiquines de otros programas y direcciones del Ministerio. Son universos distintos y no deben confundirse.
+Estos datos son descriptivos. No identifican cuántas personas recibieron un medicamento, cuántas recetas se completaron ni si hubo faltantes en los centros. La comparación provincial puede verse afectada por cantidad de CAPS, frecuencia de entrega, tamaño de la población atendida y necesidades epidemiológicas. No se debe interpretar como efecto causal de la Resolución 1447/2026.
 :::
 
-Los cuadros jurisdiccionales de tratamientos y botiquines y la definición de las metas físicas figuran en las páginas 8–10 del informe. La población se toma del Censo 2022 procesado en el módulo de exposición. [Programa Nacional Remediar, Informe de Gestión 2022](https://www.argentina.gob.ar/sites/default/files/bancos/2023-03/remediar-informe-gestion-2022.pdf).
+Fuentes: [Programa Nacional Remediar, informe de gestión 2022](https://www.argentina.gob.ar/sites/default/files/bancos/2023-03/remediar-informe-gestion-2022.pdf); [ejecución 2023, informe al Congreso](https://www4.hcdn.gob.ar/dependencias/dsecretaria/Periodo2024/PDF2024/TP2024/0004-JGM-2024.pdf); [Ministerio de Salud, informe de gestión 2024](https://www.argentina.gob.ar/sites/default/files/ministerio-de-salud-tomoii-2024.pdf); [CEPA, datos a octubre de 2026](https://centrocepa.com.ar/documentos/informes/879-ajuste-en-medicamentos-el-caso-del-programa-remediar-datos-a-octubre-2026); [CIIPS/IECS, variación provincial 2024–2025](https://ciips.iecs.org.ar/wp-content/uploads/2026/06/reporte-CIIPS-8-2.pdf); [INDEC, Censo 2022](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165?lang=es).
 
-`r nota_fuente("Programa Nacional Remediar, Informe de Gestión 2022 (detalle jurisdiccional); INDEC, Censo 2022 (denominador poblacional).", "data/manual/remediar_botiquines_jurisdiccion_2022.csv")`
+`r nota_fuente("Remediar, cortes nacionales publicados 2022–2025; distribución jurisdiccional 2022; INDEC, Censo 2022.", "data/manual/remediar_botiquines_jurisdiccion_2022.csv")`

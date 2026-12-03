@@ -1,5 +1,5 @@
 ---
-title: "Qué salió y para qué sirve (2021 vs. 2026)"
+title: "Qué cambió en los listados Remediar (2021 vs. 2026)"
 subtitle: "Comparación oficial de los listados de medicamentos esenciales: Resoluciones MS 3424/2021 y 1447/2026"
 page-layout: full
 toc: false
@@ -19,31 +19,41 @@ l26 <- fread(ruta_proyecto("data/manual/listado_2026.csv"), encoding = "UTF-8")
 l21[, resolucion := "2021 (Res. MS 3424/2021)"]
 l26[, resolucion := "2026 (Res. MS 1447/2026)"]
 
-cod_comun <- intersect(l21$codigo_ATC, l26$codigo_ATC)
+# Normaliza nombres para comparar DCI, sin confundir presentaciones con principios activos.
+normaliza_dci <- function(x) {
+  x <- iconv(x, from = "UTF-8", to = "ASCII//TRANSLIT")
+  x <- toupper(gsub("[^A-Z0-9]+", " ", x))
+  trimws(gsub(" +", " ", x))
+}
+l21[, dci_clave := normaliza_dci(principio_activo)]
+l26[, dci_clave := normaliza_dci(principio_activo)]
+l21[dci_clave == "ACIDO ACETIL SALICILICO ASPIRINA", dci_clave := "ASPIRINA"]
+l26[dci_clave == "ASPIRINA", dci_clave := "ASPIRINA"]
+dci_comunes <- intersect(unique(l21$dci_clave), unique(l26$dci_clave))
+dci_comunes_sin_aspirina <- setdiff(dci_comunes, "ASPIRINA")
+version_atc <- "WHOCC ATC/DDD Index 2026 (consulta 03/12/2026)"
 
-l21[, estado_2026 := fifelse(
-  codigo_ATC %in% cod_comun,
-  "Permanece en 2026",
-  "Excluido en 2026"
-)]
+l21[, estado_2026 := fifelse(dci_clave %in% dci_comunes, "Permanece (DCI)", "Sale del listado")]
 
-l26[, estado_2026 := fifelse(
-  codigo_ATC %in% cod_comun,
-  "Permanece desde 2021",
-  "Nuevo en 2026 (reemplazo terapéutico)"
-)]
+l26[, estado_2026 := fifelse(dci_clave %in% dci_comunes, "Permanece (DCI)", "Nuevo en 2026")]
 
 combinado <- rbindlist(list(l21, l26), use.names = TRUE)
 
 # Métricas calculadas desde código
 n_2021 <- nrow(l21)
-n_atc_2021 <- length(unique(l21$codigo_ATC))
+n_dci_2021 <- uniqueN(l21$dci_clave)
 n_2026 <- nrow(l26)
-n_comun <- length(cod_comun)
-n_nuevos <- nrow(l26[!codigo_ATC %in% cod_comun])
-n_excl_atc <- length(setdiff(unique(l21$codigo_ATC), unique(l26$codigo_ATC)))
+n_comun <- length(dci_comunes)
+n_comun_sin_aspirina <- length(dci_comunes_sin_aspirina)
+n_nuevos <- uniqueN(l26[!dci_clave %in% dci_comunes, dci_clave])
+n_excl_dci <- uniqueN(l21[!dci_clave %in% dci_comunes, dci_clave])
 n_grupos_21 <- length(unique(l21$grupo_ATC))
 n_grupos_26 <- length(unique(l26$grupo_ATC))
+
+# Un registro por DCI para comparar grupos ATC en unidades homogéneas.
+bar_21 <- unique(l21[, .(dci_clave, grupo_ATC)])
+bar_26 <- unique(l26[, .(dci_clave, grupo_ATC)])
+bar_26_sin_asp <- bar_26[dci_clave != "ASPIRINA"]
 ```
 
 ::: {.callout-note}
@@ -51,6 +61,8 @@ n_grupos_26 <- length(unique(l26$grupo_ATC))
 
 Este módulo describe **qué medicamentos e indicaciones integraron o dejaron de integrar** el listado nacional de referencia del Programa Remediar entre la Resolución MS 3424/2021 y la Resolución MS 1447/2026. Muestra **exposición potencial** al cambio normativo y funciona como **línea de base**, no mide impacto clínico ni resultados en salud ni reemplaza las compras propias que realicen las jurisdicciones provinciales.
 :::
+
+**Unidad de comparación.** El anexo 2021 contiene `r fmt_entero(n_2021)` presentaciones farmacéuticas correspondientes a `r fmt_entero(n_dci_2021)` DCI; el anexo 2026 enumera `r fmt_entero(n_2026)` DCI sin forma ni concentración. Por eso, **128 y 6 no son unidades directamente comparables**. La comparación homogénea disponible es `r fmt_entero(n_dci_2021)` DCI frente a `r fmt_entero(n_2026)` DCI.
 
 ## Indicadores comparativos
 
@@ -61,7 +73,7 @@ div(
     class = "kpi-card",
     div(class = "kpi-label", "Listado 2021 (Res. 3424/2021)"),
     div(class = "kpi-value", fmt_entero(n_2021)),
-    div(class = "kpi-detail", paste0("Presentaciones farmacéuticas en ", fmt_entero(n_atc_2021), " códigos ATC distintos."))
+    div(class = "kpi-detail", paste0("Presentaciones farmacéuticas; corresponden a ", fmt_entero(n_dci_2021), " DCI."))
   ),
   div(
     class = "kpi-card",
@@ -71,27 +83,28 @@ div(
   ),
   div(
     class = "kpi-card",
-    div(class = "kpi-label", "Permanencia y reemplazos"),
+    div(class = "kpi-label", "Permanencia a nivel de DCI"),
     div(class = "kpi-value", paste0(n_comun, " / ", n_nuevos)),
-    div(class = "kpi-detail", paste0(n_comun, " códigos ATC permanecen (Aspirina, HCTZ, Rosuvastatina) y ", n_nuevos, " son reemplazos cardiovasculares."))
+    div(class = "kpi-detail", paste0(n_comun, " coinciden si se asigna aspirina 2026 a B01AC06; sin esa decisión, coinciden ", n_comun_sin_aspirina, ". El anexo no permite confirmar igual presentación o dosis."))
   ),
   div(
     class = "kpi-card",
     div(class = "kpi-label", "Grupos ATC cubiertos"),
     div(class = "kpi-value", paste0(n_grupos_21, " → ", n_grupos_26)),
-    div(class = "kpi-detail", paste0("Se excluyen ", fmt_entero(n_excl_atc), " códigos ATC de 2021 en ", n_grupos_21 - n_grupos_26, " grupos anatómicos completos."))
+    div(class = "kpi-detail", paste0("Conteo de grupos del anexo; excluidos: ", fmt_entero(n_excl_dci), " DCI de 2021. No implica desabastecimiento."))
   )
 )
 ```
 
-`r nota_fuente("Anexos oficiales del Boletín Oficial de la República Argentina: Res. MS 3424/2021 (IF-2021-71437038-APN-DNMYTS#MS) y Res. MS 1447/2026 (IF-2026-74566510-APN-DNMYTS#MS). Clasificación WHOCC ATC/DDD.", "data/manual/listado_2021.csv")`
+`r nota_fuente("Anexos oficiales del Boletín Oficial de la República Argentina: Res. MS 3424/2021 (IF-2021-71437038-APN-DNMYTS#MS) y Res. MS 1447/2026 (IF-2026-74566510-APN-DNMYTS#MS). Clasificación WHOCC ATC/DDD Index 2026.", "data/manual/listado_2021.csv")`
 
-## Distribución por grupo terapéutico (ATC nivel 1)
+## Principios activos por grupo ATC (unidad homogénea)
 
 ```{r grafico-atc}
-grupos_todos <- sort(unique(l21$grupo_ATC))
-agg_21 <- l21[, .(n_2021 = .N), by = grupo_ATC]
-agg_26 <- l26[, .(n_2026 = .N), by = grupo_ATC]
+grupos_todos <- sort(unique(c(bar_21$grupo_ATC, bar_26$grupo_ATC)))
+agg_21 <- bar_21[, .(n_2021 = uniqueN(dci_clave)), by = grupo_ATC]
+agg_26 <- bar_26[, .(n_2026 = uniqueN(dci_clave)), by = grupo_ATC]
+agg_26_sin_asp <- bar_26_sin_asp[, .(n_2026_sin_aspirina = uniqueN(dci_clave)), by = grupo_ATC]
 
 bar_dt <- merge(
   data.table(grupo_ATC = grupos_todos),
@@ -100,6 +113,8 @@ bar_dt <- merge(
 bar_dt <- merge(bar_dt, agg_26, by = "grupo_ATC", all.x = TRUE)
 bar_dt[is.na(n_2021), n_2021 := 0L]
 bar_dt[is.na(n_2026), n_2026 := 0L]
+bar_dt <- merge(bar_dt, agg_26_sin_asp, by = "grupo_ATC", all.x = TRUE)
+bar_dt[is.na(n_2026_sin_aspirina), n_2026_sin_aspirina := 0L]
 setorder(bar_dt, n_2021, -grupo_ATC)
 bar_dt[, grupo_corto := factor(grupo_ATC, levels = grupo_ATC)]
 
@@ -115,15 +130,23 @@ fig <- plot_ly(bar_dt, height = 460) |>
   add_bars(
     y = ~grupo_corto,
     x = ~n_2026,
-    name = "2026 (Res. 1447/2026)",
+    name = "2026 (con asignación de aspirina)",
     orientation = "h",
     marker = list(color = "#a4412b"),
     hovertemplate = "<b>%{y}</b><br>2026: %{x} principios activos (DCI)<extra></extra>"
   ) |>
+  add_bars(
+    y = ~grupo_corto,
+    x = ~n_2026_sin_aspirina,
+    name = "2026 (sin asignar aspirina)",
+    orientation = "h",
+    marker = list(color = "#e9c46a"),
+    hovertemplate = "<b>%{y}</b><br>2026 sin aspirina: %{x} DCI<extra></extra>"
+  ) |>
   layout(
     barmode = "group",
-    title = list(text = "Ítems por grupo anatómico principal ATC (2021 vs. 2026)", x = 0.01),
-    xaxis = list(title = "Cantidad de ítems en el anexo oficial"),
+    title = list(text = "Principios activos (DCI) por grupo anatómico ATC", x = 0.01),
+    xaxis = list(title = "Cantidad de DCI distintas"),
     yaxis = list(title = ""),
     legend = list(orientation = "h", y = -0.15, x = 0.0),
     margin = list(l = 320, t = 50, b = 70)
@@ -133,9 +156,11 @@ fig <- plot_ly(bar_dt, height = 460) |>
 div(class = "obs-widget-box", fig)
 ```
 
-`r nota_fuente("Anexos oficiales BORA: Res. MS 3424/2021 (128 presentaciones) y Res. MS 1447/2026 (6 principios activos DCI). Clasificación WHOCC ATC.", "data/manual/listado_2026.csv")`
+`r nota_fuente("Anexos oficiales BORA: Res. MS 3424/2021 (128 presentaciones) y Res. MS 1447/2026 (6 principios activos DCI). Clasificación WHOCC ATC/DDD Index 2026.", "data/manual/listado_2026.csv")`
 
 ## Tabla interactiva y descarga (`r fmt_entero(nrow(combinado))` registros)
+
+Estados: **Permanece (DCI)** = el principio activo aparece en ambos anexos; **Sale del listado** = aparece en 2021 y no en 2026; **Nuevo en 2026** = aparece en el anexo nuevo. No significa que el medicamento haya dejado de estar disponible en el país.
 
 ```{r tabla-listados}
 tabla_remediar <- combinado[, .(
@@ -146,6 +171,8 @@ tabla_remediar <- combinado[, .(
   codigo_ATC,
   problema_de_salud,
   estado_2026,
+  unidad_registro = ifelse(grepl("2021", resolucion), "Presentación farmacéutica", "DCI (sin forma/concentración)"),
+  version_clasificacion_ATC = version_atc,
   fuente
 )]
 
@@ -207,6 +234,25 @@ div(
     )
   )
 )
+
+htmltools::tags$details(
+  class = "obs-table-fallback",
+  htmltools::tags$summary("Abrir tabla completa estática (sin filtros)"),
+  htmltools::div(
+    class = "table-responsive",
+    htmltools::HTML(as.character(knitr::kable(tabla_remediar, format = "html")))
+  )
+)
 ```
 
 `r nota_fuente("Resoluciones MS 3424/2021 y 1447/2026 (Boletín Oficial). Notas ATC: A12AA (calcio citrato/carbonato), B03AD/B03AA (sales de hierro), G03AA (noretisterona+estradiol inyectable), A11JA (vitaminas A+C+D), A07CA (SRO), A11CC (vitamina D sin especificar D2/D3); Aspirina 2026 asignada a B01AC06 por el objeto cardiovascular de la Res. 1447/2026.", "data/manual/listado_2021.csv")`
+
+### Criterio de codificación y disponibilidad
+
+La permanencia se calcula por **DCI normalizada**, no por igualdad literal del código ATC. En el anexo 2026 la aspirina no trae código: para el escenario principal se la asignó a **B01AC06** por el objeto cardiovascular de la resolución. Esa decisión produce `r n_comun` DCI comunes; excluyendo aspirina del cruce, quedan `r n_comun_sin_aspirina`. Aun en el escenario principal, la falta de forma y concentración impide afirmar continuidad de la misma presentación o dosis.
+
+El campo **Problema de salud** es una clasificación editorial del proyecto: resume usos habituales a partir del nombre del principio activo y el grupo ATC asignado; no reproduce necesariamente la indicación autorizada para cada presentación. No tuvo revisión clínica externa y no sustituye fichas técnicas de ANMAT. El CSV descargable publica esta columna para que pueda auditarse junto con fuente y DCI.
+
+La tabla compara anexos normativos, no disponibilidad ni provisión nacional alternativa. Las resoluciones no permiten determinar por sí solas si un producto sale por otro programa, compra nacional/provincial o provisión propia. Por eso no se infiere que “sale del listado” equivalga a “deja de estar disponible”.
+
+Como contexto, el cruce con la Lista Modelo de Medicamentos Esenciales de la OMS debe interpretarse como referencia internacional y no como equivalencia normativa ni de acceso. [Lista Modelo OMS 2025 (24.ª edición)](https://www.who.int/publications/i/item/B09474). El comparador actual no incorpora una cuenta automatizada porque las entradas OMS pueden especificar indicaciones, formas y combinaciones distintas; se evita presentar coincidencias nominales como equivalencias clínicas. La clasificación ATC documentada corresponde al [índice WHOCC 2026](https://atcddd.fhi.no/atc_ddd_index/).

@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - data/manual/remediar_botiquines_jurisdiccion_2022.csv
+    - data/manual/remediar_caida_tratamientos_2024_2025.csv
     - data/processed/daly_argentina_oms.csv
     - assets/CV-Jeronimo-Pennini.pdf
   render:
@@ -15,6 +16,12 @@ lang: es
 website:
   title: "Observatorio de Salud Pública"
   description: "Análisis reproducible de mortalidad provincial (2010–2024) y acceso a medicamentos esenciales en Argentina."
+  site-url: "https://jeronimopennini.github.io/Observatorio-Salud-Publica/"
+  image: "assets/captura_sitio.png"
+  image-alt: "Mapa provincial interactivo del Observatorio de Salud Pública"
+  open-graph:
+    locale: es_AR
+  twitter-card: true
   navbar:
     pinned: true
     left:
@@ -50,20 +57,12 @@ website:
             href: remediar/analisis.qmd
           - text: "Qué salió y para qué sirve (2021 vs. 2026)"
             href: remediar/listado.qmd
-          - text: "Población expuesta por provincia"
+          - text: "Población y cobertura por provincia"
             href: remediar/exposicion.qmd
-          - text: "Distribución de botiquines y tratamientos (2022)"
+          - text: "Evolución y distribución territorial"
             href: remediar/distribucion.qmd
-    right:
-      - icon: linkedin
-        href: https://www.linkedin.com/in/jeronimo-pennini/
-        aria-label: "Mi LinkedIn"
-      - text: "Mi CV"
-        href: assets/CV-Jeronimo-Pennini.pdf
-        target: _blank
-      - icon: github
-        href: https://github.com/JeronimoPennini/Observatorio-Salud-Publica
-        aria-label: "Repositorio en GitHub"
+      - text: "Acerca de"
+        href: acerca.qmd
   page-footer:
     left: |
       Página desarrollada por Jerónimo Pennini (Epidemiólogo).<br>

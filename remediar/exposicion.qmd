@@ -1,6 +1,6 @@
 ---
-title: "Población expuesta por provincia"
-subtitle: "Cobertura pública exclusiva (Censo 2022 y validación EPH), mujeres 15–49 años y prevalencias de la 4ª ENFR (2018)"
+title: "Población potencialmente dependiente por provincia"
+subtitle: "Cobertura pública, necesidades de salud y distribución de botiquines"
 page-layout: full
 toc: false
 ---
@@ -18,12 +18,20 @@ source("../R/site_helpers.R")
 
 exp_dt <- as.data.table(readRDS(ruta_proyecto("data/processed/remediar_exposicion_prov.rds")))
 eph_dt <- as.data.table(readRDS(ruta_proyecto("data/processed/remediar_eph_serie.rds")))
+eph_ic <- fread(ruta_proyecto("data/processed/remediar_eph_ic.csv"))
+eph_22 <- copy(eph_ic[periodo == "2022 2S"])
+eph_26 <- copy(eph_ic[periodo == "2026 1S"])
+eph_cambio_pp <- eph_26$porcentaje - eph_22$porcentaje
+envios <- fread(ruta_proyecto("data/manual/remediar_botiquines_jurisdiccion_2022.csv"),
+                colClasses = c(cod_prov = "character"))[, .(cod_prov, botiquines)]
+exp_dt <- merge(exp_dt, envios, by = "cod_prov", all.x = TRUE)
+exp_dt[cod_prov == "00", botiquines := sum(envios$botiquines)]
+exp_dt[, botiquines_por_100mil_cpe := 1e5 * botiquines / solo_publico]
 geo <- readRDS(ruta_proyecto("data/processed/provincias_geo.rds"))
 
 nac <- exp_dt[cod_prov == "00"]
 prov <- exp_dt[cod_prov != "00"]
 eph_ult <- eph_dt[.N]
-eph_2022 <- eph_dt[anio == 2022 & grepl("2", semestre)][1]
 
 geo_exp <- merge(geo, prov, by = "cod_prov", all.x = TRUE, sort = FALSE)
 geo_exp <- geo_exp[match(geo$cod_prov, geo_exp$cod_prov), ]
@@ -34,43 +42,57 @@ indicadores_meta <- list(
     titulo = "Población con solo sistema público (%)",
     fuente = "INDEC – Censo 2022 (viviendas particulares, todo el país)",
     unidad = "%",
-    es_enfr = FALSE
+    es_enfr = FALSE,
+    absoluto = "solo_publico",
+    etiqueta_absoluto = "Personas con cobertura pública exclusiva"
   ),
   pct_sin_os_prepaga = list(
     titulo = "Sin obra social ni prepaga (% incl. planes estatales)",
     fuente = "INDEC – Censo 2022 (solo público + planes/programas estatales)",
     unidad = "%",
-    es_enfr = FALSE
+    es_enfr = FALSE,
+    absoluto = "sin_os_prepaga",
+    etiqueta_absoluto = "Personas sin obra social ni prepaga"
   ),
   pct_muj_15_49_solo_publico = list(
-    titulo = "Mujeres 15–49 años con solo sistema público (%) – SSR/anticoncepción",
+    titulo = "Mujeres de 15–49 años con cobertura pública exclusiva (%)",
     fuente = "INDEC – Censo 2022 (mujeres 15–49 años, solo sistema público)",
     unidad = "%",
-    es_enfr = FALSE
+    es_enfr = FALSE,
+    absoluto = "muj_15_49_solo_publico",
+    etiqueta_absoluto = "Mujeres de 15–49 años con cobertura pública exclusiva"
   ),
   enfr_hta_pct = list(
     titulo = "Prevalencia de presión arterial elevada – autorreporte 18+ (%)",
     fuente = "INDEC / MSAL – 4ª ENFR (2018, localidades de 5.000+ hab.)",
     unidad = "%",
-    es_enfr = TRUE
+    es_enfr = TRUE,
+    absoluto = NULL,
+    etiqueta_absoluto = NULL
   ),
   enfr_dbt_pct = list(
     titulo = "Prevalencia de glucemia elevada / diabetes – autorreporte 18+ (%)",
     fuente = "INDEC / MSAL – 4ª ENFR (2018, localidades de 5.000+ hab.)",
     unidad = "%",
-    es_enfr = TRUE
+    es_enfr = TRUE,
+    absoluto = NULL,
+    etiqueta_absoluto = NULL
   ),
   enfr_col_pct = list(
     titulo = "Prevalencia de colesterol elevado – autorreporte 18+ (%)",
     fuente = "INDEC / MSAL – 4ª ENFR (2018, localidades de 5.000+ hab.)",
     unidad = "%",
-    es_enfr = TRUE
+    es_enfr = TRUE,
+    absoluto = NULL,
+    etiqueta_absoluto = NULL
   ),
-  enfr_tabaco_pct = list(
-    titulo = "Prevalencia de consumo de cigarrillos 18+ (%)",
-    fuente = "INDEC / MSAL – 4ª ENFR (2018, localidades de 5.000+ hab.)",
-    unidad = "%",
-    es_enfr = TRUE
+  botiquines_por_100mil_cpe = list(
+    titulo = "Botiquines distribuidos por 100.000 personas con cobertura pública exclusiva · 2022",
+    fuente = "Remediar, informe de gestión 2022 + INDEC, Censo 2022",
+    unidad = "botiquines por 100.000",
+    es_enfr = FALSE,
+    absoluto = "botiquines",
+    etiqueta_absoluto = "Botiquines informados en 2022"
   )
 )
 
@@ -88,6 +110,8 @@ prov_payload <- setNames(
       solo_publico = r$solo_publico,
       sin_os_prepaga = r$sin_os_prepaga,
       pct_solo_publico = r$pct_solo_publico,
+      botiquines = r$botiquines,
+      botiquines_por_100mil_cpe = r$botiquines_por_100mil_cpe,
       pct_sin_os_prepaga = r$pct_sin_os_prepaga,
       muj_15_49_total = r$muj_15_49_total,
       muj_15_49_solo_publico = r$muj_15_49_solo_publico,
@@ -100,9 +124,7 @@ prov_payload <- setNames(
       enfr_dbt_tto_pct = r$enfr_dbt_tto_pct,
       enfr_col_pct = r$enfr_col_pct,
       enfr_col_cv = r$enfr_col_cv,
-      enfr_col_tto_pct = r$enfr_col_tto_pct,
-      enfr_tabaco_pct = r$enfr_tabaco_pct,
-      enfr_tabaco_cv = r$enfr_tabaco_cv
+      enfr_col_tto_pct = r$enfr_col_tto_pct
     )
   }),
   prov$cod_prov
@@ -115,10 +137,10 @@ nac_payload <- list(
   sin_os_prepaga = nac$sin_os_prepaga,
   pct_muj_15_49_solo_publico = nac$pct_muj_15_49_solo_publico,
   muj_15_49_solo_publico = nac$muj_15_49_solo_publico,
+  botiquines_por_100mil_cpe = nac$botiquines_por_100mil_cpe,
   enfr_hta_pct = nac$enfr_hta_pct,
   enfr_dbt_pct = nac$enfr_dbt_pct,
-  enfr_col_pct = nac$enfr_col_pct,
-  enfr_tabaco_pct = nac$enfr_tabaco_pct
+  enfr_col_pct = nac$enfr_col_pct
 )
 
 payload_exp <- list(
@@ -129,14 +151,7 @@ payload_exp <- list(
 )
 ```
 
-::: {.callout-note}
-## Alcance y fuentes utilizadas (Módulo 2)
-
-- **Cobertura pública exclusiva por provincia (universo completo):** **Censo Nacional 2022 (INDEC, Resultados definitivos)**. Se informa tanto el criterio estricto `"Solo sistema público"` (sin obra social, prepaga ni plan estatal: `r fmt_num(nac$pct_solo_publico, 2)`%) como el criterio ampliado `"Sin obra social ni prepaga"` (sumando programas/planes estatales como Sumar/Incluir Salud: `r fmt_num(nac$pct_sin_os_prepaga, 2)`%).
-- **Validación temporal con EPH (`r eph_ult$periodo`):** la Encuesta Permanente de Hogares del INDEC cubre **únicamente 31 aglomerados urbanos** (no incluye población rural ni localidades menores) y agrupa planes/seguros públicos dentro de `"Sólo sistema público"` (`r fmt_num(eph_ult$pct_solo_sistema_publico, 1)`% en `r eph_ult$periodo`). Sirve para monitorear la tendencia reciente urbana, no para estimar totales provinciales rurales.
-- **Prevalencias provinciales (ENFR):** se utiliza la **4ª Encuesta Nacional de Factores de Riesgo (ENFR 2018)** (última edición definitiva publicada por INDEC y Ministerio de Salud; localidades de 5.000+ hab., población de 18+ años). **Condiciones no disponibles:** patologías con medicamentos excluidos en la Res. 1447/2026 que **no** tienen cuadros provinciales publicados en la 4ª ENFR 2018 (como **asma/EPOC**, **hipotiroidismo**, **epilepsia**, **infecciones agudas**, **Chagas** o **tuberculosis**) **no se estiman ni se imputan**, y quedan fuera del mapa.
-- **Anticoncepción / salud sexual y reproductiva:** se cuantifica específicamente el universo de **mujeres de 15 a 49 años con cobertura pública exclusiva** del Censo 2022 por jurisdicción.
-:::
+En esta página, **población potencialmente dependiente** refiere a quienes declararon cobertura pública exclusiva o carecer de obra social/prepaga. No equivale a personas usuarias de Remediar, pacientes ni demanda de un medicamento.
 
 ## Indicadores nacionales de exposición
 
@@ -151,28 +166,61 @@ div(
   ),
   div(
     class = "kpi-card",
-    div(class = "kpi-label", paste0("EPH 31 aglomerados (", eph_ult$periodo, ")")),
-    div(class = "kpi-value", paste0(fmt_num(eph_ult$pct_solo_sistema_publico, 1), "%")),
-    div(class = "kpi-detail", paste0("Solo sistema público urbano (", fmt_num(eph_2022$pct_solo_sistema_publico, 1), "% en ", eph_2022$periodo, "). Cobertura exclusivamente urbana."))
+    div(class = "kpi-label", "Sin obra social ni prepaga (Censo 2022)"),
+    div(class = "kpi-value", paste0(fmt_num(nac$pct_sin_os_prepaga, 1), "%")),
+    div(class = "kpi-detail", paste0(fmt_entero(nac$sin_os_prepaga), " personas; incluye planes estatales."))
   ),
   div(
     class = "kpi-card",
-    div(class = "kpi-label", "Mujeres 15–49 años solo público (Censo 2022)"),
+    div(class = "kpi-label", "Mujeres 15–49 · cobertura pública exclusiva"),
     div(class = "kpi-value", paste0(fmt_num(nac$pct_muj_15_49_solo_publico, 1), "%")),
-    div(class = "kpi-detail", paste0(fmt_entero(nac$muj_15_49_solo_publico), " mujeres en edad fértil expuestas en anticoncepción y SSR."))
+    div(class = "kpi-detail", paste0(fmt_entero(nac$muj_15_49_solo_publico), " personas en ese universo censal; no son usuarias de anticonceptivos."))
   ),
   div(
     class = "kpi-card",
-    div(class = "kpi-label", "Prevalencias 18+ (4ª ENFR 2018)"),
-    div(class = "kpi-value", paste0(fmt_num(nac$enfr_dbt_pct, 1), "% DBT · ", fmt_num(nac$enfr_hta_pct, 1), "% HTA")),
-    div(class = "kpi-detail", paste0("Autorreporte nacional. Colesterol elevado: ", fmt_num(nac$enfr_col_pct, 1), "% · Tabaquismo: ", fmt_num(nac$enfr_tabaco_pct, 1), "%."))
+    div(class = "kpi-label", "HTA combinada · solo cobertura pública (ENFR 2018)"),
+    div(class = "kpi-value", "39,9%"),
+    div(class = "kpi-detail", "IC 95 %: 37,3–42,6. Todas las coberturas: 46,6 % combinada (34,7 % autorreportada).")
+  ),
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", "Botiquines por 100.000 con cobertura pública exclusiva · 2022"),
+    div(class = "kpi-value", fmt_num(nac$botiquines_por_100mil_cpe, 0)),
+    div(class = "kpi-detail", paste0(fmt_entero(nac$botiquines), " botiquines distribuidos según informe de gestión 2022."))
   )
 )
 ```
 
-`r nota_fuente("INDEC Censo 2022 (Cuadros 1 y 2 de Salud), INDEC EPH (1° semestre 2026) y 4ª ENFR 2018 (INDEC/MSAL).", "data/processed/remediar_exposicion_prov.rds")`
+`r nota_fuente("INDEC, Censo 2022; INDEC, EPH 2016–2026; INDEC/MSAL, 4ª ENFR 2018.", "data/processed/remediar_exposicion_prov.rds")`
 
-## Mapa provincial interactivo de exposición
+::: {.callout-note collapse="true"}
+## Fuentes y limitaciones
+
+- **Censo 2022:** se distingue el criterio estricto “solo sistema público” (sin obra social, prepaga ni plan estatal) del ampliado “sin obra social ni prepaga” (incluye planes estatales).
+- **EPH:** cubre 31 aglomerados urbanos, no áreas rurales ni localidades pequeñas. “Solo público” agrupa planes/seguros públicos y personas sin cobertura formal. INDEC actualizó el cuestionario desde el 4.º trimestre de 2023; es otro factor para leer con cautela la serie larga. Los IC se estimaron con bootstrap de viviendas identificadas por CODUSU, estratificado por aglomerado y ponderado con PONDERA; no se recalibran los pesos en cada réplica, por lo que son aproximados, no oficiales. [Nota de INDEC sobre actualización del cuestionario](https://www.indec.gob.ar/indec/web/Institucional-Indec-Gacetillas).
+- **ENFR:** la 4.ª edición de 2018 es la última publicada; no hay una edición posterior disponible. Representa población de 18+ en localidades de 5.000+ habitantes. La HTA provincial del mapa es autorreportada; la prevalencia combinada por cobertura solo está disponible para el total nacional. Las prevalencias no identifican uso ni necesidad de medicamentos. [INDEC: ediciones y bases ENFR](https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-32-68).
+- **Condiciones sin tabulado provincial:** asma/EPOC, hipotiroidismo, epilepsia, infecciones agudas, Chagas y tuberculosis se excluyen sin imputación.
+- **Salud sexual y reproductiva:** el Censo dimensiona mujeres de 15–49 años con cobertura pública exclusiva, no el uso de anticonceptivos ni la necesidad individual.
+- **Botiquines:** el cruce con cobertura usa envíos de 2022 y Censo 2022; expresa distribución relativa, no suficiencia ni acceso.
+:::
+
+## Lo que muestra el mapa y su vínculo con los listados
+
+La prevalencia de hipertensión por provincia es de autorreporte; para toda la población de cobertura pública exclusiva, la ENFR informó una prevalencia combinada nacional de 39,9 % (IC 95 %: 37,3–42,6). La misma encuesta estimó 34,7 % por autorreporte y 46,6 % combinada para todas las coberturas. En la página también se muestran diabetes y colesterol por provincia, con prevalencias autorreportadas y sin interpretarlas como cantidad de personas que recibieron tratamiento.
+
+| Necesidad o población de referencia | Listado 2021 | Listado 2026 | Qué puede concluirse |
+|---|---|---|---|
+| Hipertensión y riesgo cardiovascular | Incluía tratamientos cardiovasculares | Aspirina, candesartán, hidroclorotiazida, ramipril y estatinas | Hay continuidad y cambio de principios activos; prevalencia no equivale a tratamiento indicado. |
+| Diabetes | Incluía metformina | Metformina no figura en el anexo 2026 | Es un cambio del listado; la ENFR/Censo no mide quién dejó de recibirla. |
+| Colesterol elevado | Incluía rosuvastatina | Incluye atorvastatina y rosuvastatina | La prevalencia describe un factor de riesgo, no prescripción ni acceso. |
+| Asma/EPOC | Incluía salbutamol | Salbutamol no figura en el anexo 2026 | No hay prevalencia provincial comparable en ENFR; no se representa en el mapa. |
+| Salud sexual y reproductiva | Incluía anticonceptivos y ácido fólico | No forman parte del listado vascular 2026 | El Censo cuenta mujeres de 15–49 con CPE; no mide uso ni necesidad anticonceptiva. |
+
+Los principios activos se verificaron contra los [anexos comparados](listado.qmd). El tabaquismo se quitó del selector y de la tabla porque es un factor de riesgo sin correspondencia directa con los medicamentos del listado. El mapa combina condiciones/poblaciones y cambios normativos: no identifica pérdida de acceso individual.
+
+## Mapa interactivo: porcentaje y cantidad por jurisdicción
+
+El color ordena cada indicador del menor al mayor valor. Al pasar el cursor o seleccionar una provincia se muestran el porcentaje o la tasa, su cantidad absoluta cuando el Censo o el informe la publican y la fuente. La tabla descargable permite consultar los datos sin usar el mapa.
 
 ```{r mapa-exposicion}
 div(
@@ -281,24 +329,29 @@ function(el, x, data) {
       layer.setStyle(layer._obsBaseStyle);
 
       layer.unbindTooltip();
-      layer.bindTooltip('<strong>' + p.corto + '</strong>: ' + fmtNum(val, 1) + '%', { sticky: true });
+      var valorActivo = fmtNum(val, meta.unidad === '%' ? 1 : 0) + (meta.unidad === '%' ? '%' : ' ' + meta.unidad);
+      layer.bindTooltip('<strong>' + p.corto + '</strong>: ' + valorActivo, { sticky: true });
 
       var extraEnfr = '';
       if (ind === 'enfr_hta_pct') extraEnfr = '<div><strong>CV ENFR:</strong> ' + fmtNum(p.enfr_hta_cv, 1) + '% · <strong>En tratam.:</strong> ' + fmtNum(p.enfr_hta_tto_pct, 1) + '%</div>';
       if (ind === 'enfr_dbt_pct') extraEnfr = '<div><strong>CV ENFR:</strong> ' + fmtNum(p.enfr_dbt_cv, 1) + '% · <strong>En tratam.:</strong> ' + fmtNum(p.enfr_dbt_tto_pct, 1) + '%</div>';
       if (ind === 'enfr_col_pct') extraEnfr = '<div><strong>CV ENFR:</strong> ' + fmtNum(p.enfr_col_cv, 1) + '% · <strong>En tratam.:</strong> ' + fmtNum(p.enfr_col_tto_pct, 1) + '%</div>';
-      if (ind === 'enfr_tabaco_pct') extraEnfr = '<div><strong>CV ENFR:</strong> ' + fmtNum(p.enfr_tabaco_cv, 1) + '%</div>';
+      var absolutoHtml = '';
+      if (meta.absoluto && p[meta.absoluto] !== null && p[meta.absoluto] !== undefined) {
+        absolutoHtml = '<div><strong>' + meta.etiqueta_absoluto + ':</strong> ' + fmtNum(p[meta.absoluto], 0) + '</div>';
+      }
 
       var popupHtml =
         '<div style=\"min-width:240px;font-size:13px;line-height:1.4;\">' +
         '<div style=\"font-weight:700;font-size:14px;\">' + p.nombre + '</div>' +
         '<div style=\"color:#5c6873;font-size:12px;margin-bottom:6px;\">Región ' + p.region + '</div>' +
-        '<div><strong>Indicador activo:</strong> ' + fmtNum(val, 2) + '%</div>' +
+        '<div><strong>Indicador activo:</strong> ' + valorActivo + '</div>' + absolutoHtml +
         extraEnfr +
         '<hr style=\"margin:6px 0;\">' +
         '<div><strong>Solo sist. público (Censo 2022):</strong> ' + fmtNum(p.pct_solo_publico, 1) + '% (' + fmtNum(p.solo_publico, 0) + ' hab.)</div>' +
         '<div><strong>Sin OS/prepaga (incl. planes est.):</strong> ' + fmtNum(p.pct_sin_os_prepaga, 1) + '% (' + fmtNum(p.sin_os_prepaga, 0) + ' hab.)</div>' +
         '<div><strong>Mujeres 15–49 solo público:</strong> ' + fmtNum(p.pct_muj_15_49_solo_publico, 1) + '% (' + fmtNum(p.muj_15_49_solo_publico, 0) + ')</div>' +
+        '<div><strong>Botiquines distribuidos (2022):</strong> ' + fmtNum(p.botiquines, 0) + '</div>' +
         '<div style=\"color:#5c6873;font-size:11px;margin-top:5px;\">' + meta.fuente + '</div>' +
         '</div>';
       layer.unbindPopup();
@@ -309,17 +362,17 @@ function(el, x, data) {
       var grad = 'linear-gradient(to right, ' + data.palette.join(', ') + ')';
       var midVal = (minVal + maxVal) / 2;
       legendDiv.innerHTML =
-        '<div class=\"legend-title\">Porcentaje (%)</div>' +
+        '<div class=\"legend-title\">' + meta.unidad + '</div>' +
         '<div class=\"legend-scale\"><div class=\"legend-bar\" style=\"background:' + grad + ';\"></div></div>' +
-        '<div class=\"legend-labels\"><span>' + fmtNum(minVal, 1) + '%</span><span>' + fmtNum(midVal, 1) + '%</span><span>' + fmtNum(maxVal, 1) + '%</span></div>';
+        '<div class=\"legend-labels\"><span>' + fmtNum(minVal, 1) + '</span><span>' + fmtNum(midVal, 1) + '</span><span>' + fmtNum(maxVal, 1) + '</span></div>';
     }
 
     var resDiv = document.getElementById('exp-resumen');
     if (resDiv) {
       resDiv.innerHTML =
-        '<span><strong>Total País:</strong> ' + fmtNum(data.nacional[ind], 1) + '%</span>' +
-        '<span><strong>Máximo provincial:</strong> ' + data.provincias[maxCod].corto + ' (' + fmtNum(maxVal, 1) + '%)</span>' +
-        '<span><strong>Mínimo provincial:</strong> ' + data.provincias[minCod].corto + ' (' + fmtNum(minVal, 1) + '%)</span>' +
+        '<span><strong>Total País:</strong> ' + fmtNum(data.nacional[ind], 1) + ' ' + meta.unidad + '</span>' +
+        '<span><strong>Máximo provincial:</strong> ' + data.provincias[maxCod].corto + ' (' + fmtNum(maxVal, 1) + ' ' + meta.unidad + ')</span>' +
+        '<span><strong>Mínimo provincial:</strong> ' + data.provincias[minCod].corto + ' (' + fmtNum(minVal, 1) + ' ' + meta.unidad + ')</span>' +
         '<span class=\"text-muted\">' + meta.fuente + '</span>';
     }
   }
@@ -332,14 +385,19 @@ function(el, x, data) {
 div(class = "obs-widget-box", htmlwidgets::onRender(mapa_exp, js_exp, data = payload_exp))
 ```
 
-`r nota_fuente("INDEC Censo 2022 (Cuadros 1 y 2), 4ª ENFR 2018 (INDEC/MSAL) y polígonos geoAr.", "data/processed/remediar_exposicion_prov.rds")`
+Fuentes: [INDEC, bases de microdatos EPH](https://www.indec.gob.ar/Institucional/Indec/BasesDeDatos) · [INDEC/MSAL, 4.ª ENFR 2018](https://www.argentina.gob.ar/node/176850) · INDEC, Censo 2022 · Remediar, informe de gestión 2022.
 
-## Validación temporal urbana: Encuesta Permanente de Hogares (`2S 2016 – 1S 2026`)
+`r nota_fuente("INDEC Censo 2022 (Cuadros 1 y 2), 4ª ENFR 2018 (INDEC/MSAL), EPH y polígonos geoAr.", "data/processed/remediar_exposicion_prov.rds")`
 
-La serie semestral de la EPH permite observar la evolución reciente de la dependencia exclusiva del sistema público en los **31 aglomerados urbanos** (`30,1` millones de personas en `r eph_ult$periodo`). A diferencia del Censo 2022, la EPH no releva zonas rurales ni localidades pequeñas, y en su tabulado agrega los planes/seguros públicos dentro de `"Sólo sistema público"`.
+## Seguimiento urbano reciente: Encuesta Permanente de Hogares
+
+La serie semestral estima la población con cobertura pública en **31 aglomerados urbanos** (30,1 millones de personas en `r eph_ult$periodo`). A diferencia del Censo, no cubre áreas rurales ni localidades pequeñas. En la EPH, “solo público” incluye a quienes cuentan únicamente con planes/seguros públicos y a quienes no pagan ni tienen descuentos por cobertura. La tendencia es descriptiva; estacionalidad y cambios de muestra limitan la interpretación de diferencias entre semestres.
 
 ```{r grafico-eph}
 eph_dt[, etiqueta := factor(periodo, levels = periodo)]
+eph_ic[, periodo := fifelse(periodo == "2022 2S", "2022 (2° sem.)", "2026 (1° sem.)")]
+eph_ic <- merge(eph_ic, eph_dt[, .(periodo, pct_solo_sistema_publico)], by = "periodo", all.x = TRUE)
+eph_ic[, etiqueta := factor(periodo, levels = eph_dt$periodo)]
 
 fig_eph <- plot_ly(eph_dt, x = ~etiqueta, height = 390) |>
   add_trace(
@@ -350,6 +408,16 @@ fig_eph <- plot_ly(eph_dt, x = ~etiqueta, height = 390) |>
     line = list(color = "#264653", width = 3),
     marker = list(size = 6, color = "#264653"),
     hovertemplate = "<b>%{x}</b><br>Total solo público: %{y:.1f}%<extra></extra>"
+  ) |>
+  add_trace(
+    data = eph_ic, x = ~etiqueta, y = ~porcentaje,
+    type = "scatter", mode = "markers", showlegend = FALSE,
+    marker = list(size = 7, color = "#264653"),
+    error_y = list(type = "data", array = eph_ic$ic_sup - eph_ic$porcentaje,
+                   arrayminus = eph_ic$porcentaje - eph_ic$ic_inf, visible = TRUE,
+                   color = "#122a33", thickness = 1.5, width = 5),
+    customdata = ~cbind(ic_inf, ic_sup),
+    hovertemplate = "<b>%{x}</b><br>Estimación: %{y:.1f}%<br>IC 95 % aprox.: %{customdata[0]:.1f}–%{customdata[1]:.1f}%<extra></extra>"
   ) |>
   add_trace(
     y = ~pct_hasta_17_solo_pub,
@@ -376,7 +444,7 @@ fig_eph <- plot_ly(eph_dt, x = ~etiqueta, height = 390) |>
     hovertemplate = "<b>%{x}</b><br>65 años y más: %{y:.1f}%<extra></extra>"
   ) |>
   layout(
-    title = list(text = "Población con cobertura solo del sistema público en 31 aglomerados urbanos (EPH)", x = 0.01),
+    title = list(text = "Población con cobertura pública en 31 aglomerados urbanos (EPH)", x = 0.01),
     xaxis = list(title = "", tickangle = -45),
     yaxis = list(title = "Porcentaje (%)", rangemode = "tozero"),
     legend = list(orientation = "h", y = -0.25, x = 0),
@@ -387,9 +455,11 @@ fig_eph <- plot_ly(eph_dt, x = ~etiqueta, height = 390) |>
 div(class = "obs-widget-box", fig_eph)
 ```
 
-`r nota_fuente("INDEC, Encuesta Permanente de Hogares (eph_indicadores_hogares_1_sem_2026.xls). Cobertura restringida a 31 aglomerados urbanos.", "data/processed/remediar_eph_serie.rds")`
+Entre el segundo semestre de 2022 y el primero de 2026, la estimación pasa de `r fmt_num(eph_22$porcentaje, 1)` % (IC 95 % aproximado: `r fmt_num(eph_22$ic_inf, 1)`–`r fmt_num(eph_22$ic_sup, 1)`) a `r fmt_num(eph_26$porcentaje, 1)` % (IC 95 % aproximado: `r fmt_num(eph_26$ic_inf, 1)`–`r fmt_num(eph_26$ic_sup, 1)`), una diferencia de `r fmt_num(eph_cambio_pp, 1)` puntos porcentuales. Las barras se muestran para esos dos cortes comparables. Aunque los intervalos orientan sobre la incertidumbre muestral, el remuestreo es aproximado y dos cortes no permiten separar un cambio sostenido de estacionalidad o composición de la muestra.
 
-## Tabla provincial descargable (`r nrow(exp_dt)` jurisdicciones)
+`r nota_fuente("INDEC, microdatos EPH 3.º y 4.º trimestres de 2022 y 1.º y 2.º trimestres de 2026. IC aproximados: bootstrap estratificado por aglomerado, viviendas CODUSU y PONDERA; 2.000 réplicas sin recalibración.", "data/processed/remediar_eph_ic.csv")`
+
+## Tabla de jurisdicciones descargable (24 jurisdicciones + total país)
 
 ```{r tabla-exposicion}
 tabla_exp <- exp_dt[, .(
@@ -402,10 +472,11 @@ tabla_exp <- exp_dt[, .(
   pct_sin_os_prepaga,
   muj_15_49_solo_publico,
   pct_muj_15_49_solo_publico,
+  botiquines,
+  botiquines_por_100mil_cpe,
   enfr_hta_pct,
   enfr_dbt_pct,
-  enfr_col_pct,
-  enfr_tabaco_pct
+  enfr_col_pct
 )]
 
 div(
@@ -444,9 +515,39 @@ div(
       enfr_hta_pct = colDef(name = "HTA %", align = "right", minWidth = 62, format = colFormat(digits = 1, suffix = "%", locales = "es-AR")),
       enfr_dbt_pct = colDef(name = "DBT %", align = "right", minWidth = 62, format = colFormat(digits = 1, suffix = "%", locales = "es-AR")),
       enfr_col_pct = colDef(name = "Colest. %", align = "right", minWidth = 68, format = colFormat(digits = 1, suffix = "%", locales = "es-AR")),
-      enfr_tabaco_pct = colDef(name = "Tabaco %", align = "right", minWidth = 68, format = colFormat(digits = 1, suffix = "%", locales = "es-AR"))
+      botiquines = colDef(name = "Botiquines 2022 (n)", align = "right", minWidth = 105, format = colFormat(separators = TRUE, locales = "es-AR")),
+      botiquines_por_100mil_cpe = colDef(name = "Botiquines/100.000 CPE", align = "right", minWidth = 115, format = colFormat(digits = 1, locales = "es-AR"))
     )
   )
+)
+
+tabla_exp_respaldo <- copy(tabla_exp)
+tabla_exp_respaldo[, `:=`(
+  pob_total = fmt_entero(pob_total),
+  solo_publico = fmt_entero(solo_publico),
+  pct_solo_publico = paste0(fmt_num(pct_solo_publico, 1), "%"),
+  sin_os_prepaga = fmt_entero(sin_os_prepaga),
+  pct_sin_os_prepaga = paste0(fmt_num(pct_sin_os_prepaga, 1), "%"),
+  muj_15_49_solo_publico = fmt_entero(muj_15_49_solo_publico),
+  pct_muj_15_49_solo_publico = paste0(fmt_num(pct_muj_15_49_solo_publico, 1), "%"),
+  enfr_hta_pct = paste0(fmt_num(enfr_hta_pct, 1), "%"),
+  enfr_dbt_pct = paste0(fmt_num(enfr_dbt_pct, 1), "%"),
+  enfr_col_pct = paste0(fmt_num(enfr_col_pct, 1), "%"),
+  botiquines = fmt_entero(botiquines),
+  botiquines_por_100mil_cpe = fmt_num(botiquines_por_100mil_cpe, 1)
+)]
+names(tabla_exp_respaldo) <- c(
+  "Jurisdicción", "Región", "Población Censo 2022", "Solo sistema público (n)",
+  "Solo público (%)", "Sin obra social/prepaga (n)", "Sin obra social/prepaga (%)",
+  "Mujeres 15–49 solo público (n)", "Mujeres 15–49 (%)", "Botiquines 2022 (n)",
+  "Botiquines por 100.000 CPE", "HTA autorreportada (%)", "Diabetes autorreportada (%)",
+  "Colesterol elevado autorreportado (%)"
+)
+htmltools::tags$details(
+  class = "obs-table-fallback",
+  htmltools::tags$summary("Abrir tabla alternativa estática (sin filtros)"),
+  htmltools::div(class = "table-responsive",
+                 htmltools::HTML(as.character(knitr::kable(tabla_exp_respaldo, format = "html"))))
 )
 ```
 

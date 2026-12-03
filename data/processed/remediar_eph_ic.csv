@@ -1,0 +1,3 @@
+periodo,porcentaje,ic_inf,ic_sup,viviendas,replicas,metodo
+2022 2S,33.3206174436987,32.3323370842997,34.3309571577831,25924,2000,"Bootstrap por vivienda (CODUSU), estratificado por aglomerado, PONDERA; sin recalibracion"
+2026 1S,35.5479845665919,34.5000039930804,36.6902867400251,24133,2000,"Bootstrap por vivienda (CODUSU), estratificado por aglomerado, PONDERA; sin recalibracion"

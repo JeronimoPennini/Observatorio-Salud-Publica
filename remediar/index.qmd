@@ -29,7 +29,7 @@ div(
   class = "nav-cards",
   div(
     class = "nav-card",
-    h3(tags$a(href = "listado.html", "1. Qué salió y para qué sirve")),
+    h3(tags$a(href = "listado.html", "1. Qué cambió en los listados")),
     p(paste0(
       "Comparación completa de los anexos oficiales de la Res. MS 3424/2021 (",
       fmt_entero(nrow(l21)), " ítems) y la Res. MS 1447/2026 (",
@@ -38,13 +38,13 @@ div(
   ),
   div(
     class = "nav-card",
-    h3(tags$a(href = "exposicion.html", "2. Población expuesta por provincia")),
+    h3(tags$a(href = "exposicion.html", "2. Población potencialmente dependiente por provincia")),
     p("Cobertura pública exclusiva por provincia (Censo 2022 y validación EPH en 31 aglomerados), mujeres 15–49 años y prevalencias de la 4ª ENFR (2018).")
   ),
   div(
     class = "nav-card",
-    h3(tags$a(href = "distribucion.html", "3. Distribución de botiquines y tratamientos (2022)")),
-    p("Línea de base anual con gráfico, tabla y descarga del detalle para las 24 jurisdicciones.")
+    h3(tags$a(href = "distribucion.html", "3. Evolución y distribución territorial")),
+    p("Serie nacional de tratamientos hasta 2025, cortes de CAPS en 2025–2026, comparación provincial 2024–2025 y referencia de botiquines de 2022 ajustada por población sin obra social o prepaga.")
   )
 )
 ```

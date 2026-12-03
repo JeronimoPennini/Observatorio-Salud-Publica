@@ -1,40 +1,59 @@
 ---
 title: "Análisis epidemiológico de Remediar"
-subtitle: "Cambio normativo y exposición de las personas con cobertura pública exclusiva"
+subtitle: "Cambio normativo, entregas y población potencialmente expuesta"
 toc: true
 ---
 
 ```{r setup}
 library(data.table)
+library(ggplot2)
 source("../R/site_helpers.R")
 cobertura <- as.data.table(readRDS(ruta_proyecto("data/processed/remediar_exposicion_prov.rds")))
 pais <- cobertura[cod_prov == "00"]
-jurisdicciones <- cobertura[cod_prov != "00"][order(-pct_solo_publico)]
-mayor <- jurisdicciones[1]
-menor <- jurisdicciones[.N]
-volumen <- jurisdicciones[which.max(solo_publico)]
+jurisdicciones <- cobertura[cod_prov != "00"]
+mayor <- jurisdicciones[which.max(pct_sin_os_prepaga)]
+menor <- jurisdicciones[which.min(pct_sin_os_prepaga)]
+mayor_publico <- jurisdicciones[which.max(pct_solo_publico)]
+menor_publico <- jurisdicciones[which.min(pct_solo_publico)]
 ```
 
-## Qué cambió
+::: {.callout-note}
+## Lectura clave
+- La Resolución 1447/2026 reemplaza el listado de referencia de 2021 por uno focalizado en salud vascular: el comparador registra **128 presentaciones** en 2021 y **6 principios activos** en 2026. Son unidades distintas.
+- Las entregas reportadas disminuyeron antes del cambio normativo. Los cortes de las fuentes no componen una serie perfectamente homogénea ni miden dispensación a pacientes.
+- La cobertura del Censo identifica población potencialmente más dependiente del sistema público; no permite saber quién usa Remediar ni qué tratamiento necesita.
+:::
 
-En octubre de 2026, la Resolución 1447/2026 derogó el listado general de medicamentos esenciales de 2021 y aprobó un listado para la prevención y el tratamiento de enfermedades vasculares en el primer nivel de atención. El [comparador del Observatorio](listado.qmd) muestra los principios activos y las presentaciones de cada anexo. El Ministerio informó que acordó un botiquín de transición hasta fines de 2026 para dar tiempo a las jurisdicciones a organizar sus compras. La disponibilidad efectiva depende de los envíos, el stock y la reposición de cada centro de salud. [Resolución 1447/2026](https://www.argentina.gob.ar/normativa/nacional/norma-431254/texto) · [Comunicado del Ministerio de Salud](https://www.argentina.gob.ar/noticias/el-programa-remediar-se-reformula-para-priorizar-la-atencion-de-enfermedades-vasculares).
+## Qué cambió y qué fundamentos expuso el Ministerio
 
-Según el informe de CEPA del 29 de octubre de 2026, la reducción del alcance operativo precedió al cambio normativo. La última entrega de 2025 alcanzó a **4.131 centros** y la primera de 2026 a **4.202**. En la serie que usa CEPA, los tratamientos pasaron de **37,1 millones en 2022 a 14,1 millones en 2025**, una caída del **62 %**. Esas cifras describen entregas y volumen de tratamientos según el informe. Para estimar cuántas personas perdieron acceso hace falta observar la dispensación y la provisión alternativa. [Centro CEPA, Ajuste en medicamentos: el caso del Programa Remediar](https://centrocepa.com.ar/documentos/informes/879-ajuste-en-medicamentos-el-caso-del-programa-remediar-datos-a-octubre-2026).
+En octubre de 2026, la Resolución 1447/2026 derogó el listado general de medicamentos esenciales de 2021 y aprobó un listado de **seis principios activos** dirigido a la prevención y tratamiento de enfermedades vasculares en el primer nivel. El comparador del Observatorio cuenta **128 presentaciones farmacéuticas** en el anexo 2021; la norma nueva enumera seis principios activos sin detallar formas y concentraciones equivalentes. Por eso, el conteo indica una reducción de alcance del listado, pero las unidades no son directamente equivalentes. [Resolución 1447/2026](https://www.argentina.gob.ar/normativa/nacional/norma-431254/texto) · [Comparar anexos](listado.qmd).
 
-## Quiénes están más expuestos
+La norma se enmarca en el Plan Nacional de Abordaje Integral de Salud Vascular 2026–2030. El Ministerio fundamenta la priorización señalando que la hipertensión afecta al 34–40 % de las personas adultas y que las enfermedades cardiovasculares representan el 28–32 % de las muertes. El Observatorio estima que las enfermedades del sistema circulatorio fueron el 28,0 % de las defunciones de 2024. Las categorías y fuentes no son idénticas: esta coincidencia de magnitud no valida por sí sola el fundamento ni mide el efecto del programa. La resolución también aclara que la reorganización no sustituye las obligaciones provinciales de provisión de medicamentos. [Texto oficial de la resolución](https://www.boletinoficial.gob.ar/detalleAviso/primera/348981/20261015).
 
-En el Censo 2022, `r fmt_entero(pais$solo_publico)` personas en viviendas particulares declararon depender exclusivamente del sistema público, el **`r fmt_num(pais$pct_solo_publico, 1)` %** del total de ese universo. En mujeres de 15 a 49 años la proporción fue de `r fmt_num(pais$pct_muj_15_49_solo_publico, 1)` %. La participación provincial fue de `r fmt_num(mayor$pct_solo_publico, 1)` % en `r mayor$nombre_corto` y `r fmt_num(menor$pct_solo_publico, 1)` % en `r menor$nombre_corto`, los extremos observados. En términos absolutos, `r volumen$nombre_corto` reunió la mayor cantidad, con `r fmt_entero(volumen$solo_publico)` personas. Estas cifras describen cobertura declarada en 2022. El número de personas que usa cada medicamento requiere registros de dispensación o una encuesta específica. [Resultados del Censo 2022, INDEC](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165?lang=es) · [Explorar la cobertura por provincia](exposicion.qmd).
+El Ministerio informó un botiquín de transición hasta el 31 de diciembre de 2026 para facilitar la organización jurisdiccional. Al **3 de diciembre de 2026**, no encontramos en las fuentes oficiales consultadas un anuncio que detalle canasta, financiamiento o logística nacional para 2027. Esta página fue revisada el **3 de diciembre de 2026**; conviene actualizar este punto cuando se publique nueva información. [Comunicado del Ministerio](https://www.argentina.gob.ar/noticias/el-programa-remediar-se-reformula-para-priorizar-la-atencion-de-enfermedades-vasculares).
 
-En la 4.ª ENFR, el `r fmt_num(pais$enfr_hta_pct, 1)` % declaró presión arterial elevada y el `r fmt_num(pais$enfr_dbt_pct, 1)` % declaró glucemia elevada o diabetes. Son antecedentes de 2018 en adultos de localidades de 5.000 habitantes o más, para el conjunto de coberturas. Estimar cuántas personas tienen a la vez una condición, cobertura pública exclusiva y una indicación farmacológica requiere datos que midan conjuntamente esas características. [Resultados definitivos de la 4.ª ENFR](https://www.indec.gob.ar/ftp/cuadros/publicaciones/enfr_2018_resultados_definitivos.pdf).
+## Las entregas reportadas cayeron, pero no equivalen a acceso efectivo
 
-## Cómo podría afectar el acceso
+Según CEPA/CIIPS, el último corte de 2025 registró **4.131 centros** y el primero de 2026 **4.202**. En su serie, los tratamientos pasaron de 37,1 millones en 2022 a 14,1 millones en 2025 (−62,0 %). Son cifras de entregas reportadas por esa fuente, no personas tratadas ni recetas completas. El informe oficial de gestión 2022 utilizado en la página de distribución suma 37.947.215 tratamientos: la diferencia con 37,1 millones refleja fuentes, cortes o definiciones distintas. Se muestran por separado y no se combinan como si fueran la misma medición. [Informe CEPA, octubre de 2026](https://centrocepa.com.ar/documentos/informes/879-ajuste-en-medicamentos-el-caso-del-programa-remediar-datos-a-octubre-2026) · [Informe de gestión 2022](https://www.argentina.gob.ar/sites/default/files/bancos/2023-03/remediar-informe-gestion-2022.pdf).
 
-Para quienes antes retiraban en un CAPS un medicamento ausente del nuevo listado, la continuidad depende de que exista provisión provincial, municipal o de otro programa, y de que pueda obtenerse a tiempo. Si la provisión gratuita se interrumpe, las personas pueden afrontar más viajes y consultas, pagar de bolsillo o demorar el tratamiento. Los tratamientos crónicos que requieren reposiciones periódicas son especialmente sensibles a ese mecanismo. A su vez, la priorización vascular podría mejorar la continuidad de los medicamentos incluidos allí donde haya stock y dispensación regular.
+La serie nacional incorpora datos oficiales para 2023–2024 y cifras CEPA/CIIPS en sus cortes de 2022 y 2025. Los informes anuales y presupuestarios tienen universos y criterios de ejecución distintos; la [página de distribución](distribucion.qmd) identifica cada fuente y presenta el cambio provincial 2024–2025 publicado por CIIPS/IECS. No hay en las fuentes consultadas una tabla pública armonizada con cantidades absolutas provinciales de botiquines, tratamientos y CAPS para todos los años 2023–2026.
 
-Una evaluación histórica de Remediar encontró un efecto redistributivo de la provisión gratuita sobre el gasto en medicamentos. Ese antecedente ayuda a entender el riesgo económico de perder una fuente gratuita. La magnitud posterior a 2026 dependerá de cuánto cubran las jurisdicciones y de qué ocurra con la dispensa efectiva. [Estudio de impacto redistributivo en la Revista Argentina de Salud Pública](https://rasp.msal.gov.ar/index.php/rasp/article/view/259).
+## La exposición provincial depende de qué se entiende por falta de cobertura
 
-## Cómo medir el impacto
+En viviendas particulares, el Censo 2022 registró `r fmt_entero(pais$solo_publico)` personas con **cobertura pública exclusiva**, `r fmt_num(pais$pct_solo_publico, 1)` % del total. Esta categoría excluye a quienes declararon un plan estatal. En cambio, **sin obra social ni prepaga** incluye cobertura pública exclusiva y plan estatal: representa `r fmt_num(pais$pct_sin_os_prepaga, 1)` % del universo censado. Por este segundo indicador, el porcentaje más alto se observa en `r mayor$nombre_corto` (`r fmt_num(mayor$pct_sin_os_prepaga, 1)` %) y el más bajo en `r menor$nombre_corto` (`r fmt_num(menor$pct_sin_os_prepaga, 1)` %). Para cobertura pública exclusiva, los extremos son `r mayor_publico$nombre_corto` (`r fmt_num(mayor_publico$pct_solo_publico, 1)` %) y `r menor_publico$nombre_corto` (`r fmt_num(menor_publico$pct_solo_publico, 1)` %). La diferencia explica por qué Tucumán puede ser mínimo en una definición y no en la otra. [Censo 2022, INDEC](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165?lang=es) · [Mapa y tabla de cobertura](exposicion.qmd).
 
-Los primeros resultados a observar son días sin stock por medicamento, proporción de recetas dispensadas completas, tiempo entre reposiciones y gasto de bolsillo. Para distinguir el efecto de la reforma de tendencias previas y de otros cambios, hacen falta mediciones comparables antes y después, por CAPS o jurisdicción, con fechas de transición y registros de compras alternativas. Una serie temporal interrumpida podría evaluar cambios de nivel y tendencia si se dispone de suficientes observaciones y se consideran estacionalidad y cambios simultáneos. [Bernal, Cummins y Gasparrini, metodología de series temporales interrumpidas](https://doi.org/10.1093/ije/dyw098).
+En la 4.ª ENFR (2018), el `r fmt_num(pais$enfr_hta_pct, 1)` % de adultos declaró presión arterial elevada y el `r fmt_num(pais$enfr_dbt_pct, 1)` % glucemia elevada o diabetes. La encuesta no cruza esas condiciones con cobertura pública exclusiva y recepción de medicamentos. Multiplicar sus prevalencias por toda la población censada produciría una cifra engañosa por diferencias de edad, año y universo; por eso no se presenta como cantidad de personas afectadas. [Resultados definitivos ENFR](https://www.indec.gob.ar/ftp/cuadros/publicaciones/enfr_2018_resultados_definitivos.pdf).
 
-La [línea de base de distribución](distribucion.qmd) describe envíos de 2022. Los efectos sobre acceso, continuidad terapéutica y resultados clínicos quedan por medir.
+## Posiciones en debate
+
+El Ministerio sostiene que la priorización vascular acompaña un plan nacional y recuerda que las jurisdicciones conservan responsabilidad de provisión para otras patologías. En el debate legislativo, el diputado Pablo Yedlin advirtió sobre la exclusión de medicamentos utilizados por niñas, niños, adolescentes, embarazadas y personas adultas sin enfermedad cardiovascular. La Legislatura de Córdoba presentó un proyecto de declaración de preocupación; se trata de una iniciativa legislativa, no debe leerse aquí como una ley sancionada. Estas posiciones expresan argumentos de sus autores y no son resultados evaluados por este análisis. [Declaraciones de Yedlin y debate](https://www.eldiarioar.com/politica/gobierno-redujo-seis-medicamentos-esenciales-listado-nacional-vinculado-remediar_1_13589750.html) · [Proyecto de declaración de Córdoba](https://gld.legislaturacba.gob.ar/Publics/Asuntos.aspx?id=IVUZ6YuNgyA%3D).
+
+## Qué se necesita medir para evaluar el acceso
+
+Una reducción de entregas podría afectar continuidad si no existe una provisión alternativa suficiente; también es posible que la priorización mejore el abastecimiento vascular donde haya stock y dispensación regular. Con los datos disponibles no se puede establecer cuál situación ocurrió. Los indicadores útiles son días sin stock por medicamento y CAPS, recetas dispensadas completas, tiempo de reposición, compras provinciales y gasto de bolsillo; deberían compararse antes y después por centro y jurisdicción.
+
+Una evaluación de impacto requeriría observaciones periódicas comparables, fecha de implementación y registro de cambios concurrentes. La serie temporal interrumpida es una opción si se dispone de suficientes puntos antes y después, control de estacionalidad y datos de dispensación. La evidencia histórica sobre el efecto redistributivo de la provisión gratuita orienta la hipótesis económica, pero no estima el efecto de la reforma de 2026. [Estudio en Revista Argentina de Salud Pública](https://rasp.msal.gov.ar/index.php/rasp/article/view/259) · [Método de series temporales interrumpidas](https://doi.org/10.1093/ije/dyw098).
+
+## Conclusión y límites
+
+La evidencia disponible documenta un cambio normativo y una contracción en entregas reportadas; no demuestra por sí sola una pérdida de acceso, un cambio en la dispensación ni consecuencias clínicas. Los porcentajes censales describen necesidad potencial, no usuarios del programa. El análisis es descriptivo, depende de fuentes con cortes distintos y no permite atribuir causalidad. Para seguir 2027 hacen falta publicaciones comparables sobre canasta, envíos, centros abastecidos y provisión alternativa provincial.

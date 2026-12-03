@@ -1,0 +1,34 @@
+---
+title: "Acerca del Observatorio"
+description: "Propósito, alcance, fuentes, autoría y forma de citar el Observatorio de Salud Pública de Argentina."
+pagetitle: "Acerca del Observatorio de Salud Pública"
+toc: false
+---
+
+## Propósito
+
+El Observatorio organiza análisis reproducibles de salud pública en Argentina para facilitar la consulta y comparación de indicadores de mortalidad, carga de enfermedad y acceso a medicamentos esenciales. Es un proyecto independiente de visualización y análisis descriptivo; no reemplaza las estadísticas oficiales ni brinda recomendaciones clínicas.
+
+## Contenido y límites
+
+El sitio reúne estadísticas vitales de la DEIS, datos demográficos del INDEC, estimaciones de carga de enfermedad de la OMS y documentos públicos del Programa Remediar. Cada sección describe su período, denominadores y limitaciones. Las comparaciones territoriales son descriptivas y no permiten inferir causalidad.
+
+La frecuencia de actualización depende de la publicación de las fuentes. La fecha que aparece junto a los gráficos es la fecha de renderizado del sitio; el período de los datos se informa por separado en cada análisis.
+
+## Autoría y contacto
+
+Desarrollado por **Jerónimo Pennini, epidemiólogo**.
+
+- [LinkedIn](https://www.linkedin.com/in/jeronimo-pennini/)
+- [Currículum vitae (PDF)](assets/CV-Jeronimo-Pennini.pdf)
+- [Repositorio del proyecto en GitHub](https://github.com/JeronimoPennini/Observatorio-Salud-Publica)
+
+## Cómo citar
+
+> Pennini, J. (2026). *Observatorio de Salud Pública – Argentina: Mortalidad por provincia (2010–2024) y acceso a medicamentos esenciales*. https://github.com/JeronimoPennini/Observatorio-Salud-Publica
+
+Al reutilizar tablas o visualizaciones, indicá también la fuente primaria y el período que se muestra en la página correspondiente.
+
+## Herramientas
+
+RStudio, R, Quarto, GitHub y Antigravity.

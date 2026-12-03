@@ -329,8 +329,36 @@ body.quarto-dark {
 }
 
 .obs-timeline-labels {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
   color: var(--obs-text-muted);
-  font-size: 0.78rem;
+  font-size: 0.68rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.obs-timeline-labels span {
+  position: relative;
+}
+
+.obs-timeline-labels span::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 0.35rem;
+  margin: 0 auto 0.15rem;
+  background: var(--obs-border);
+}
+
+.obs-play-button {
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1rem;
+  line-height: 1;
+  border-radius: 50%;
 }
 
 /* Barra resumen contextual debajo de controles */
@@ -353,6 +381,24 @@ body.quarto-dark {
   border-radius: var(--obs-radius);
   padding: 0.65rem;
   box-shadow: var(--obs-shadow);
+}
+
+.obs-table-fallback {
+  margin: 1rem 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--obs-border);
+  border-radius: 0.5rem;
+  background: var(--obs-surface-alt);
+}
+
+.obs-table-fallback summary {
+  color: var(--obs-accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.obs-table-fallback[open] summary {
+  margin-bottom: 0.75rem;
 }
 
 /* Firma global y fuentes al pie de cada página */
@@ -523,5 +569,13 @@ body.quarto-dark .ReactTable select {
 @media (max-width: 768px) {
   .kpi-value {
     font-size: 1.45rem;
+  }
+
+  .obs-timeline-labels span:nth-child(even) {
+    visibility: hidden;
+  }
+
+  .obs-timeline-labels span:nth-child(even)::before {
+    visibility: visible;
   }
 }
