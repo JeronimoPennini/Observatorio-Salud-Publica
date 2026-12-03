@@ -109,8 +109,7 @@ body.quarto-dark {
 }
 
 .btn-primary,
-.obs-toolbar .btn-outline-primary,
-.obs-cost-tool .btn-outline-primary {
+.obs-toolbar .btn-outline-primary {
   --bs-btn-color: #fff;
   --bs-btn-bg: var(--obs-teal);
   --bs-btn-border-color: var(--obs-teal);
@@ -249,6 +248,30 @@ body.quarto-dark {
   box-shadow: var(--obs-shadow);
 }
 
+.obs-heatmap-scroll {
+  overflow-x: auto;
+}
+
+.obs-rank-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+}
+
+.obs-rank-gradient {
+  width: 9rem;
+  height: 0.55rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(90deg, #e76f51, #f4a261, #e9c46a, #a9dbd1, #70b8b1);
+}
+
+.nav-cards.obs-burden-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}
+
 .obs-daly-legend {
   display: flex;
   flex-wrap: wrap;
@@ -289,67 +312,6 @@ body.quarto-dark {
   justify-content: space-between;
   gap: 0.75rem;
   margin-bottom: 0.75rem;
-}
-
-/* Calculadora local de gasto mensual */
-.obs-cost-tool {
-  background: var(--obs-surface);
-  border: 1px solid var(--obs-border);
-  border-radius: 0.6rem;
-  padding: 1rem;
-  box-shadow: var(--obs-shadow);
-  margin: 1.25rem 0;
-}
-
-.obs-cost-intro {
-  color: var(--obs-text-muted);
-  margin-bottom: 0.75rem;
-}
-
-.obs-cost-table th {
-  font-size: 0.82rem;
-  color: var(--obs-text-muted);
-  white-space: nowrap;
-}
-
-.obs-cost-table td {
-  vertical-align: middle;
-  min-width: 145px;
-}
-
-.obs-cost-table td:first-child {
-  min-width: 230px;
-}
-
-.obs-cost-table .cost-subtotal {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.obs-cost-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  background: var(--obs-accent-soft);
-  border-left: 4px solid var(--obs-accent);
-  border-radius: 0.35rem;
-  padding: 0.8rem 1rem;
-  margin: 0.5rem 0 1rem;
-}
-
-.obs-cost-total strong {
-  color: var(--obs-accent);
-  font-size: 1.35rem;
-  font-variant-numeric: tabular-nums;
-}
-
-[data-bs-theme="dark"] .obs-cost-table,
-body.quarto-dark .obs-cost-table {
-  --bs-table-bg: var(--obs-surface);
-  --bs-table-color: inherit;
-  --bs-table-border-color: var(--obs-border);
 }
 
 /* Ajustes para Leaflet y Plotly en modo oscuro */

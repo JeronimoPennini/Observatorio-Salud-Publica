@@ -8,14 +8,14 @@ Sitio web estático y flujo de análisis reproducible en **R + Quarto** sobre la
 
 ## Qué incluye actualmente
 
-- **DALYs (`daly.qmd`):** mapa de rectángulos interactivo para las estimaciones nacionales de carga de enfermedad de la OMS, con vistas por grupo de causas y tipo de cáncer, filtros de edad y sexo, y descarga CSV.
+- **Carga de Enfermedad (`carga-enfermedad.qmd`):** mapa de rectángulos de DALYs nacionales de la OMS y comparador de mortalidad por tipo de cáncer entre jurisdicciones.
 
 - **Portada (`index.qmd`):** tarjetas de indicadores clave del último año disponible (`2024`) y resumen nacional de los 10 grupos de causas CIE-10 generados directamente desde los datos procesados.
 - **Mapa provincial (`mortalidad/mapa.qmd`):** mapa coroplético `leaflet` de las 24 jurisdicciones con selectores de grupo de causas CIE-10, sexo y año (`2010–2024`), leyenda dinámica e intervalos de confianza del 95% (Gamma, Fay & Feuer, 1997).
 - **Tendencias (`mortalidad/tendencias.qmd`):** series temporales interactivas `plotly` comparando las 24 jurisdicciones frente al **Total País**, con aislamiento desde la leyenda y señalización del empalme de bases censales `2010–2021` / `2022–2024`.
 - **Tablas y descarga (`mortalidad/tablas.qmd`):** tabla `reactable` + `crosstalk` con las `11.250` combinaciones año × jurisdicción × sexo × causa, filtros combinables, búsqueda global y descarga CSV.
 - **Metodología y validación (`mortalidad/metodologia.qmd`):** definición exhaustiva de causas CIE-10, estandarización directa OMS 2000–2025 (Ahmad et al., 2001) en 5 tramos etarios, empalme censal Censo 2010/2022, registro anual de exclusiones y validación nacional contra la serie histórica DEIS (`diferencia = 0` entre 2005 y 2024).
-- **Monitor Remediar (`remediar/`):** comparación de listados 2021/2026, exposición provincial con fuentes de INDEC/ENFR, una calculadora local de gasto con datos ingresados por quien consulta y una línea de base descargable de botiquines y tratamientos distribuidos en las 24 jurisdicciones en 2022.
+- **Monitor Remediar (`remediar/`):** comparación de listados 2021/2026, análisis de exposición provincial con fuentes de INDEC/ENFR y una línea de base descargable de botiquines y tratamientos distribuidos en las 24 jurisdicciones en 2022.
 
 El seguimiento mensual de Remediar queda pendiente de una fuente con envíos de botiquines y tratamientos por mes y jurisdicción, fechas de corte y cobertura comparable antes y después del cambio normativo.
 
@@ -86,7 +86,7 @@ El workflow [`.github/workflows/publish.yml`](.github/workflows/publish.yml) res
 │   ├── index.qmd               # Resumen del monitor de medicamentos esenciales
 │   ├── listado.qmd              # Comparación de los listados 2021 y 2026
 │   ├── exposicion.qmd           # Exposición provincial
-│   ├── costo.qmd                # Calculadora de gasto con datos ingresados por quien consulta
+│   ├── analisis.qmd             # Análisis epidemiológico del cambio de Remediar
 │   └── distribucion.qmd         # Línea de base jurisdiccional de botiquines 2022
 ├── R/
 │   ├── 01_descarga.R           # Descarga reproducible de DEIS, INDEC y geoAr

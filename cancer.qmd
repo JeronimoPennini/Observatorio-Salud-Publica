@@ -1,0 +1,53 @@
+---
+title: "Comparador de cáncer por jurisdicción"
+subtitle: "Ranking por tasa de mortalidad ajustada por edad · 2010–2024"
+page-layout: full
+toc: false
+---
+
+[Carga de Enfermedad](carga-enfermedad.qmd) · [DALYs nacionales](daly.qmd)
+
+Cada columna ordena los tipos de cáncer dentro de una jurisdicción. **El puesto 1 corresponde a la tasa más alta entre los 12 tipos incluidos.** Pasá el cursor sobre una celda para ver la tasa por 100.000 habitantes, el intervalo de confianza y el número de defunciones. Para comparar el nivel de mortalidad entre jurisdicciones, usá las tasas: un mismo puesto puede corresponder a tasas muy distintas.
+
+```{r cancer-heatmap}
+library(data.table)
+library(htmltools)
+library(plotly)
+source("R/site_helpers.R")
+
+catalogo <- as.data.table(readRDS(ruta_proyecto("data/processed/mortalidad_subgrupos.rds")))
+cancer <- catalogo[grupo_padre == "tumores_malignos",
+                 .(anio, sexo, cod_prov, cod_causa, tasa_ajustada, ic_inf, ic_sup, defunciones)]
+provincias <- unique(catalogo[, .(cod_prov, nombre_corto, nombre_prov, region)])
+provincias <- rbind(provincias[cod_prov == "00"], provincias[cod_prov != "00"][order(nombre_corto)])
+causas <- unique(catalogo[grupo_padre == "tumores_malignos", .(cod_causa, grupo_causa, rango_cie10)])
+causas[, etiqueta := sub("^Tumore?s? malign[oa]s? de ", "", grupo_causa)]
+anios <- sort(unique(cancer$anio), decreasing = TRUE)
+
+control <- function(id, label, values, labels = values) {
+  div(class = "obs-control-group",
+      tags$label(`for` = id, label),
+      tags$select(id = id, Map(function(value, text) tags$option(value = value, text), values, labels)))
+}
+
+div(
+  id = "cancer-comparator",
+  div(class = "obs-controls",
+      control("cancer-year", "Año", anios),
+      control("cancer-sex", "Sexo", c("Ambos sexos", "Mujeres", "Varones")),
+      control("cancer-region", "Jurisdicciones", c("Todas", sort(unique(provincias[cod_prov != "00", region]))))),
+  tags$p(id = "cancer-context", class = "obs-summary-strip", role = "status"),
+  div(class = "obs-rank-legend", span("Puestos más altos"), span(class = "obs-rank-gradient", `aria-hidden` = "true"),
+      span("Puestos más bajos")),
+  div(class = "obs-widget-box obs-heatmap-scroll",
+      htmlwidgets::onRender(
+        plot_ly(type = "heatmap", z = matrix(1), height = 690),
+        paste(readLines(ruta_proyecto("assets/cancer-heatmap.js"), encoding = "UTF-8"), collapse = "\n"),
+        data = list(cancer = as.list(cancer), provincias = as.list(provincias), causas = as.list(causas))
+      ))
+)
+```
+
+Los puestos se recalculan para cada año y sexo. Las tasas iguales comparten puesto y las celdas sin defunciones aparecen con un guion. La columna **Total País** sirve de referencia y determina el orden de las filas. El selector regional cambia las columnas visibles y conserva la referencia nacional.
+
+El comparador usa **defunciones registradas**, no incidencia, prevalencia, DALYs ni años vividos con discapacidad. El conjunto de tipos de cáncer es una selección de códigos CIE-10. Las tasas de mortalidad se ajustan por edad con el método directo. Para interpretar valores bajos, consultá el número de defunciones y el intervalo de confianza. [Metodología del Observatorio](mortalidad/metodologia.qmd) · [Referencia de códigos de mortalidad de la OMS](https://platform.who.int/mortality/about/list-of-causes-and-corresponding-icd-10-codes).

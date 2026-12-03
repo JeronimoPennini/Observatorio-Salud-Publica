@@ -47,7 +47,7 @@ Compará la mortalidad por causa, sexo y año en las `r n_provincias` jurisdicci
 ::: {.obs-quick-links}
 [Explorar el mapa](mortalidad/mapa.qmd){.btn .btn-primary}
 [Leer los hallazgos](#lectura-epidemiologica){.btn .btn-outline-primary}
-[Explorar los DALYs](daly.qmd){.btn .btn-outline-primary}
+[Carga de Enfermedad](carga-enfermedad.qmd){.btn .btn-outline-primary}
 [Abrir el monitor Remediar](remediar/index.qmd){.btn .btn-outline-primary}
 :::
 

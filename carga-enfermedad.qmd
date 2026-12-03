@@ -1,0 +1,19 @@
+---
+title: "Carga de Enfermedad"
+subtitle: "Años de vida saludable perdidos y mortalidad por cáncer"
+toc: false
+---
+
+::: {.nav-cards .obs-burden-cards}
+::: {.nav-card}
+### [DALYs en Argentina](daly.qmd)
+
+Compará los años de vida saludable perdidos por muerte prematura y discapacidad, por causa, edad y sexo. Estimaciones nacionales de la OMS.
+:::
+
+::: {.nav-card}
+### [Comparador de cáncer por jurisdicción](cancer.qmd)
+
+Compará la posición de 12 tipos de cáncer según su tasa de mortalidad ajustada por edad. Datos de la DEIS y el INDEC para 2010–2024.
+:::
+:::

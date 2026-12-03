@@ -17,7 +17,7 @@ l26 <- fread(ruta_proyecto("data/manual/listado_2026.csv"), encoding = "UTF-8")
 ::: {.callout-important}
 ## Alcance metodológico estricto
 
-El monitor reúne una comparación de los listados oficiales, indicadores previos al cambio sobre cobertura pública y carga epidemiológica, una línea de base de distribución y una calculadora de gasto para escenarios ingresados por quien consulta. Estos módulos describen la **exposición potencial** al cambio normativo.
+El monitor reúne una comparación de los listados oficiales, indicadores previos al cambio sobre cobertura pública y carga epidemiológica y una línea de base de distribución. Estos módulos describen la **exposición potencial** al cambio normativo.
 :::
 
 ## Módulos del monitor
@@ -43,12 +43,7 @@ div(
   ),
   div(
     class = "nav-card",
-    h3(tags$a(href = "costo.html", "3. Calculadora de gasto mensual")),
-    p("Estimá un escenario con precios y cantidades que ingreses. La herramienta no precarga valores ni recomienda tratamientos.")
-  ),
-  div(
-    class = "nav-card",
-    h3(tags$a(href = "distribucion.html", "4. Distribución de botiquines y tratamientos (2022)")),
+    h3(tags$a(href = "distribucion.html", "3. Distribución de botiquines y tratamientos (2022)")),
     p("Línea de base anual con gráfico, tabla y descarga del detalle para las 24 jurisdicciones.")
   )
 )

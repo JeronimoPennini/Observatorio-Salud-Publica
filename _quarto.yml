@@ -33,8 +33,14 @@ website:
             href: mortalidad/tablas.qmd
           - text: "Metodología y validación"
             href: mortalidad/metodologia.qmd
-      - text: "DALYs"
-        href: daly.qmd
+      - text: "Carga de Enfermedad"
+        menu:
+          - text: "Resumen"
+            href: carga-enfermedad.qmd
+          - text: "DALYs"
+            href: daly.qmd
+          - text: "Comparador de cáncer"
+            href: cancer.qmd
       - text: "Remediar"
         menu:
           - text: "Resumen del monitor"
@@ -45,8 +51,6 @@ website:
             href: remediar/listado.qmd
           - text: "Población expuesta por provincia"
             href: remediar/exposicion.qmd
-          - text: "Calculadora de gasto mensual"
-            href: remediar/costo.qmd
           - text: "Distribución de botiquines y tratamientos (2022)"
             href: remediar/distribucion.qmd
     right:

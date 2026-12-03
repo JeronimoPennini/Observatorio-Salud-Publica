@@ -10,6 +10,14 @@ pulmon;tumores_malignos;Tumores malignos de tráquea, bronquios y pulmón;C33–
 colorrectal;tumores_malignos;Tumores malignos de colon, recto y ano;C18–C21;^C(1[89]|2[01])$
 mama;tumores_malignos;Tumor maligno de mama;C50;^C50$
 prostata;tumores_malignos;Tumor maligno de próstata;C61;^C61$
+estomago;tumores_malignos;Tumor maligno de estómago;C16;^C16$
+higado;tumores_malignos;Tumor maligno de hígado y vías biliares intrahepáticas;C22;^C22$
+pancreas;tumores_malignos;Tumor maligno de páncreas;C25;^C25$
+cuello_uterino;tumores_malignos;Tumor maligno de cuello uterino;C53;^C53$
+rinon;tumores_malignos;Tumores malignos de riñón y uréter;C64–C66;^C6[4-6]$
+vejiga;tumores_malignos;Tumor maligno de vejiga;C67;^C67$
+sistema_nervioso;tumores_malignos;Tumores malignos de meninges, encéfalo y sistema nervioso central;C70–C72;^C7[0-2]$
+leucemias;tumores_malignos;Leucemias;C91–C95;^C9[1-5]$
 influenza_neumonia;respiratorias;Influenza y neumonía;J09–J18;^J(09|1[0-8])$
 epoc;respiratorias;Enfermedad pulmonar obstructiva crónica;J40–J44;^J4[0-4]$
 asma;respiratorias;Asma y estado asmático;J45–J46;^J4[56]$
