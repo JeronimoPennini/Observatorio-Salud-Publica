@@ -64,7 +64,7 @@ Rscript R/03_tasas.R
 
 ## Publicación automática
 
-El workflow [`.github/workflows/publish.yml`](.github/workflows/publish.yml) restaura el entorno `renv`, renderiza el sitio con Quarto y publica el contenido de `_site/` en la rama `gh-pages` automáticamente en cada `push` a `main`.
+El workflow [`.github/workflows/publish.yml`](.github/workflows/publish.yml) restaura el entorno `renv`, renderiza el sitio con Quarto y publica el contenido de `_site/` en GitHub Pages automáticamente en cada `push` a `main`. La fuente de publicación del repositorio es **GitHub Actions**.
 
 ## Estructura del repositorio
 
