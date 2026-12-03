@@ -12,7 +12,7 @@ library(htmltools)
 library(htmlwidgets)
 source("../R/site_helpers.R")
 
-tasas <- cargar_tasas_mortalidad()
+tasas <- cargar_tasas_mortalidad()[cod_causa != "resto"]
 
 cat_causas <- unique(tasas[, .(cod_causa, grupo_causa, rango_cie10, orden)])[order(orden)]
 sexos_disp <- c("Ambos sexos", "Varones", "Mujeres")

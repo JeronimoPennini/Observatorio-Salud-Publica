@@ -62,6 +62,7 @@ Los archivos crudos (`data/raw/`) no se versionan en Git por su tamaño. Para vo
 Rscript R/01_descarga.R
 Rscript R/02_limpieza.R
 Rscript R/03_tasas.R
+Rscript R/07_mortalidad_subgrupos.R
 ```
 
 El CSV de DALYs se puede regenerar con `python R/06_daly_oms.py <directorio>` usando Python con `openpyxl`. El directorio debe contener los ocho archivos XLSX de DALYs por país, edad y sexo de [Global Health Estimates 2023 de la OMS](https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys), guardados como `AAAA.xlsx`. El sitio renderiza con el subconjunto argentino versionado.

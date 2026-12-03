@@ -1,6 +1,6 @@
 ---
 title: "Tablas de mortalidad y descarga"
-subtitle: "Consulta completa por año (2010–2024), jurisdicción, sexo y grupo de causas CIE-10"
+subtitle: "Consulta por año (2010–2024), jurisdicción, sexo y grupo de causas CIE-10"
 page-layout: full
 toc: false
 ---
@@ -12,7 +12,7 @@ library(reactable)
 library(htmltools)
 source("../R/site_helpers.R")
 
-tasas <- cargar_tasas_mortalidad()
+tasas <- cargar_tasas_mortalidad()[cod_causa != "resto"]
 
 tabla_dt <- tasas[, .(
   anio,

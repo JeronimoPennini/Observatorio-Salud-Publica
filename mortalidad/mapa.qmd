@@ -14,7 +14,9 @@ library(htmlwidgets)
 library(jsonlite)
 source("../R/site_helpers.R")
 
-tasas <- cargar_tasas_mortalidad()
+tasas <- cargar_tasas_mortalidad()[cod_causa != "resto"]
+subgrupos <- as.data.table(readRDS(ruta_proyecto("data/processed/mortalidad_subgrupos.rds")))
+tasas <- rbindlist(list(tasas, subgrupos), use.names = TRUE, fill = TRUE)
 geo <- readRDS(ruta_proyecto("data/processed/provincias_geo.rds"))
 
 anio_defecto <- max(tasas$anio)
@@ -22,7 +24,8 @@ sexo_defecto <- "Ambos sexos"
 causa_defecto <- "total"
 
 # Catálogos ordenados para los selectores
-cat_causas <- unique(tasas[, .(cod_causa, grupo_causa, rango_cie10, orden)])[order(orden)]
+cat_causas <- unique(tasas[, .(cod_causa, grupo_causa, rango_cie10, orden, grupo_padre)])[order(orden)]
+grupos <- cat_causas[is.na(grupo_padre)]
 anios_disp <- sort(unique(tasas$anio), decreasing = TRUE)
 sexos_disp <- c("Ambos sexos", "Varones", "Mujeres")
 
@@ -104,13 +107,17 @@ payload_mapa <- list(
   fuentes = fuentes_vec,
   provincias = prov_list,
   causas = causas_meta,
+  subgrupos = split(cat_causas[!is.na(grupo_padre)]$cod_causa,
+                    cat_causas[!is.na(grupo_padre)]$grupo_padre),
   datos = datos_nested,
   nacional = nac_nested,
   defecto = list(anio = as.character(anio_defecto), sexo = sexo_defecto, causa = causa_defecto)
 )
 ```
 
-Seleccioná el grupo de causas CIE-10, el sexo y el año para explorar la distribución geográfica de la mortalidad ajustada por edad. Hacé clic sobre cualquier jurisdicción para consultar el detalle de tasas, intervalo de confianza del 95% y cantidad de defunciones (`n`).
+Seleccioná el grupo de causas, el sexo y el año. El filtro **Categoría CIE-10** ofrece un detalle cuando hay categorías seleccionadas para el grupo. Hacé clic en una jurisdicción para consultar la tasa, su intervalo de confianza y el número de defunciones.
+
+Las categorías visibles son una selección con códigos explícitos. El total de cada grupo conserva todos sus códigos y «Todas las causas» incluye también las defunciones sin un grupo específico visible. [Referencia de códigos CIE-10 de la OMS](https://platform.who.int/mortality/about/list-of-causes-and-corresponding-icd-10-codes).
 
 ```{r controles-mapa}
 div(
@@ -120,15 +127,21 @@ div(
     tags$label(`for` = "sel-causa-mapa", "Grupo de causas (CIE-10)"),
     tags$select(
       id = "sel-causa-mapa",
-      lapply(seq_len(nrow(cat_causas)), function(i) {
-        cc <- cat_causas$cod_causa[i]
+      lapply(seq_len(nrow(grupos)), function(i) {
+        cc <- grupos$cod_causa[i]
         tags$option(
           value = cc,
           selected = if (cc == causa_defecto) "selected" else NULL,
-          paste0(cat_causas$grupo_causa[i], " (", cat_causas$rango_cie10[i], ")")
+          paste0(grupos$grupo_causa[i], " (", grupos$rango_cie10[i], ")")
         )
       })
     )
+  ),
+  div(
+    class = "obs-control-group",
+    tags$label(`for` = "sel-subcausa-mapa", "Categoría CIE-10"),
+    tags$select(id = "sel-subcausa-mapa", disabled = "disabled",
+                tags$option(value = "", "Sin categorías disponibles"))
   ),
   div(
     class = "obs-control-group",
@@ -251,7 +264,7 @@ function(el, x, data) {
     var selAnio  = document.getElementById('sel-anio-mapa');
     if (!selCausa || !selSexo || !selAnio) return;
 
-    var causa = selCausa.value;
+    var causa = document.getElementById('sel-subcausa-mapa').value || selCausa.value;
     var sexo  = selSexo.value;
     var anio  = selAnio.value;
 
@@ -334,12 +347,27 @@ function(el, x, data) {
     }
   }
 
-  ['sel-causa-mapa', 'sel-sexo-mapa', 'sel-anio-mapa'].forEach(function(id) {
+  var groupSelect = document.getElementById('sel-causa-mapa');
+  var categorySelect = document.getElementById('sel-subcausa-mapa');
+
+  function actualizarCategorias() {
+    var options = data.subgrupos[groupSelect.value] || [];
+    categorySelect.replaceChildren(new Option(options.length ? 'Todo el grupo' : 'Sin categorías disponibles', ''));
+    options.forEach(function(code) {
+      var category = data.causas[code];
+      categorySelect.add(new Option(category.nombre + ' (' + category.cie10 + ')', code));
+    });
+    categorySelect.disabled = options.length === 0;
+    actualizarMapa();
+  }
+
+  groupSelect.addEventListener('change', actualizarCategorias);
+  ['sel-subcausa-mapa', 'sel-sexo-mapa', 'sel-anio-mapa'].forEach(function(id) {
     var node = document.getElementById(id);
     if (node) node.addEventListener('change', actualizarMapa);
   });
 
-  actualizarMapa();
+  actualizarCategorias();
 }
 "
 
