@@ -1,0 +1,453 @@
+---
+title: "Población expuesta por provincia"
+subtitle: "Cobertura pública exclusiva (Censo 2022 y validación EPH), mujeres 15–49 años y prevalencias de la 4ª ENFR (2018)"
+page-layout: full
+toc: false
+---
+
+```{r setup-exposicion}
+library(data.table)
+library(sf)
+library(leaflet)
+library(plotly)
+library(reactable)
+library(crosstalk)
+library(htmltools)
+library(htmlwidgets)
+source("../R/site_helpers.R")
+
+exp_dt <- as.data.table(readRDS(ruta_proyecto("data/processed/remediar_exposicion_prov.rds")))
+eph_dt <- as.data.table(readRDS(ruta_proyecto("data/processed/remediar_eph_serie.rds")))
+geo <- readRDS(ruta_proyecto("data/processed/provincias_geo.rds"))
+
+nac <- exp_dt[cod_prov == "00"]
+prov <- exp_dt[cod_prov != "00"]
+eph_ult <- eph_dt[.N]
+eph_2022 <- eph_dt[anio == 2022 & grepl("2", semestre)][1]
+
+geo_exp <- merge(geo, prov, by = "cod_prov", all.x = TRUE, sort = FALSE)
+geo_exp <- geo_exp[match(geo$cod_prov, geo_exp$cod_prov), ]
+
+# Indicadores disponibles para el mapa (sin imputar condiciones ausentes en ENFR)
+indicadores_meta <- list(
+  pct_solo_publico = list(
+    titulo = "Población con solo sistema público (%)",
+    fuente = "INDEC – Censo 2022 (viviendas particulares, todo el país)",
+    unidad = "%",
+    es_enfr = FALSE
+  ),
+  pct_sin_os_prepaga = list(
+    titulo = "Sin obra social ni prepaga (% incl. planes estatales)",
+    fuente = "INDEC – Censo 2022 (solo público + planes/programas estatales)",
+    unidad = "%",
+    es_enfr = FALSE
+  ),
+  pct_muj_15_49_solo_publico = list(
+    titulo = "Mujeres 15–49 años con solo sistema público (%) – SSR/anticoncepción",
+    fuente = "INDEC – Censo 2022 (mujeres 15–49 años, solo sistema público)",
+    unidad = "%",
+    es_enfr = FALSE
+  ),
+  enfr_hta_pct = list(
+    titulo = "Prevalencia de presión arterial elevada – autorreporte 18+ (%)",
+    fuente = "INDEC / MSAL – 4ª ENFR (2018, localidades de 5.000+ hab.)",
+    unidad = "%",
+    es_enfr = TRUE
+  ),
+  enfr_dbt_pct = list(
+    titulo = "Prevalencia de glucemia elevada / diabetes – autorreporte 18+ (%)",
+    fuente = "INDEC / MSAL – 4ª ENFR (2018, localidades de 5.000+ hab.)",
+    unidad = "%",
+    es_enfr = TRUE
+  ),
+  enfr_col_pct = list(
+    titulo = "Prevalencia de colesterol elevado – autorreporte 18+ (%)",
+    fuente = "INDEC / MSAL – 4ª ENFR (2018, localidades de 5.000+ hab.)",
+    unidad = "%",
+    es_enfr = TRUE
+  ),
+  enfr_tabaco_pct = list(
+    titulo = "Prevalencia de consumo de cigarrillos 18+ (%)",
+    fuente = "INDEC / MSAL – 4ª ENFR (2018, localidades de 5.000+ hab.)",
+    unidad = "%",
+    es_enfr = TRUE
+  )
+)
+
+pal_colores <- c("#ffffcc", "#ffeda0", "#fed976", "#feb24c", "#fd8d3c", "#fc4e2a", "#e31a1c", "#bd0026", "#800026")
+pal_init <- colorNumeric(palette = pal_colores, domain = range(geo_exp$pct_solo_publico, na.rm = TRUE))
+
+prov_payload <- setNames(
+  lapply(seq_len(nrow(prov)), function(i) {
+    r <- prov[i]
+    list(
+      nombre = r$nombre_prov,
+      corto = r$nombre_corto,
+      region = r$region,
+      pob_total = r$pob_total,
+      solo_publico = r$solo_publico,
+      sin_os_prepaga = r$sin_os_prepaga,
+      pct_solo_publico = r$pct_solo_publico,
+      pct_sin_os_prepaga = r$pct_sin_os_prepaga,
+      muj_15_49_total = r$muj_15_49_total,
+      muj_15_49_solo_publico = r$muj_15_49_solo_publico,
+      pct_muj_15_49_solo_publico = r$pct_muj_15_49_solo_publico,
+      enfr_hta_pct = r$enfr_hta_pct,
+      enfr_hta_cv = r$enfr_hta_cv,
+      enfr_hta_tto_pct = r$enfr_hta_tto_pct,
+      enfr_dbt_pct = r$enfr_dbt_pct,
+      enfr_dbt_cv = r$enfr_dbt_cv,
+      enfr_dbt_tto_pct = r$enfr_dbt_tto_pct,
+      enfr_col_pct = r$enfr_col_pct,
+      enfr_col_cv = r$enfr_col_cv,
+      enfr_col_tto_pct = r$enfr_col_tto_pct,
+      enfr_tabaco_pct = r$enfr_tabaco_pct,
+      enfr_tabaco_cv = r$enfr_tabaco_cv
+    )
+  }),
+  prov$cod_prov
+)
+
+nac_payload <- list(
+  pct_solo_publico = nac$pct_solo_publico,
+  solo_publico = nac$solo_publico,
+  pct_sin_os_prepaga = nac$pct_sin_os_prepaga,
+  sin_os_prepaga = nac$sin_os_prepaga,
+  pct_muj_15_49_solo_publico = nac$pct_muj_15_49_solo_publico,
+  muj_15_49_solo_publico = nac$muj_15_49_solo_publico,
+  enfr_hta_pct = nac$enfr_hta_pct,
+  enfr_dbt_pct = nac$enfr_dbt_pct,
+  enfr_col_pct = nac$enfr_col_pct,
+  enfr_tabaco_pct = nac$enfr_tabaco_pct
+)
+
+payload_exp <- list(
+  palette = pal_colores,
+  indicadores = indicadores_meta,
+  provincias = prov_payload,
+  nacional = nac_payload
+)
+```
+
+::: {.callout-note}
+## Alcance y fuentes utilizadas (Módulo 2)
+
+- **Cobertura pública exclusiva por provincia (universo completo):** **Censo Nacional 2022 (INDEC, Resultados definitivos)**. Se informa tanto el criterio estricto `"Solo sistema público"` (sin obra social, prepaga ni plan estatal: `r fmt_num(nac$pct_solo_publico, 2)`%) como el criterio ampliado `"Sin obra social ni prepaga"` (sumando programas/planes estatales como Sumar/Incluir Salud: `r fmt_num(nac$pct_sin_os_prepaga, 2)`%).
+- **Validación temporal con EPH (`r eph_ult$periodo`):** la Encuesta Permanente de Hogares del INDEC cubre **únicamente 31 aglomerados urbanos** (no incluye población rural ni localidades menores) y agrupa planes/seguros públicos dentro de `"Sólo sistema público"` (`r fmt_num(eph_ult$pct_solo_sistema_publico, 1)`% en `r eph_ult$periodo`). Sirve para monitorear la tendencia reciente urbana, no para estimar totales provinciales rurales.
+- **Prevalencias provinciales (ENFR):** se utiliza la **4ª Encuesta Nacional de Factores de Riesgo (ENFR 2018)** (última edición definitiva publicada por INDEC y Ministerio de Salud; localidades de 5.000+ hab., población de 18+ años). **Condiciones no disponibles:** patologías con medicamentos excluidos en la Res. 1447/2026 que **no** tienen cuadros provinciales publicados en la 4ª ENFR 2018 (como **asma/EPOC**, **hipotiroidismo**, **epilepsia**, **infecciones agudas**, **Chagas** o **tuberculosis**) **no se estiman ni se imputan**, y quedan fuera del mapa.
+- **Anticoncepción / salud sexual y reproductiva:** se cuantifica específicamente el universo de **mujeres de 15 a 49 años con cobertura pública exclusiva** del Censo 2022 por jurisdicción.
+:::
+
+## Indicadores nacionales de exposición
+
+```{r kpi-exposicion}
+div(
+  class = "kpi-grid",
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", "Solo sistema público (Censo 2022)"),
+    div(class = "kpi-value", paste0(fmt_num(nac$pct_solo_publico, 1), "%")),
+    div(class = "kpi-detail", paste0(fmt_entero(nac$solo_publico), " personas sin obra social, prepaga ni plan estatal (", fmt_num(nac$pct_sin_os_prepaga, 1), "% sin OS/prepaga)."))
+  ),
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", paste0("EPH 31 aglomerados (", eph_ult$periodo, ")")),
+    div(class = "kpi-value", paste0(fmt_num(eph_ult$pct_solo_sistema_publico, 1), "%")),
+    div(class = "kpi-detail", paste0("Solo sistema público urbano (", fmt_num(eph_2022$pct_solo_sistema_publico, 1), "% en ", eph_2022$periodo, "). Cobertura exclusivamente urbana."))
+  ),
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", "Mujeres 15–49 años solo público (Censo 2022)"),
+    div(class = "kpi-value", paste0(fmt_num(nac$pct_muj_15_49_solo_publico, 1), "%")),
+    div(class = "kpi-detail", paste0(fmt_entero(nac$muj_15_49_solo_publico), " mujeres en edad fértil expuestas en anticoncepción y SSR."))
+  ),
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", "Prevalencias 18+ (4ª ENFR 2018)"),
+    div(class = "kpi-value", paste0(fmt_num(nac$enfr_dbt_pct, 1), "% DBT · ", fmt_num(nac$enfr_hta_pct, 1), "% HTA")),
+    div(class = "kpi-detail", paste0("Autorreporte nacional. Colesterol elevado: ", fmt_num(nac$enfr_col_pct, 1), "% · Tabaquismo: ", fmt_num(nac$enfr_tabaco_pct, 1), "%."))
+  )
+)
+```
+
+`r nota_fuente("INDEC Censo 2022 (Cuadros 1 y 2 de Salud), INDEC EPH (1° semestre 2026) y 4ª ENFR 2018 (INDEC/MSAL).", "data/processed/remediar_exposicion_prov.rds")`
+
+## Mapa provincial interactivo de exposición
+
+```{r mapa-exposicion}
+div(
+  class = "obs-controls",
+  div(
+    class = "obs-control-group",
+    tags$label(`for` = "sel-ind-exp", "Indicador territorial"),
+    tags$select(
+      id = "sel-ind-exp",
+      lapply(names(indicadores_meta), function(k) {
+        tags$option(
+          value = k,
+          selected = if (k == "pct_solo_publico") "selected" else NULL,
+          indicadores_meta[[k]]$titulo
+        )
+      })
+    )
+  )
+)
+
+div(id = "exp-resumen", class = "obs-summary-strip")
+
+mapa_exp <- leaflet(
+  geo_exp,
+  height = 560,
+  options = leafletOptions(minZoom = 3, maxZoom = 9)
+) |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas, group = "Mapa base") |>
+  setView(lng = -64.5, lat = -39.5, zoom = 4) |>
+  addPolygons(
+    layerId = ~cod_prov,
+    fillColor = ~pal_init(pct_solo_publico),
+    fillOpacity = 0.78,
+    color = "#3b4252",
+    weight = 1,
+    opacity = 0.9
+  )
+
+js_exp <- "
+function(el, x, data) {
+  var map = this.getMap ? this.getMap() : this;
+
+  function fmtNum(val, dec) {
+    if (val === null || val === undefined || isNaN(val)) return '-';
+    return Number(val).toLocaleString('es-AR', {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec
+    });
+  }
+
+  function hexToRgb(hex) {
+    var h = hex.replace('#', '');
+    return [parseInt(h.substring(0,2),16), parseInt(h.substring(2,4),16), parseInt(h.substring(4,6),16)];
+  }
+
+  function interpColor(t, palette) {
+    var clamped = Math.max(0, Math.min(1, t));
+    var idx = clamped * (palette.length - 1);
+    var lo = Math.floor(idx);
+    var hi = Math.min(palette.length - 1, lo + 1);
+    var frac = idx - lo;
+    var c1 = hexToRgb(palette[lo]);
+    var c2 = hexToRgb(palette[hi]);
+    return 'rgb(' + Math.round(c1[0]+frac*(c2[0]-c1[0])) + ',' + Math.round(c1[1]+frac*(c2[1]-c1[1])) + ',' + Math.round(c1[2]+frac*(c2[2]-c1[2])) + ')';
+  }
+
+  var legendControl = L.control({ position: 'bottomright' });
+  var legendDiv = null;
+  legendControl.onAdd = function() {
+    legendDiv = L.DomUtil.create('div', 'leaflet-legend-obs');
+    return legendDiv;
+  };
+  legendControl.addTo(map);
+
+  Object.keys(data.provincias).forEach(function(cod) {
+    var layer = map.layerManager.getLayer('shape', cod);
+    if (!layer) return;
+    layer._obsBaseStyle = { color: '#3b4252', weight: 1, opacity: 0.9, fillOpacity: 0.78, fillColor: '#d8dee9' };
+    layer.on('mouseover', function() {
+      this.setStyle({ weight: 2.5, color: '#111111', fillOpacity: 0.92 });
+      if (this.bringToFront) this.bringToFront();
+    });
+    layer.on('mouseout', function() {
+      if (this._obsBaseStyle) this.setStyle(this._obsBaseStyle);
+    });
+  });
+
+  function actualizarMapaExp() {
+    var ind = document.getElementById('sel-ind-exp').value;
+    var meta = data.indicadores[ind];
+    var minVal = Infinity, maxVal = -Infinity, minCod = null, maxCod = null;
+
+    Object.keys(data.provincias).forEach(function(cod) {
+      var v = data.provincias[cod][ind];
+      if (v < minVal) { minVal = v; minCod = cod; }
+      if (v > maxVal) { maxVal = v; maxCod = cod; }
+    });
+
+    Object.keys(data.provincias).forEach(function(cod) {
+      var layer = map.layerManager.getLayer('shape', cod);
+      var p = data.provincias[cod];
+      if (!layer) return;
+      var val = p[ind];
+      var col = interpColor((val - minVal) / (maxVal - minVal || 1), data.palette);
+      layer._obsBaseStyle = { color: '#3b4252', weight: 1, opacity: 0.9, fillOpacity: 0.78, fillColor: col };
+      layer.setStyle(layer._obsBaseStyle);
+
+      layer.unbindTooltip();
+      layer.bindTooltip('<strong>' + p.corto + '</strong>: ' + fmtNum(val, 1) + '%', { sticky: true });
+
+      var extraEnfr = '';
+      if (ind === 'enfr_hta_pct') extraEnfr = '<div><strong>CV ENFR:</strong> ' + fmtNum(p.enfr_hta_cv, 1) + '% · <strong>En tratam.:</strong> ' + fmtNum(p.enfr_hta_tto_pct, 1) + '%</div>';
+      if (ind === 'enfr_dbt_pct') extraEnfr = '<div><strong>CV ENFR:</strong> ' + fmtNum(p.enfr_dbt_cv, 1) + '% · <strong>En tratam.:</strong> ' + fmtNum(p.enfr_dbt_tto_pct, 1) + '%</div>';
+      if (ind === 'enfr_col_pct') extraEnfr = '<div><strong>CV ENFR:</strong> ' + fmtNum(p.enfr_col_cv, 1) + '% · <strong>En tratam.:</strong> ' + fmtNum(p.enfr_col_tto_pct, 1) + '%</div>';
+      if (ind === 'enfr_tabaco_pct') extraEnfr = '<div><strong>CV ENFR:</strong> ' + fmtNum(p.enfr_tabaco_cv, 1) + '%</div>';
+
+      var popupHtml =
+        '<div style=\"min-width:240px;font-size:13px;line-height:1.4;\">' +
+        '<div style=\"font-weight:700;font-size:14px;\">' + p.nombre + '</div>' +
+        '<div style=\"color:#5c6873;font-size:12px;margin-bottom:6px;\">Región ' + p.region + '</div>' +
+        '<div><strong>Indicador activo:</strong> ' + fmtNum(val, 2) + '%</div>' +
+        extraEnfr +
+        '<hr style=\"margin:6px 0;\">' +
+        '<div><strong>Solo sist. público (Censo 2022):</strong> ' + fmtNum(p.pct_solo_publico, 1) + '% (' + fmtNum(p.solo_publico, 0) + ' hab.)</div>' +
+        '<div><strong>Sin OS/prepaga (incl. planes est.):</strong> ' + fmtNum(p.pct_sin_os_prepaga, 1) + '% (' + fmtNum(p.sin_os_prepaga, 0) + ' hab.)</div>' +
+        '<div><strong>Mujeres 15–49 solo público:</strong> ' + fmtNum(p.pct_muj_15_49_solo_publico, 1) + '% (' + fmtNum(p.muj_15_49_solo_publico, 0) + ')</div>' +
+        '<div style=\"color:#5c6873;font-size:11px;margin-top:5px;\">' + meta.fuente + '</div>' +
+        '</div>';
+      layer.unbindPopup();
+      layer.bindPopup(popupHtml);
+    });
+
+    if (legendDiv) {
+      var grad = 'linear-gradient(to right, ' + data.palette.join(', ') + ')';
+      var midVal = (minVal + maxVal) / 2;
+      legendDiv.innerHTML =
+        '<div class=\"legend-title\">Porcentaje (%)</div>' +
+        '<div class=\"legend-scale\"><div class=\"legend-bar\" style=\"background:' + grad + ';\"></div></div>' +
+        '<div class=\"legend-labels\"><span>' + fmtNum(minVal, 1) + '%</span><span>' + fmtNum(midVal, 1) + '%</span><span>' + fmtNum(maxVal, 1) + '%</span></div>';
+    }
+
+    var resDiv = document.getElementById('exp-resumen');
+    if (resDiv) {
+      resDiv.innerHTML =
+        '<span><strong>Total País:</strong> ' + fmtNum(data.nacional[ind], 1) + '%</span>' +
+        '<span><strong>Máximo provincial:</strong> ' + data.provincias[maxCod].corto + ' (' + fmtNum(maxVal, 1) + '%)</span>' +
+        '<span><strong>Mínimo provincial:</strong> ' + data.provincias[minCod].corto + ' (' + fmtNum(minVal, 1) + '%)</span>' +
+        '<span class=\"text-muted\">' + meta.fuente + '</span>';
+    }
+  }
+
+  document.getElementById('sel-ind-exp').addEventListener('change', actualizarMapaExp);
+  actualizarMapaExp();
+}
+"
+
+div(class = "obs-widget-box", htmlwidgets::onRender(mapa_exp, js_exp, data = payload_exp))
+```
+
+`r nota_fuente("INDEC Censo 2022 (Cuadros 1 y 2), 4ª ENFR 2018 (INDEC/MSAL) y polígonos geoAr.", "data/processed/remediar_exposicion_prov.rds")`
+
+## Validación temporal urbana: Encuesta Permanente de Hogares (`2S 2016 – 1S 2026`)
+
+La serie semestral de la EPH permite observar la evolución reciente de la dependencia exclusiva del sistema público en los **31 aglomerados urbanos** (`30,1` millones de personas en `r eph_ult$periodo`). A diferencia del Censo 2022, la EPH no releva zonas rurales ni localidades pequeñas, y en su tabulado agrega los planes/seguros públicos dentro de `"Sólo sistema público"`.
+
+```{r grafico-eph}
+eph_dt[, etiqueta := factor(periodo, levels = periodo)]
+
+fig_eph <- plot_ly(eph_dt, x = ~etiqueta, height = 390) |>
+  add_trace(
+    y = ~pct_solo_sistema_publico,
+    name = "Total aglomerados (solo sistema público)",
+    type = "scatter",
+    mode = "lines+markers",
+    line = list(color = "#0f5c78", width = 3),
+    marker = list(size = 6, color = "#0f5c78"),
+    hovertemplate = "<b>%{x}</b><br>Total solo público: %{y:.1f}%<extra></extra>"
+  ) |>
+  add_trace(
+    y = ~pct_hasta_17_solo_pub,
+    name = "Hasta 17 años",
+    type = "scatter",
+    mode = "lines",
+    line = list(color = "#d90429", width = 2, dash = "dot"),
+    hovertemplate = "<b>%{x}</b><br>Hasta 17 años: %{y:.1f}%<extra></extra>"
+  ) |>
+  add_trace(
+    y = ~pct_18_64_solo_pub,
+    name = "18 a 64 años",
+    type = "scatter",
+    mode = "lines",
+    line = list(color = "#2b9348", width = 2, dash = "dash"),
+    hovertemplate = "<b>%{x}</b><br>18 a 64 años: %{y:.1f}%<extra></extra>"
+  ) |>
+  add_trace(
+    y = ~pct_65_mas_solo_pub,
+    name = "65 años y más",
+    type = "scatter",
+    mode = "lines",
+    line = list(color = "#6c757d", width = 1.8),
+    hovertemplate = "<b>%{x}</b><br>65 años y más: %{y:.1f}%<extra></extra>"
+  ) |>
+  layout(
+    title = list(text = "Población con cobertura solo del sistema público en 31 aglomerados urbanos (EPH)", x = 0.01),
+    xaxis = list(title = "", tickangle = -45),
+    yaxis = list(title = "Porcentaje (%)", rangemode = "tozero"),
+    legend = list(orientation = "h", y = -0.25, x = 0),
+    margin = list(t = 50, b = 90)
+  ) |>
+  config(locale = "es", displaylogo = FALSE)
+
+div(class = "obs-widget-box", fig_eph)
+```
+
+`r nota_fuente("INDEC, Encuesta Permanente de Hogares (eph_indicadores_hogares_1_sem_2026.xls). Cobertura restringida a 31 aglomerados urbanos.", "data/processed/remediar_eph_serie.rds")`
+
+## Tabla provincial descargable (`r nrow(exp_dt)` jurisdicciones)
+
+```{r tabla-exposicion}
+tabla_exp <- exp_dt[, .(
+  nombre_corto,
+  region,
+  pob_total,
+  solo_publico,
+  pct_solo_publico,
+  sin_os_prepaga,
+  pct_sin_os_prepaga,
+  muj_15_49_solo_publico,
+  pct_muj_15_49_solo_publico,
+  enfr_hta_pct,
+  enfr_dbt_pct,
+  enfr_col_pct,
+  enfr_tabaco_pct
+)]
+
+div(
+  class = "obs-toolbar",
+  span(class = "text-muted small", "Censo 2022 (población en viviendas particulares) y 4ª ENFR 2018 (autorreporte 18+ en localidades de 5.000+ hab.)."),
+  tags$button(
+    type = "button",
+    class = "btn btn-sm btn-primary",
+    onclick = "Reactable.downloadDataCSV('tabla-exposicion-remediar', 'remediar_exposicion_provincial.csv')",
+    "Descargar CSV"
+  )
+)
+
+div(
+  class = "obs-widget-box",
+  reactable(
+    tabla_exp,
+    elementId = "tabla-exposicion-remediar",
+    searchable = TRUE,
+    filterable = TRUE,
+    pagination = FALSE,
+    striped = TRUE,
+    highlight = TRUE,
+    compact = TRUE,
+    style = list(fontSize = "0.82rem"),
+    columns = list(
+      nombre_corto = colDef(name = "Jurisdicción", minWidth = 115, style = list(fontWeight = "600")),
+      region = colDef(name = "Región", minWidth = 72),
+      pob_total = colDef(name = "Pob. Censo 22", align = "right", minWidth = 90, format = colFormat(separators = TRUE, locales = "es-AR")),
+      solo_publico = colDef(name = "Solo público (n)", align = "right", minWidth = 90, format = colFormat(separators = TRUE, locales = "es-AR")),
+      pct_solo_publico = colDef(name = "Solo púb. %", align = "right", minWidth = 75, format = colFormat(digits = 1, suffix = "%", locales = "es-AR")),
+      sin_os_prepaga = colDef(name = "Sin OS/prep. (n)", align = "right", minWidth = 92, format = colFormat(separators = TRUE, locales = "es-AR")),
+      pct_sin_os_prepaga = colDef(name = "Sin OS/prep. %", align = "right", minWidth = 82, format = colFormat(digits = 1, suffix = "%", locales = "es-AR")),
+      muj_15_49_solo_publico = colDef(name = "Muj. 15–49 púb.", align = "right", minWidth = 88, format = colFormat(separators = TRUE, locales = "es-AR")),
+      pct_muj_15_49_solo_publico = colDef(name = "Muj. 15–49 %", align = "right", minWidth = 78, format = colFormat(digits = 1, suffix = "%", locales = "es-AR")),
+      enfr_hta_pct = colDef(name = "HTA %", align = "right", minWidth = 62, format = colFormat(digits = 1, suffix = "%", locales = "es-AR")),
+      enfr_dbt_pct = colDef(name = "DBT %", align = "right", minWidth = 62, format = colFormat(digits = 1, suffix = "%", locales = "es-AR")),
+      enfr_col_pct = colDef(name = "Colest. %", align = "right", minWidth = 68, format = colFormat(digits = 1, suffix = "%", locales = "es-AR")),
+      enfr_tabaco_pct = colDef(name = "Tabaco %", align = "right", minWidth = 68, format = colFormat(digits = 1, suffix = "%", locales = "es-AR"))
+    )
+  )
+)
+```
+
+`r nota_fuente("INDEC Censo 2022 (Resultados definitivos) e INDEC/MSAL 4ª ENFR (2018). Condiciones sin tabulado provincial en 4ª ENFR 2018 (asma/EPOC, hipotiroidismo, epilepsia, infecciones agudas, Chagas, tuberculosis) se excluyen sin imputación.", "data/processed/remediar_exposicion_prov.rds")`

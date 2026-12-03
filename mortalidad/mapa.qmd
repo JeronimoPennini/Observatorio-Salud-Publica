@@ -1,0 +1,352 @@
+---
+title: "Mapa provincial de mortalidad"
+subtitle: "Tasas ajustadas por edad (método directo, estándar OMS 2000–2025) por 100.000 habitantes"
+page-layout: full
+toc: false
+---
+
+```{r setup-mapa}
+library(data.table)
+library(sf)
+library(leaflet)
+library(htmltools)
+library(htmlwidgets)
+library(jsonlite)
+source("../R/site_helpers.R")
+
+tasas <- cargar_tasas_mortalidad()
+geo <- readRDS(ruta_proyecto("data/processed/provincias_geo.rds"))
+
+anio_defecto <- max(tasas$anio)
+sexo_defecto <- "Ambos sexos"
+causa_defecto <- "total"
+
+# Catálogos ordenados para los selectores
+cat_causas <- unique(tasas[, .(cod_causa, grupo_causa, rango_cie10, orden)])[order(orden)]
+anios_disp <- sort(unique(tasas$anio), decreasing = TRUE)
+sexos_disp <- c("Ambos sexos", "Varones", "Mujeres")
+
+# Geometría inicial con valores del año/sexo/causa por defecto
+datos_init <- tasas[
+  anio == anio_defecto & sexo == sexo_defecto & cod_causa == causa_defecto & cod_prov != "00"
+]
+geo_init <- merge(geo, datos_init, by = "cod_prov", all.x = TRUE, sort = FALSE)
+geo_init <- geo_init[match(geo$cod_prov, geo_init$cod_prov), ]
+
+pal_colores <- c("#ffffcc", "#ffeda0", "#fed976", "#feb24c", "#fd8d3c", "#fc4e2a", "#e31a1c", "#bd0026", "#800026")
+pal_init <- colorNumeric(palette = pal_colores, domain = range(geo_init$tasa_ajustada, na.rm = TRUE))
+
+# Construir estructura compacta para actualización en el navegador sin recargar
+fuentes_vec <- sort(unique(tasas$fuente_pob))
+fuente_idx <- match(tasas$fuente_pob, fuentes_vec) - 1L
+
+tasas_idx <- copy(tasas)
+tasas_idx[, f_idx := fuente_idx]
+
+prov_meta <- unique(tasas[cod_prov != "00", .(cod_prov, nombre_prov, nombre_corto, region)])
+prov_list <- setNames(
+  lapply(seq_len(nrow(prov_meta)), function(i) {
+    list(
+      nombre = prov_meta$nombre_prov[i],
+      corto = prov_meta$nombre_corto[i],
+      region = prov_meta$region[i]
+    )
+  }),
+  prov_meta$cod_prov
+)
+
+causas_meta <- setNames(
+  lapply(seq_len(nrow(cat_causas)), function(i) {
+    list(
+      nombre = cat_causas$grupo_causa[i],
+      cie10 = cat_causas$rango_cie10[i]
+    )
+  }),
+  cat_causas$cod_causa
+)
+
+# Índices compactos: datos[anio][sexo][cod_causa][cod_prov] = [ta, ic_inf, ic_sup, def, tb, pob, f_idx]
+datos_prov_dt <- tasas_idx[cod_prov != "00"]
+datos_nac_dt  <- tasas_idx[cod_prov == "00"]
+
+datos_nested <- list()
+nac_nested <- list()
+for (a in as.character(anios_disp)) {
+  datos_nested[[a]] <- list()
+  nac_nested[[a]] <- list()
+  for (sx in sexos_disp) {
+    datos_nested[[a]][[sx]] <- list()
+    nac_nested[[a]][[sx]] <- list()
+    sub_p <- datos_prov_dt[anio == as.integer(a) & sexo == sx]
+    sub_n <- datos_nac_dt[anio == as.integer(a) & sexo == sx]
+    for (ca in cat_causas$cod_causa) {
+      sp <- sub_p[cod_causa == ca]
+      datos_nested[[a]][[sx]][[ca]] <- setNames(
+        lapply(seq_len(nrow(sp)), function(i) {
+          list(
+            sp$tasa_ajustada[i], sp$ic_inf[i], sp$ic_sup[i],
+            sp$defunciones[i], sp$tasa_bruta[i], sp$poblacion[i], sp$f_idx[i]
+          )
+        }),
+        sp$cod_prov
+      )
+      sn <- sub_n[cod_causa == ca]
+      nac_nested[[a]][[sx]][[ca]] <- list(
+        sn$tasa_ajustada[1], sn$ic_inf[1], sn$ic_sup[1],
+        sn$defunciones[1], sn$tasa_bruta[1], sn$poblacion[1], sn$f_idx[1]
+      )
+    }
+  }
+}
+
+payload_mapa <- list(
+  palette = pal_colores,
+  fuentes = fuentes_vec,
+  provincias = prov_list,
+  causas = causas_meta,
+  datos = datos_nested,
+  nacional = nac_nested,
+  defecto = list(anio = as.character(anio_defecto), sexo = sexo_defecto, causa = causa_defecto)
+)
+```
+
+Seleccioná el grupo de causas CIE-10, el sexo y el año para explorar la distribución geográfica de la mortalidad ajustada por edad. Hacé clic sobre cualquier jurisdicción para consultar el detalle de tasas, intervalo de confianza del 95% y cantidad de defunciones (`n`).
+
+```{r controles-mapa}
+div(
+  class = "obs-controls",
+  div(
+    class = "obs-control-group",
+    tags$label(`for` = "sel-causa-mapa", "Grupo de causas (CIE-10)"),
+    tags$select(
+      id = "sel-causa-mapa",
+      lapply(seq_len(nrow(cat_causas)), function(i) {
+        cc <- cat_causas$cod_causa[i]
+        tags$option(
+          value = cc,
+          selected = if (cc == causa_defecto) "selected" else NULL,
+          paste0(cat_causas$grupo_causa[i], " (", cat_causas$rango_cie10[i], ")")
+        )
+      })
+    )
+  ),
+  div(
+    class = "obs-control-group",
+    tags$label(`for` = "sel-sexo-mapa", "Sexo"),
+    tags$select(
+      id = "sel-sexo-mapa",
+      lapply(sexos_disp, function(sx) {
+        tags$option(
+          value = sx,
+          selected = if (sx == sexo_defecto) "selected" else NULL,
+          sx
+        )
+      })
+    )
+  ),
+  div(
+    class = "obs-control-group",
+    tags$label(`for` = "sel-anio-mapa", "Año"),
+    tags$select(
+      id = "sel-anio-mapa",
+      lapply(anios_disp, function(a) {
+        tags$option(
+          value = as.character(a),
+          selected = if (a == anio_defecto) "selected" else NULL,
+          as.character(a)
+        )
+      })
+    )
+  )
+)
+
+div(id = "mapa-resumen", class = "obs-summary-strip")
+```
+
+```{r mapa-leaflet}
+mapa_widget <- leaflet(
+  geo_init,
+  height = 600,
+  options = leafletOptions(minZoom = 3, maxZoom = 9)
+) |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas, group = "Mapa base") |>
+  setView(lng = -64.5, lat = -39.5, zoom = 4) |>
+  addPolygons(
+    layerId = ~cod_prov,
+    fillColor = ~pal_init(tasa_ajustada),
+    fillOpacity = 0.78,
+    color = "#3b4252",
+    weight = 1,
+    opacity = 0.9
+  )
+
+js_mapa <- "
+function(el, x, data) {
+  var map = this.getMap ? this.getMap() : this;
+
+  function fmtNum(val, dec) {
+    if (val === null || val === undefined || isNaN(val)) return '-';
+    return Number(val).toLocaleString('es-AR', {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec
+    });
+  }
+
+  function hexToRgb(hex) {
+    var h = hex.replace('#', '');
+    return [
+      parseInt(h.substring(0, 2), 16),
+      parseInt(h.substring(2, 4), 16),
+      parseInt(h.substring(4, 6), 16)
+    ];
+  }
+
+  function interpColor(t, palette) {
+    if (isNaN(t)) return '#d8dee9';
+    var clamped = Math.max(0, Math.min(1, t));
+    var idx = clamped * (palette.length - 1);
+    var lo = Math.floor(idx);
+    var hi = Math.min(palette.length - 1, lo + 1);
+    var frac = idx - lo;
+    var c1 = hexToRgb(palette[lo]);
+    var c2 = hexToRgb(palette[hi]);
+    var r = Math.round(c1[0] + frac * (c2[0] - c1[0]));
+    var g = Math.round(c1[1] + frac * (c2[1] - c1[1]));
+    var b = Math.round(c1[2] + frac * (c2[2] - c1[2]));
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+
+  // Control de leyenda dinámica
+  var legendControl = L.control({ position: 'bottomright' });
+  var legendDiv = null;
+  legendControl.onAdd = function() {
+    legendDiv = L.DomUtil.create('div', 'leaflet-legend-obs');
+    return legendDiv;
+  };
+  legendControl.addTo(map);
+
+  // Configurar eventos hover determinísticos sobre las 24 capas provinciales
+  Object.keys(data.provincias).forEach(function(cod) {
+    var layer = map.layerManager.getLayer('shape', cod);
+    if (!layer) return;
+    layer._obsBaseStyle = {
+      color: '#3b4252',
+      weight: 1,
+      opacity: 0.9,
+      fillOpacity: 0.78,
+      fillColor: '#d8dee9'
+    };
+    layer.on('mouseover', function() {
+      this.setStyle({ weight: 2.5, color: '#111111', fillOpacity: 0.92 });
+      if (this.bringToFront) this.bringToFront();
+    });
+    layer.on('mouseout', function() {
+      if (this._obsBaseStyle) this.setStyle(this._obsBaseStyle);
+    });
+  });
+
+  function actualizarMapa() {
+    var selCausa = document.getElementById('sel-causa-mapa');
+    var selSexo  = document.getElementById('sel-sexo-mapa');
+    var selAnio  = document.getElementById('sel-anio-mapa');
+    if (!selCausa || !selSexo || !selAnio) return;
+
+    var causa = selCausa.value;
+    var sexo  = selSexo.value;
+    var anio  = selAnio.value;
+
+    var slice = data.datos[anio][sexo][causa];
+    var nac   = data.nacional[anio][sexo][causa];
+    var causaInfo = data.causas[causa];
+
+    var vals = [];
+    var minCod = null, maxCod = null, minVal = Infinity, maxVal = -Infinity;
+    Object.keys(slice).forEach(function(cod) {
+      var v = slice[cod][0];
+      vals.push(v);
+      if (v < minVal) { minVal = v; minCod = cod; }
+      if (v > maxVal) { maxVal = v; maxCod = cod; }
+    });
+
+    var sinVariacion = (maxVal - minVal) < 1e-9;
+
+    Object.keys(data.provincias).forEach(function(cod) {
+      var layer = map.layerManager.getLayer('shape', cod);
+      var rec = slice[cod];
+      var pInfo = data.provincias[cod];
+      if (!layer || !rec) return;
+
+      var ta = rec[0], icInf = rec[1], icSup = rec[2], def = rec[3], tb = rec[4], pob = rec[5], fIdx = rec[6];
+      var fillCol = sinVariacion
+        ? (maxVal === 0 ? '#f1f5f9' : data.palette[4])
+        : interpColor((ta - minVal) / (maxVal - minVal), data.palette);
+
+      layer._obsBaseStyle = {
+        color: '#3b4252',
+        weight: 1,
+        opacity: 0.9,
+        fillOpacity: 0.78,
+        fillColor: fillCol
+      };
+      layer.setStyle(layer._obsBaseStyle);
+
+      var tooltipHtml = '<strong>' + pInfo.corto + '</strong>: ' + fmtNum(ta, 2) + ' por 100.000';
+      layer.unbindTooltip();
+      layer.bindTooltip(tooltipHtml, { sticky: true });
+
+      var popupHtml =
+        '<div style=\"min-width:225px;font-size:13px;line-height:1.4;\">' +
+        '<div style=\"font-weight:700;font-size:14px;margin-bottom:2px;\">' + pInfo.nombre + '</div>' +
+        '<div style=\"color:#5c6873;font-size:12px;margin-bottom:6px;\">Región ' + pInfo.region + ' · ' + anio + ' · ' + sexo + '</div>' +
+        '<div><strong>Causa:</strong> ' + causaInfo.nombre + ' (' + causaInfo.cie10 + ')</div>' +
+        '<hr style=\"margin:6px 0;\">' +
+        '<div><strong>Tasa ajustada:</strong> ' + fmtNum(ta, 2) + ' por 100.000</div>' +
+        '<div><strong>IC 95% (Gamma):</strong> ' + fmtNum(icInf, 2) + ' – ' + fmtNum(icSup, 2) + '</div>' +
+        '<div><strong>Defunciones (n):</strong> ' + fmtNum(def, 0) + '</div>' +
+        '<div><strong>Tasa bruta:</strong> ' + fmtNum(tb, 2) + ' por 100.000</div>' +
+        '<div><strong>Población:</strong> ' + fmtNum(pob, 0) + '</div>' +
+        '<div style=\"color:#5c6873;font-size:11px;margin-top:5px;\">' + data.fuentes[fIdx] + '</div>' +
+        '</div>';
+      layer.unbindPopup();
+      layer.bindPopup(popupHtml);
+    });
+
+    // Actualizar leyenda
+    if (legendDiv) {
+      var grad = 'linear-gradient(to right, ' + data.palette.join(', ') + ')';
+      var midVal = (minVal + maxVal) / 2;
+      legendDiv.innerHTML =
+        '<div class=\"legend-title\">Tasa ajustada (×100.000)</div>' +
+        (sinVariacion
+          ? '<div>Valor uniforme: ' + fmtNum(minVal, 2) + '</div>'
+          : '<div class=\"legend-scale\"><div class=\"legend-bar\" style=\"background:' + grad + ';\"></div></div>' +
+            '<div class=\"legend-labels\"><span>' + fmtNum(minVal, 1) + '</span><span>' + fmtNum(midVal, 1) + '</span><span>' + fmtNum(maxVal, 1) + '</span></div>'
+        );
+    }
+
+    // Actualizar barra resumen superior
+    var resDiv = document.getElementById('mapa-resumen');
+    if (resDiv && nac) {
+      resDiv.innerHTML =
+        '<span><strong>Total País (' + anio + '):</strong> ' + fmtNum(nac[0], 2) + ' por 100.000 (IC 95%: ' + fmtNum(nac[1], 2) + '–' + fmtNum(nac[2], 2) + ') · <strong>n =</strong> ' + fmtNum(nac[3], 0) + '</span>' +
+        '<span><strong>Mayor tasa:</strong> ' + data.provincias[maxCod].corto + ' (' + fmtNum(maxVal, 2) + ')</span>' +
+        '<span><strong>Menor tasa:</strong> ' + data.provincias[minCod].corto + ' (' + fmtNum(minVal, 2) + ')</span>';
+    }
+  }
+
+  ['sel-causa-mapa', 'sel-sexo-mapa', 'sel-anio-mapa'].forEach(function(id) {
+    var node = document.getElementById(id);
+    if (node) node.addEventListener('change', actualizarMapa);
+  });
+
+  actualizarMapa();
+}
+"
+
+div(
+  class = "obs-widget-box",
+  htmlwidgets::onRender(mapa_widget, js_mapa, data = payload_mapa)
+)
+```
+
+`r nota_fuente("DEIS (Ministerio de Salud de la Nación, defunciones 2010–2024), INDEC (proyecciones base Censo 2010 y base Censo 2022) y polígonos simplificados de geoAr. Método directo OMS 2000–2025 e IC 95% Gamma (Fay & Feuer, 1997).")`

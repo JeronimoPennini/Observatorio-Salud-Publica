@@ -1,0 +1,159 @@
+---
+title: "Tablas de mortalidad y descarga"
+subtitle: "Consulta completa por año (2010–2024), jurisdicción, sexo y grupo de causas CIE-10"
+page-layout: full
+toc: false
+---
+
+```{r setup-tablas}
+library(data.table)
+library(crosstalk)
+library(reactable)
+library(htmltools)
+source("../R/site_helpers.R")
+
+tasas <- cargar_tasas_mortalidad()
+
+tabla_dt <- tasas[, .(
+  anio,
+  nombre_corto,
+  region,
+  sexo,
+  grupo_causa,
+  rango_cie10,
+  defunciones,
+  poblacion,
+  tasa_bruta,
+  tasa_ajustada,
+  ic_inf,
+  ic_sup,
+  fuente_pob
+)]
+
+# Orden inicial: año más reciente primero, Total País y luego provincias, Todas las causas primero
+setorder(tabla_dt, -anio, nombre_corto, sexo)
+
+shared_tasas <- SharedData$new(tabla_dt)
+```
+
+Utilizá los selectores superiores, la búsqueda global o los filtros por columna para explorar las `r fmt_entero(nrow(tabla_dt))` filas de la serie `r min(tabla_dt$anio)`–`r max(tabla_dt$anio)`. El botón de exportación descarga en formato CSV las filas actualmente filtradas.
+
+```{r filtros-y-tabla}
+div(
+  class = "obs-controls",
+  div(
+    class = "obs-control-group",
+    filter_select("flt-anio", "Año", shared_tasas, ~anio, multiple = TRUE)
+  ),
+  div(
+    class = "obs-control-group",
+    filter_select("flt-prov", "Jurisdicción", shared_tasas, ~nombre_corto, multiple = TRUE)
+  ),
+  div(
+    class = "obs-control-group",
+    filter_select("flt-sexo", "Sexo", shared_tasas, ~sexo, multiple = TRUE)
+  ),
+  div(
+    class = "obs-control-group",
+    filter_select("flt-causa", "Grupo de causas", shared_tasas, ~grupo_causa, multiple = TRUE)
+  )
+)
+
+div(
+  class = "obs-toolbar",
+  span(
+    class = "text-muted small",
+    "Tasas expresadas por 100.000 habitantes. IC 95% exacto por distribución Gamma (Fay & Feuer, 1997)."
+  ),
+  tags$button(
+    type = "button",
+    class = "btn btn-sm btn-primary",
+    onclick = "Reactable.downloadDataCSV('tabla-mortalidad', 'mortalidad_provincias_2010_2024.csv')",
+    "Descargar CSV (selección actual)"
+  )
+)
+
+div(
+  class = "obs-widget-box",
+  reactable(
+    shared_tasas,
+    elementId = "tabla-mortalidad",
+    searchable = TRUE,
+    filterable = TRUE,
+    striped = TRUE,
+    highlight = TRUE,
+    compact = TRUE,
+    resizable = TRUE,
+    showPageSizeOptions = TRUE,
+    defaultPageSize = 25,
+    pageSizeOptions = c(10, 25, 50, 100),
+    defaultSorted = list(anio = "desc", tasa_ajustada = "desc"),
+    language = reactableLang(
+      sortLabel = "Ordenar {name}",
+      filterPlaceholder = "Buscar",
+      filterLabel = "Filtrar {name}",
+      searchPlaceholder = "Buscar en toda la tabla...",
+      searchLabel = "Buscar",
+      noData = "No se encontraron registros para los filtros aplicados",
+      pageNext = "Siguiente",
+      pagePrevious = "Anterior",
+      pageNumbers = "{page} de {pages}",
+      pageInfo = "{rowStart}–{rowEnd} de {rows} filas",
+      pageSizeOptions = "Mostrar {rows}",
+      pageNextLabel = "Página siguiente",
+      pagePreviousLabel = "Página anterior",
+      pageNumberLabel = "Página {page}",
+      pageSizeOptionsLabel = "Filas por página"
+    ),
+    style = list(fontSize = "0.82rem"),
+    columns = list(
+      anio = colDef(name = "Año", minWidth = 58, align = "center"),
+      nombre_corto = colDef(name = "Jurisdicción", minWidth = 100),
+      region = colDef(name = "Región", minWidth = 68),
+      sexo = colDef(name = "Sexo", minWidth = 82),
+      grupo_causa = colDef(name = "Grupo de causas", minWidth = 142),
+      rango_cie10 = colDef(name = "CIE-10", minWidth = 82),
+      defunciones = colDef(
+        name = "Defunciones",
+        align = "right",
+        minWidth = 94,
+        format = colFormat(separators = TRUE, locales = "es-AR")
+      ),
+      poblacion = colDef(
+        name = "Población",
+        align = "right",
+        minWidth = 84,
+        format = colFormat(separators = TRUE, locales = "es-AR")
+      ),
+      tasa_bruta = colDef(
+        name = "Tasa bruta",
+        align = "right",
+        minWidth = 70,
+        format = colFormat(digits = 2, locales = "es-AR")
+      ),
+      tasa_ajustada = colDef(
+        name = "Tasa ajust.",
+        align = "right",
+        minWidth = 78,
+        style = list(fontWeight = "600"),
+        format = colFormat(digits = 2, locales = "es-AR")
+      ),
+      ic_inf = colDef(
+        name = "IC 95% inf.",
+        align = "right",
+        minWidth = 72,
+        format = colFormat(digits = 2, locales = "es-AR")
+      ),
+      ic_sup = colDef(
+        name = "IC 95% sup.",
+        align = "right",
+        minWidth = 72,
+        format = colFormat(digits = 2, locales = "es-AR")
+      ),
+      fuente_pob = colDef(name = "Base poblac.", minWidth = 108)
+    )
+  )
+)
+```
+
+`r nota_fuente()`

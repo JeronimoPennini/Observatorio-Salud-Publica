@@ -1,0 +1,54 @@
+Licencia dual del proyecto: Observatorio de Salud Pública – Argentina
+======================================================================
+
+Este repositorio utiliza dos licencias complementarias según el tipo de recurso:
+
+1. Código fuente y scripts — Licencia MIT
+-----------------------------------------
+Aplica a todo el código fuente, scripts en R, documentos fuente Quarto (.qmd),
+hojas de estilo (.css), archivos de configuración y flujos de CI/CD.
+
+MIT License
+
+Copyright (c) 2026 Jerónimo Pennini y colaboradores del Observatorio de Salud Pública
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. Productos analíticos, tablas procesadas y visualizaciones — Licencia CC BY 4.0
+---------------------------------------------------------------------------------
+Aplica a los conjuntos de datos procesados (data/processed/, data/manual/),
+tablas consolidadas, gráficos, mapas y textos publicados en el sitio web.
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Usted es libre de:
+- Compartir: copiar y redistribuir el material en cualquier medio o formato.
+- Adaptar: remezclar, transformar y construir a partir del material para
+  cualquier propósito, incluso comercialmente.
+
+Bajo los siguientes términos:
+- Atribución: debe otorgar el crédito adecuado a los autores del Observatorio
+  de Salud Pública – Argentina y a las fuentes primarias oficiales (DEIS,
+  INDEC, geoAr y Boletín Oficial de la República Argentina, según corresponda),
+  proporcionar un enlace a la licencia e indicar si se realizaron cambios.
+
+Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode.es
+Nota: Las fuentes primarias descargadas desde organismos públicos conservan
+sus propios términos de publicación abierta originales.

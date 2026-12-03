@@ -12,3 +12,9 @@ _site/
 renv/library/
 renv/python/
 renv/staging/
+
+**/*.quarto_ipynb
+
+# Fuentes crudas descargadas (se conservan solo marcadores de directorio)
+data/raw/*
+!data/raw/.gitkeep

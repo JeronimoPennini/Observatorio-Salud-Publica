@@ -1,0 +1,161 @@
+---
+title: "Observatorio de Salud Pública – Argentina"
+subtitle: "Mortalidad por provincia (2010–2024) y acceso a medicamentos esenciales"
+page-layout: full
+toc: false
+---
+
+```{r setup-portada}
+library(data.table)
+library(htmltools)
+library(reactable)
+source("R/site_helpers.R")
+
+tasas <- cargar_tasas_mortalidad()
+val_nac <- fread(ruta_proyecto("data/processed/validacion_nacional_deis.csv"))
+
+anio_min <- min(tasas$anio)
+anio_max <- max(tasas$anio)
+n_provincias <- length(unique(tasas[cod_prov != "00"]$cod_prov))
+n_causas <- length(unique(tasas$cod_causa))
+
+# Indicadores del último año disponible (generados íntegramente desde código)
+nac_total <- tasas[anio == anio_max & cod_prov == "00" & sexo == "Ambos sexos" & cod_causa == "total"]
+val_ultimo <- val_nac[anio == anio_max]
+
+nac_esp <- tasas[anio == anio_max & cod_prov == "00" & sexo == "Ambos sexos" & cod_causa != "total"][order(-defunciones)]
+causa_top <- nac_esp[1]
+pct_causa_top <- 100 * causa_top$defunciones / nac_total$defunciones
+
+prov_total <- tasas[anio == anio_max & cod_prov != "00" & sexo == "Ambos sexos" & cod_causa == "total"][order(-tasa_ajustada)]
+prov_max <- prov_total[1]
+prov_min <- prov_total[.N]
+razon_brecha <- prov_max$tasa_ajustada / prov_min$tasa_ajustada
+```
+
+Este observatorio reúne indicadores reproducibles sobre la mortalidad en las `r n_provincias` jurisdicciones subnacionales de la República Argentina durante el período `r anio_min`–`r anio_max` y monitorea, en una segunda línea de trabajo, la exposición poblacional a cambios en el acceso a medicamentos esenciales.
+
+## Indicadores clave (`r anio_max`)
+
+```{r kpi-cards}
+div(
+  class = "kpi-grid",
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", paste0("Defunciones totales (", anio_max, ")")),
+    div(class = "kpi-value", fmt_entero(nac_total$defunciones)),
+    div(
+      class = "kpi-detail",
+      paste0(
+        "Incluidas en cálculo de tasas (de ", fmt_entero(val_ultimo$deis_anuario_nacional),
+        " totales DEIS; ", fmt_num(val_ultimo$pct_excluidas, 2), "% excluidas por falta de jurisdicción, edad o sexo)."
+      )
+    )
+  ),
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", paste0("Tasa ajustada nacional (", anio_max, ")")),
+    div(class = "kpi-value", fmt_num(nac_total$tasa_ajustada)),
+    div(
+      class = "kpi-detail",
+      paste0(
+        "Por 100.000 hab. (IC 95%: ", fmt_num(nac_total$ic_inf), "–", fmt_num(nac_total$ic_sup),
+        "). Tasa bruta: ", fmt_num(nac_total$tasa_bruta), " por 100.000."
+      )
+    )
+  ),
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", paste0("Principal causa específica (", anio_max, ")")),
+    div(class = "kpi-value", causa_top$grupo_causa),
+    div(
+      class = "kpi-detail",
+      paste0(
+        fmt_entero(causa_top$defunciones), " defunciones (", fmt_num(pct_causa_top, 1),
+        "% del total). Tasa ajustada: ", fmt_num(causa_top$tasa_ajustada), " por 100.000."
+      )
+    )
+  ),
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", paste0("Brecha jurisdiccional (", anio_max, ")")),
+    div(class = "kpi-value", paste0(fmt_num(razon_brecha, 2), "×")),
+    div(
+      class = "kpi-detail",
+      paste0(
+        "Máxima: ", prov_max$nombre_corto, " (", fmt_num(prov_max$tasa_ajustada),
+        ") vs. mínima: ", prov_min$nombre_corto, " (", fmt_num(prov_min$tasa_ajustada), " por 100.000)."
+      )
+    )
+  )
+)
+```
+
+`r nota_fuente()`
+
+## Exploración por módulos
+
+```{r nav-cards}
+div(
+  class = "nav-cards",
+  div(
+    class = "nav-card",
+    h3(tags$a(href = "mortalidad/mapa.html", "Mapa provincial")),
+    p("Distribución geográfica de las tasas ajustadas y brutas por causa, sexo y año en las 24 jurisdicciones, con intervalos de confianza del 95%.")
+  ),
+  div(
+    class = "nav-card",
+    h3(tags$a(href = "mortalidad/tendencias.html", "Tendencias 2010–2024")),
+    p("Series temporales interactivas por jurisdicción comparadas frente al Total del país, con selección de grupo de causas CIE-10 y sexo.")
+  ),
+  div(
+    class = "nav-card",
+    h3(tags$a(href = "mortalidad/tablas.html", "Tablas y descarga")),
+    p(paste0("Consulta completa de las ", fmt_entero(nrow(tasas)), " combinaciones año × jurisdicción × sexo × causa con filtros y exportación CSV."))
+  ),
+  div(
+    class = "nav-card",
+    h3(tags$a(href = "mortalidad/metodologia.html", "Metodología y validación")),
+    p("Fuentes DEIS/INDEC, clasificación CIE-10, fórmulas de estandarización OMS 2000–2025 e IC Gamma, empalme censal 2010/2022 y auditoría de exclusiones.")
+  )
+)
+```
+
+## Resumen nacional por grupo de causas (`r anio_max`, ambos sexos)
+
+```{r tabla-resumen-portada}
+resumen_2024 <- tasas[
+  anio == anio_max & cod_prov == "00" & sexo == "Ambos sexos"
+][order(orden), .(
+  grupo_causa,
+  rango_cie10,
+  defunciones,
+  pct_total = round(100 * defunciones / nac_total$defunciones, 2),
+  tasa_bruta,
+  tasa_ajustada,
+  ic_inf,
+  ic_sup
+)]
+
+reactable(
+  resumen_2024,
+  searchable = FALSE,
+  pagination = FALSE,
+  highlight = TRUE,
+  striped = TRUE,
+  compact = TRUE,
+  defaultColDef = colDef(align = "right"),
+  columns = list(
+    grupo_causa = colDef(name = "Grupo de causas", align = "left", minWidth = 230),
+    rango_cie10 = colDef(name = "CIE-10", align = "left", minWidth = 140),
+    defunciones = colDef(name = "Defunciones", format = colFormat(separators = TRUE, locales = "es-AR")),
+    pct_total = colDef(name = "% del total", format = colFormat(suffix = "%", digits = 2, locales = "es-AR")),
+    tasa_bruta = colDef(name = "Tasa bruta", format = colFormat(digits = 2, locales = "es-AR")),
+    tasa_ajustada = colDef(name = "Tasa ajustada", format = colFormat(digits = 2, locales = "es-AR")),
+    ic_inf = colDef(name = "IC 95% inf.", format = colFormat(digits = 2, locales = "es-AR")),
+    ic_sup = colDef(name = "IC 95% sup.", format = colFormat(digits = 2, locales = "es-AR"))
+  )
+)
+```
+
+`r nota_fuente()`

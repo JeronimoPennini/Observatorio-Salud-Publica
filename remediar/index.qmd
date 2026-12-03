@@ -1,0 +1,55 @@
+---
+title: "Monitor de acceso a medicamentos esenciales (Remediar)"
+subtitle: "Seguimiento descriptivo de exposición tras la Resolución MS 1447/2026"
+page-layout: full
+toc: false
+---
+
+```{r setup-remediar-index}
+library(data.table)
+library(htmltools)
+source("../R/site_helpers.R")
+
+l21 <- fread(ruta_proyecto("data/manual/listado_2021.csv"), encoding = "UTF-8")
+l26 <- fread(ruta_proyecto("data/manual/listado_2026.csv"), encoding = "UTF-8")
+```
+
+::: {.callout-important}
+## Alcance metodológico estricto
+
+Este monitor mide **exposición** al cambio de política nacional de medicamentos esenciales (qué fármacos dejaron de integrar el vademécum de referencia, qué poblaciones y provincias presentan mayor cobertura pública exclusiva y carga epidemiológica asociada, y cuál es el costo estimado de reemplazo de bolsillo). **No mide impacto en resultados clínicos ni mortalidad**; funciona como **línea de base reproducible** para una evaluación futura.
+:::
+
+## Módulos del monitor
+
+```{r nav-remediar}
+div(
+  class = "nav-cards",
+  div(
+    class = "nav-card",
+    h3(tags$a(href = "listado.html", "1. Qué salió y para qué sirve")),
+    p(paste0(
+      "Comparación completa de los anexos oficiales de la Res. MS 3424/2021 (",
+      fmt_entero(nrow(l21)), " ítems) y la Res. MS 1447/2026 (",
+      fmt_entero(nrow(l26)), " principios activos DCI) con clasificación WHO ATC."
+    ))
+  ),
+  div(
+    class = "nav-card",
+    h3(tags$a(href = "exposicion.html", "2. Población expuesta por provincia")),
+    p("Cobertura pública exclusiva por provincia (Censo 2022 y validación EPH en 31 aglomerados), mujeres 15–49 años y prevalencias de la 4ª ENFR (2018).")
+  ),
+  div(
+    class = "nav-card",
+    h3("3. Distribución de botiquines (en construcción)"),
+    p("Seguimiento mensual de envíos jurisdiccionales de botiquines y tratamientos.")
+  ),
+  div(
+    class = "nav-card",
+    h3("4–5. Costo de bolsillo y contexto (en construcción)"),
+    p("Calculadora interactiva de gasto mensual de bolsillo y marco normativo del Plan Nacional de Salud Vascular 2026–2030.")
+  )
+)
+```
+
+`r nota_fuente("Boletín Oficial de la República Argentina (Resoluciones MS 3424/2021 y 1447/2026).", "data/manual/listado_2021.csv")`

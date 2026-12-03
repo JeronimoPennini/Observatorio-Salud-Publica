@@ -1,0 +1,226 @@
+---
+title: "Metodología y validación"
+subtitle: "Fuentes oficiales, clasificación CIE-10, estandarización OMS, empalme censal y auditoría de datos"
+---
+
+```{r setup-metodologia}
+library(data.table)
+library(reactable)
+library(htmltools)
+source("../R/utils.R")
+source("../R/site_helpers.R")
+
+tasas <- cargar_tasas_mortalidad()
+pob <- as.data.table(readRDS(ruta_proyecto("data/processed/poblacion_limpia.rds")))
+excl <- fread(ruta_proyecto("data/processed/defunciones_excluidas.csv"))
+val_nac <- fread(ruta_proyecto("data/processed/validacion_nacional_deis.csv"))
+
+cat_causas <- as.data.table(catalogo_causas())
+oms_21 <- as.data.table(estandar_oms_2000_2025())
+oms_5 <- as.data.table(pesos_oms_5_grupos())
+
+# Estadísticas calculadas desde datos procesados (sin valores escritos a mano)
+tot_obs_10_24 <- sum(excl$total_observado)
+tot_val_10_24 <- sum(excl$defunciones_validas)
+tot_excl_10_24 <- tot_obs_10_24 - tot_val_10_24
+pct_excl_global <- 100 * tot_excl_10_24 / tot_obs_10_24
+max_pct_excl_row <- excl[which.max(pct_excluidas)]
+min_pct_excl_row <- excl[which.min(pct_excluidas)]
+
+max_dif_val <- max(abs(val_nac$diferencia))
+anios_val_min <- min(val_nac$anio)
+anios_val_max <- max(val_nac$anio)
+
+# Comparación poblacional del empalme 2021 vs 2022 (Total País, Ambos sexos)
+pob_empalme <- pob[
+  cod_prov == "00" & sexo == "Ambos sexos" & anio %in% c(2021L, 2022L),
+  .(poblacion_total = sum(poblacion)),
+  by = .(anio, fuente_pob)
+][order(anio)]
+dif_pob_21_22 <- pob_empalme[anio == 2022L]$poblacion_total - pob_empalme[anio == 2021L]$poblacion_total
+pct_pob_21_22 <- 100 * dif_pob_21_22 / pob_empalme[anio == 2021L]$poblacion_total
+```
+
+## 1. Fuentes de datos
+
+1. **Defunciones registradas (DEIS – Ministerio de Salud de la Nación):**
+   - Bases abiertas de defunciones ocurridas y registradas en la República Argentina (`datos.salud.gob.ar`): serie `2005–2022` y archivos anuales `2023` y `2024`, desagregadas por jurisdicción de residencia habitual, sexo, grupo etario en 5 tramos y código CIE-10 de 3 caracteres.
+   - Serie histórica oficial DEIS por jurisdicción (`1914–2024`), utilizada como patrón de contraste para verificar la consistencia exacta de los totales anuales nacionales.
+2. **Denominadores poblacionales (INDEC):**
+   - Período `2010–2021`: proyecciones provinciales por sexo y grupos quinquenales de edad `2010–2040` elaboradas sobre la base del **Censo Nacional 2010** (`c2_proyecciones_prov_2010_2040.xls`).
+   - Período `2022–2024`: proyecciones provinciales por sexo y grupos quinquenales de edad `2022–2040` elaboradas sobre la base del **Censo Nacional 2022** (`proyecciones_jurisdicciones_2022_2040_base.csv` y cuadro de validación `proyecciones_jurisdicciones_2022_2040_c1.xlsx`).
+3. **Cartografía provincial (`geoAr`):**
+   - Polígonos provinciales simplificados vinculados mediante el código censal INDEC de 2 dígitos (`cod_prov`) para las `r nrow(catalogo_provincias())` jurisdicciones.
+
+## 2. Grupos de causas CIE-10
+
+Las defunciones se clasifican en `r nrow(cat_causas)` categorías. La categoría 1 (`Todas las causas`) abarca el universo total de códigos válidos (`A00–Y98`, incluyendo los códigos especiales `U`), mientras que las **categorías 2 a 10 conforman una partición mutuamente excluyente y exhaustiva** cuya suma iguala exactamente el total para cada año, jurisdicción, sexo y grupo etario.
+
+```{r tabla-cie10}
+reactable(
+  cat_causas[, .(orden, cod_causa, grupo_causa, rango_cie10)],
+  pagination = FALSE,
+  compact = TRUE,
+  striped = TRUE,
+  columns = list(
+    orden = colDef(name = "#", width = 50, align = "center"),
+    cod_causa = colDef(name = "Identificador", width = 150),
+    grupo_causa = colDef(name = "Grupo de causas", minWidth = 240),
+    rango_cie10 = colDef(name = "Códigos CIE-10 incluidos", minWidth = 220)
+  )
+)
+```
+
+> **Nota sobre COVID-19 (`U07.1`, `U07.2`, `U10.9`):** En los archivos abiertos de DEIS los códigos se publican truncados a 3 caracteres, por lo que `COVID-19` agrupa `U07` y `U10`. Se excluye explícitamente el código `U12` (eventos adversos atribuidos a vacunas contra la COVID-19), que se asigna a `Resto de causas`.
+
+## 3. Fórmulas: tasa bruta, estandarización directa e IC 95%
+
+### Tasa bruta de mortalidad
+
+Para la jurisdicción $j$ en el año $t$, la tasa bruta de mortalidad por `100.000` habitantes se define como el cociente entre el total de defunciones observadas en los 5 grupos etarios válidos y la población total proyectada:
+
+$$
+TB_{j,t} = \frac{\sum_{a=1}^{5} d_{j,t,a}}{\sum_{a=1}^{5} P_{j,t,a}} \times 100.000
+$$
+
+### Tasa ajustada por edad (método directo, estándar OMS 2000–2025)
+
+Para eliminar el efecto de las diferencias en la estructura etaria entre provincias y a lo largo del tiempo, se calcula la tasa ajustada por el método directo utilizando los pesos de la **población estándar mundial de la OMS 2000–2025** (Ahmad et al., 2001):
+
+$$
+TA_{j,t} = \left( \sum_{a=1}^{5} w_a \cdot \frac{d_{j,t,a}}{P_{j,t,a}} \right) \times 100.000, \qquad \sum_{a=1}^{5} w_a = 1
+$$
+
+Dado que los registros abiertos de DEIS agrupan la edad en **5 tramos** (`0–14`, `15–34`, `35–54`, `55–74` y `75 y más`), tanto las proyecciones quinquenales del INDEC como los 21 tramos quinquenales publicados por Ahmad et al. (2001) —cuya suma nominal es `r fmt_num(sum(oms_21$pct_oms), 3)`% antes de normalizar a `1`— se agregaron a esos mismos 5 grupos etarios:
+
+```{r tabla-pesos-oms}
+oms_resumen <- oms_21[, .(
+  tramos_quinquenales = paste(grupo_quinquenal, collapse = ", "),
+  pct_original = round(sum(pct_oms), 3)
+), by = grupo_edad_5]
+oms_resumen <- merge(oms_resumen, oms_5, by = "grupo_edad_5")[order(grupo_edad_5)]
+
+reactable(
+  oms_resumen,
+  pagination = FALSE,
+  compact = TRUE,
+  striped = TRUE,
+  columns = list(
+    grupo_edad_5 = colDef(name = "Grupo etario DEIS", minWidth = 140),
+    tramos_quinquenales = colDef(name = "Grupos quinquenales agregados", minWidth = 240),
+    pct_original = colDef(
+      name = "Suma % OMS (Ahmad et al.)",
+      align = "right",
+      format = colFormat(digits = 3, suffix = "%", locales = "es-AR")
+    ),
+    peso_oms = colDef(
+      name = "Peso normalizado (w_a)",
+      align = "right",
+      format = colFormat(digits = 6, locales = "es-AR")
+    )
+  )
+)
+```
+
+**Alternativa metodológica documentada:** si se dispusiera de los microdatos completos de DEIS con edad desagregada en grupos quinquenales (`0–4`, `5–9`, ..., `100 y más`), el ajuste directo podría aplicarse sobre los `r nrow(oms_21)` estratos originales de Ahmad et al. (2001). Agrupar en 5 tramos amplios puede dejar heterogeneidad residual dentro de intervalos largos (particularmente en `55–74` y `75 y más`), pero preserva la comparabilidad interna entre jurisdicciones y años al aplicar exactamente los mismos ponderadores en toda la serie.
+
+### Intervalos de confianza del 95% (Fay & Feuer, 1997)
+
+Los intervalos de confianza del 95% de las tasas ajustadas se calculan mediante el método exacto basado en la **distribución Gamma** (Fay & Feuer, 1997), adecuado incluso en jurisdicciones pequeñas o causas poco frecuentes con conteos bajos. Sea:
+
+$$
+y = \sum_{a=1}^{5} w_a \frac{d_a}{P_a}, \qquad
+v = \sum_{a=1}^{5} w_a^2 \frac{d_a}{P_a^2}, \qquad
+w_{\max} = \max_{a \in \{1,\dots,5\}} \left(\frac{w_a}{P_a}\right)
+$$
+
+Cuando $D = \sum_{a=1}^{5} d_a > 0$:
+
+$$
+IC_{\text{inf}} = Q_{\Gamma}\!\left(0{,}025;\; \text{forma} = \frac{y^2}{v},\; \text{escala} = \frac{v}{y}\right) \times 100.000
+$$
+
+$$
+IC_{\text{sup}} = Q_{\Gamma}\!\left(0{,}975;\; \text{forma} = \frac{(y + w_{\max})^2}{v + w_{\max}^2},\; \text{escala} = \frac{v + w_{\max}^2}{y + w_{\max}}\right) \times 100.000
+$$
+
+Cuando $D = 0$, se toma $IC_{\text{inf}} = 0$ y $IC_{\text{sup}} = Q_{\Gamma}(0{,}975;\; \text{forma} = 1,\; \text{escala} = w_{\max}) \times 100.000$.
+
+## 4. Empalme de proyecciones poblacionales (Censo 2010 / Censo 2022)
+
+La serie `2010–2024` empalma dos fuentes oficiales de denominadores del INDEC:
+
+- **2010–2021:** proyecciones provinciales base **Censo 2010**.
+- **2022–2024:** proyecciones provinciales base **Censo 2022**.
+
+Durante la validación del archivo abierto `proyecciones_jurisdicciones_2022_2040_base.csv` se verificó que la codificación de `Sexo` está invertida respecto de DEIS (`Sexo == 1` corresponde a Mujeres y `Sexo == 2` a Varones). Esta asignación se contrastó explícitamente contra el Cuadro 1.1 oficial (`proyecciones_jurisdicciones_2022_2040_c1.xlsx`) antes del cálculo de tasas.
+
+Al comparar el último año con denominador base Censo 2010 (`2021`: `r fmt_entero(pob_empalme[anio == 2021L]$poblacion_total)` habitantes) frente al primer año con denominador base Censo 2022 (`2022`: `r fmt_entero(pob_empalme[anio == 2022L]$poblacion_total)` habitantes), el cambio neto en la población nacional proyectada es de `r fmt_entero(dif_pob_21_22)` habitantes (`r fmt_num(pct_pob_21_22, 2)`%). Este empalme puede introducir una discontinuidad leve en las tasas entre 2021 y 2022 atribuible al cambio de base censal y no únicamente a la dinámica demográfica o epidemiológica.
+
+## 5. Registro de exclusiones (`2010–2024`)
+
+Para garantizar el cierre contable exacto entre la suma de las 24 provincias y el Total del país (`"00"`), y entre `Varones + Mujeres = Ambos sexos`, se excluyen del cálculo de tasas los registros con:
+
+1. **Jurisdicción desconocida o en el exterior:** códigos `98` (exterior) y `99` (sin especificar).
+2. **Edad sin especificar:** grupo `99. Sin especificar`.
+3. **Sexo indeterminado o desconocido:** códigos `sexo_id` `3` y `9`.
+
+En todo el período `2010–2024` se observaron `r fmt_entero(tot_obs_10_24)` defunciones totales en DEIS, de las cuales `r fmt_entero(tot_val_10_24)` integran el cálculo de tasas y `r fmt_entero(tot_excl_10_24)` fueron excluidas (`r fmt_num(pct_excl_global, 3)`% del total). El porcentaje anual de exclusión osciló entre `r fmt_num(min_pct_excl_row$pct_excluidas, 3)`% (`r min_pct_excl_row$anio`) y `r fmt_num(max_pct_excl_row$pct_excluidas, 3)`% (`r max_pct_excl_row$anio`).
+
+En la tabla siguiente, las columnas **marginales** contabilizan cada condición por separado (pueden superponerse en un mismo registro), mientras que las columnas **secuenciales** aplican el orden `jurisdicción → edad → sexo` sin doble conteo de modo que: `Total observado − Excl. jurisdicción − Excl. edad − Excl. sexo = Defunciones válidas`.
+
+```{r tabla-exclusiones}
+reactable(
+  excl,
+  pagination = FALSE,
+  compact = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  columns = list(
+    anio = colDef(name = "Año", align = "center", minWidth = 65),
+    total_observado = colDef(name = "Total DEIS", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    marg_prov_98_exterior = colDef(name = "Marg. exterior (98)", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    marg_prov_99_sin_info = colDef(name = "Marg. prov. 99", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    marg_edad_sin_esp = colDef(name = "Marg. edad s/e", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    marg_sexo_indet_desc = colDef(name = "Marg. sexo 3/9", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    excl_prov_desconocida = colDef(name = "Excl. seq. prov.", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    excl_edad_desconocida = colDef(name = "Excl. seq. edad", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    excl_sexo_desconocido = colDef(name = "Excl. seq. sexo", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    defunciones_validas = colDef(name = "Válidas tasas", align = "right", style = list(fontWeight = "600"), format = colFormat(separators = TRUE, locales = "es-AR")),
+    pct_excluidas = colDef(name = "% excluidas", align = "right", format = colFormat(digits = 3, suffix = "%", locales = "es-AR"))
+  )
+)
+```
+
+`r nota_fuente("DEIS (Ministerio de Salud de la Nación), archivo procesado defunciones_excluidas.csv.", "data/processed/defunciones_excluidas.csv")`
+
+## 6. Validación nacional contra serie histórica DEIS (`2005–2024`)
+
+Se contrastó la suma anual de defunciones de los archivos abiertos CSV de DEIS contra la serie histórica oficial (`1914–2024`). En los `r nrow(val_nac)` años validados (`r anios_val_min`–`r anios_val_max`), la diferencia máxima absoluta observada fue de **`r fmt_entero(max_dif_val)`** defunciones.
+
+```{r tabla-validacion}
+reactable(
+  val_nac,
+  pagination = FALSE,
+  compact = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  columns = list(
+    anio = colDef(name = "Año", align = "center", minWidth = 70),
+    csv_abierto_nacional = colDef(name = "Suma CSV abiertos DEIS", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    deis_anuario_nacional = colDef(name = "Serie histórica DEIS", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    diferencia = colDef(name = "Diferencia", align = "right", format = colFormat(separators = TRUE, locales = "es-AR")),
+    defunciones_validas_tasas = colDef(name = "Válidas en tasas (2010–2024)", align = "right", na = "—", format = colFormat(separators = TRUE, locales = "es-AR")),
+    pct_excluidas = colDef(name = "% excluidas", align = "right", na = "—", format = colFormat(digits = 3, suffix = "%", locales = "es-AR"))
+  )
+)
+```
+
+`r nota_fuente("DEIS (Ministerio de Salud de la Nación), archivo procesado validacion_nacional_deis.csv.", "data/processed/validacion_nacional_deis.csv")`
+
+## 7. Limitaciones metodológicas
+
+- **Calidad diferencial de certificación por causa:** la proporción de defunciones asignadas a **Causas mal definidas (`R00–R99`)** varía entre jurisdicciones y años, lo que puede subestimar las tasas de causas específicas en provincias con mayor peso de códigos poco especificados.
+- **Agregación etaria en 5 tramos:** el uso de 5 grupos etarios condicionado por los CSV abiertos de DEIS puede dejar variación etaria residual dentro de estratos amplios (en especial en `75 y más`) frente a una estandarización en 21 grupos quinquenales.
+- **Empalme de bases censales en 2021–2022:** el cambio de denominadores entre proyecciones base Censo 2010 (`2010–2021`) y base Censo 2022 (`2022–2024`) introduce un ajuste de nivel poblacional independiente de la mortalidad observada.
+- **Criterio de residencia:** las tasas se construyen por **jurisdicción de residencia habitual** del fallecido (excluyendo residentes en el exterior y sin especificar) y no por jurisdicción de ocurrencia del fallecimiento.

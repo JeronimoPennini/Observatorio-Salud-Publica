@@ -1,0 +1,212 @@
+---
+title: "Qué salió y para qué sirve (2021 vs. 2026)"
+subtitle: "Comparación oficial de los listados de medicamentos esenciales: Resoluciones MS 3424/2021 y 1447/2026"
+page-layout: full
+toc: false
+---
+
+```{r setup-listado}
+library(data.table)
+library(plotly)
+library(reactable)
+library(crosstalk)
+library(htmltools)
+source("../R/site_helpers.R")
+
+l21 <- fread(ruta_proyecto("data/manual/listado_2021.csv"), encoding = "UTF-8")
+l26 <- fread(ruta_proyecto("data/manual/listado_2026.csv"), encoding = "UTF-8")
+
+l21[, resolucion := "2021 (Res. MS 3424/2021)"]
+l26[, resolucion := "2026 (Res. MS 1447/2026)"]
+
+cod_comun <- intersect(l21$codigo_ATC, l26$codigo_ATC)
+
+l21[, estado_2026 := fifelse(
+  codigo_ATC %in% cod_comun,
+  "Permanece en 2026",
+  "Excluido en 2026"
+)]
+
+l26[, estado_2026 := fifelse(
+  codigo_ATC %in% cod_comun,
+  "Permanece desde 2021",
+  "Nuevo en 2026 (reemplazo terapéutico)"
+)]
+
+combinado <- rbindlist(list(l21, l26), use.names = TRUE)
+
+# Métricas calculadas desde código
+n_2021 <- nrow(l21)
+n_atc_2021 <- length(unique(l21$codigo_ATC))
+n_2026 <- nrow(l26)
+n_comun <- length(cod_comun)
+n_nuevos <- nrow(l26[!codigo_ATC %in% cod_comun])
+n_excl_atc <- length(setdiff(unique(l21$codigo_ATC), unique(l26$codigo_ATC)))
+n_grupos_21 <- length(unique(l21$grupo_ATC))
+n_grupos_26 <- length(unique(l26$grupo_ATC))
+```
+
+::: {.callout-note}
+## Alcance metodológico (exposición y línea de base)
+
+Este módulo describe **qué medicamentos e indicaciones integraron o dejaron de integrar** el listado nacional de referencia del Programa Remediar entre la Resolución MS 3424/2021 y la Resolución MS 1447/2026. Muestra **exposición potencial** al cambio normativo y funciona como **línea de base**, no mide impacto clínico ni resultados en salud ni reemplaza las compras propias que realicen las jurisdicciones provinciales.
+:::
+
+## Indicadores comparativos
+
+```{r kpi-listado}
+div(
+  class = "kpi-grid",
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", "Listado 2021 (Res. 3424/2021)"),
+    div(class = "kpi-value", fmt_entero(n_2021)),
+    div(class = "kpi-detail", paste0("Presentaciones farmacéuticas en ", fmt_entero(n_atc_2021), " códigos ATC distintos."))
+  ),
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", "Listado 2026 (Res. 1447/2026)"),
+    div(class = "kpi-value", fmt_entero(n_2026)),
+    div(class = "kpi-detail", "Principios activos (DCI) sin forma farmacéutica ni concentración en el anexo.")
+  ),
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", "Permanencia y reemplazos"),
+    div(class = "kpi-value", paste0(n_comun, " / ", n_nuevos)),
+    div(class = "kpi-detail", paste0(n_comun, " códigos ATC permanecen (Aspirina, HCTZ, Rosuvastatina) y ", n_nuevos, " son reemplazos cardiovasculares."))
+  ),
+  div(
+    class = "kpi-card",
+    div(class = "kpi-label", "Grupos ATC cubiertos"),
+    div(class = "kpi-value", paste0(n_grupos_21, " → ", n_grupos_26)),
+    div(class = "kpi-detail", paste0("Se excluyen ", fmt_entero(n_excl_atc), " códigos ATC de 2021 en ", n_grupos_21 - n_grupos_26, " grupos anatómicos completos."))
+  )
+)
+```
+
+`r nota_fuente("Anexos oficiales del Boletín Oficial de la República Argentina: Res. MS 3424/2021 (IF-2021-71437038-APN-DNMYTS#MS) y Res. MS 1447/2026 (IF-2026-74566510-APN-DNMYTS#MS). Clasificación WHOCC ATC/DDD.", "data/manual/listado_2021.csv")`
+
+## Distribución por grupo terapéutico (ATC nivel 1)
+
+```{r grafico-atc}
+grupos_todos <- sort(unique(l21$grupo_ATC))
+agg_21 <- l21[, .(n_2021 = .N), by = grupo_ATC]
+agg_26 <- l26[, .(n_2026 = .N), by = grupo_ATC]
+
+bar_dt <- merge(
+  data.table(grupo_ATC = grupos_todos),
+  agg_21, by = "grupo_ATC", all.x = TRUE
+)
+bar_dt <- merge(bar_dt, agg_26, by = "grupo_ATC", all.x = TRUE)
+bar_dt[is.na(n_2021), n_2021 := 0L]
+bar_dt[is.na(n_2026), n_2026 := 0L]
+setorder(bar_dt, n_2021, -grupo_ATC)
+bar_dt[, grupo_corto := factor(grupo_ATC, levels = grupo_ATC)]
+
+fig <- plot_ly(bar_dt, height = 460) |>
+  add_bars(
+    y = ~grupo_corto,
+    x = ~n_2021,
+    name = "2021 (Res. 3424/2021)",
+    orientation = "h",
+    marker = list(color = "#0f5c78"),
+    hovertemplate = "<b>%{y}</b><br>2021: %{x} ítems<extra></extra>"
+  ) |>
+  add_bars(
+    y = ~grupo_corto,
+    x = ~n_2026,
+    name = "2026 (Res. 1447/2026)",
+    orientation = "h",
+    marker = list(color = "#d90429"),
+    hovertemplate = "<b>%{y}</b><br>2026: %{x} principios activos (DCI)<extra></extra>"
+  ) |>
+  layout(
+    barmode = "group",
+    title = list(text = "Ítems por grupo anatómico principal ATC (2021 vs. 2026)", x = 0.01),
+    xaxis = list(title = "Cantidad de ítems en el anexo oficial"),
+    yaxis = list(title = ""),
+    legend = list(orientation = "h", y = -0.15, x = 0.0),
+    margin = list(l = 320, t = 50, b = 70)
+  ) |>
+  config(locale = "es", displaylogo = FALSE)
+
+div(class = "obs-widget-box", fig)
+```
+
+`r nota_fuente("Anexos oficiales BORA: Res. MS 3424/2021 (128 presentaciones) y Res. MS 1447/2026 (6 principios activos DCI). Clasificación WHOCC ATC.", "data/manual/listado_2026.csv")`
+
+## Tabla interactiva y descarga (`r fmt_entero(nrow(combinado))` registros)
+
+```{r tabla-listados}
+tabla_remediar <- combinado[, .(
+  resolucion,
+  principio_activo,
+  presentacion,
+  grupo_ATC,
+  codigo_ATC,
+  problema_de_salud,
+  estado_2026,
+  fuente
+)]
+
+shared_listado <- SharedData$new(tabla_remediar)
+
+div(
+  class = "obs-controls",
+  div(class = "obs-control-group", filter_select("flt-res", "Resolución", shared_listado, ~resolucion, multiple = TRUE)),
+  div(class = "obs-control-group", filter_select("flt-atc", "Grupo ATC", shared_listado, ~grupo_ATC, multiple = TRUE)),
+  div(class = "obs-control-group", filter_select("flt-est", "Estado comparativo", shared_listado, ~estado_2026, multiple = TRUE)),
+  div(class = "obs-control-group", filter_select("flt-prob", "Problema de salud", shared_listado, ~problema_de_salud, multiple = TRUE))
+)
+
+div(
+  class = "obs-toolbar",
+  span(class = "text-muted small", "Los códigos ATC de 4 caracteres corresponden a ítems donde el anexo agrupa sales o no especifica sal/dosis."),
+  tags$button(
+    type = "button",
+    class = "btn btn-sm btn-primary",
+    onclick = "Reactable.downloadDataCSV('tabla-listado-remediar', 'remediar_listados_2021_2026.csv')",
+    "Descargar CSV (selección actual)"
+  )
+)
+
+div(
+  class = "obs-widget-box",
+  reactable(
+    shared_listado,
+    elementId = "tabla-listado-remediar",
+    searchable = TRUE,
+    filterable = TRUE,
+    striped = TRUE,
+    highlight = TRUE,
+    compact = TRUE,
+    resizable = TRUE,
+    showPageSizeOptions = TRUE,
+    defaultPageSize = 25,
+    pageSizeOptions = c(10, 25, 50, 150),
+    language = reactableLang(
+      filterPlaceholder = "Buscar",
+      searchPlaceholder = "Buscar principio activo, ATC o indicación...",
+      noData = "No se encontraron medicamentos para los filtros aplicados",
+      pageNext = "Siguiente",
+      pagePrevious = "Anterior",
+      pageNumbers = "{page} de {pages}",
+      pageInfo = "{rowStart}–{rowEnd} de {rows} filas",
+      pageSizeOptions = "Mostrar {rows}"
+    ),
+    style = list(fontSize = "0.84rem"),
+    columns = list(
+      resolucion = colDef(name = "Norma", minWidth = 135),
+      principio_activo = colDef(name = "Principio activo", minWidth = 170, style = list(fontWeight = "600")),
+      presentacion = colDef(name = "Presentación / Concentración", minWidth = 185),
+      grupo_ATC = colDef(name = "Grupo ATC", minWidth = 165),
+      codigo_ATC = colDef(name = "Código ATC", minWidth = 85, align = "center"),
+      problema_de_salud = colDef(name = "Problema de salud", minWidth = 175),
+      estado_2026 = colDef(name = "Estado 2021 → 2026", minWidth = 135),
+      fuente = colDef(name = "Fuente oficial", minWidth = 180)
+    )
+  )
+)
+```
+
+`r nota_fuente("Resoluciones MS 3424/2021 y 1447/2026 (Boletín Oficial). Notas ATC: A12AA (calcio citrato/carbonato), B03AD/B03AA (sales de hierro), G03AA (noretisterona+estradiol inyectable), A11JA (vitaminas A+C+D), A07CA (SRO), A11CC (vitamina D sin especificar D2/D3); Aspirina 2026 asignada a B01AC06 por el objeto cardiovascular de la Res. 1447/2026.", "data/manual/listado_2021.csv")`

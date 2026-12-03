@@ -1,0 +1,59 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "mortalidad/*.qmd"
+    - "remediar/*.qmd"
+
+lang: es
+
+website:
+  title: "Observatorio de Salud Pública"
+  description: "Análisis reproducible de mortalidad provincial (2010–2024) y acceso a medicamentos esenciales en Argentina."
+  navbar:
+    pinned: true
+    left:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Mortalidad"
+        menu:
+          - text: "Mapa provincial"
+            href: mortalidad/mapa.qmd
+          - text: "Tendencias 2010–2024"
+            href: mortalidad/tendencias.qmd
+          - text: "Tablas y descarga"
+            href: mortalidad/tablas.qmd
+          - text: "Metodología y validación"
+            href: mortalidad/metodologia.qmd
+      - text: "Medicamentos esenciales"
+        menu:
+          - text: "Resumen del monitor"
+            href: remediar/index.qmd
+          - text: "Qué salió y para qué sirve (2021 vs. 2026)"
+            href: remediar/listado.qmd
+          - text: "Población expuesta por provincia"
+            href: remediar/exposicion.qmd
+    right:
+      - icon: github
+        href: https://github.com/JeronimoPennini/Observatorio-Salud-Publica
+        aria-label: "Repositorio en GitHub"
+  page-footer:
+    left: "Observatorio de Salud Pública – Argentina"
+    right: "Fuentes: DEIS (Ministerio de Salud de la Nación), INDEC, geoAr"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-title: "En esta página"
+    smooth-scroll: true
+    link-external-newwindow: true
+
+execute:
+  echo: false
+  warning: false
+  message: false

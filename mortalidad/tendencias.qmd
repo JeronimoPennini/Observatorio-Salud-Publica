@@ -1,0 +1,289 @@
+---
+title: "Tendencias de mortalidad (2010–2024)"
+subtitle: "Evolución provincial comparada frente al Total del país por grupo de causas y sexo"
+page-layout: full
+toc: false
+---
+
+```{r setup-tendencias}
+library(data.table)
+library(plotly)
+library(htmltools)
+library(htmlwidgets)
+source("../R/site_helpers.R")
+
+tasas <- cargar_tasas_mortalidad()
+
+cat_causas <- unique(tasas[, .(cod_causa, grupo_causa, rango_cie10, orden)])[order(orden)]
+sexos_disp <- c("Ambos sexos", "Varones", "Mujeres")
+anios_vec <- sort(unique(tasas$anio))
+
+causa_defecto <- "total"
+sexo_defecto <- "Ambos sexos"
+
+# Ordenar unidades: Total País primero, luego las 24 jurisdicciones alfabéticamente por nombre_corto
+unidades <- unique(tasas[, .(cod_prov, nombre_prov, nombre_corto, region)])
+unidades_ord <- rbind(
+  unidades[cod_prov == "00"],
+  unidades[cod_prov != "00"][order(nombre_corto)]
+)
+
+# Paleta legible de 24 colores para provincias + rojo intenso para Total País
+pal_24 <- c(
+  "#1f77b4", "#ff7f0e", "#2ca02c", "#9467bd", "#8c564b", "#e377c2",
+  "#7f7f7f", "#bcbd22", "#17becf", "#393b79", "#637939", "#8c6d31",
+  "#843c39", "#7b4173", "#3182bd", "#e6550d", "#31a354", "#756bb1",
+  "#636363", "#6baed6", "#fd8d3c", "#74c476", "#9e9ac8", "#969696"
+)
+
+# Construir widget plotly inicial para (total, Ambos sexos)
+p <- plot_ly(height = 560)
+
+for (i in seq_len(nrow(unidades_ord))) {
+  cp <- unidades_ord$cod_prov[i]
+  nc <- unidades_ord$nombre_corto[i]
+  np <- unidades_ord$nombre_prov[i]
+  es_nac <- (cp == "00")
+
+  sub <- tasas[cod_prov == cp & cod_causa == causa_defecto & sexo == sexo_defecto][order(anio)]
+  cd <- lapply(seq_len(nrow(sub)), function(k) {
+    list(
+      np,
+      sub$tasa_ajustada[k],
+      sub$ic_inf[k],
+      sub$ic_sup[k],
+      sub$defunciones[k],
+      sub$tasa_bruta[k],
+      sub$fuente_pob[k]
+    )
+  })
+
+  p <- add_trace(
+    p,
+    data = sub,
+    x = ~anio,
+    y = ~tasa_ajustada,
+    customdata = cd,
+    type = "scatter",
+    mode = "lines+markers",
+    name = nc,
+    line = list(
+      color = if (es_nac) "#d90429" else pal_24[(i - 1L)],
+      width = if (es_nac) 3.6 else 1.5
+    ),
+    marker = list(
+      size = if (es_nac) 6 else 3.5,
+      color = if (es_nac) "#d90429" else pal_24[(i - 1L)]
+    ),
+    opacity = if (es_nac) 1 else 0.72,
+    hovertemplate = paste0(
+      "<b>%{customdata[0]}</b> (%{x})<br>",
+      "Tasa ajustada: %{customdata[1]:.2f} por 100.000<br>",
+      "IC 95%: %{customdata[2]:.2f} – %{customdata[3]:.2f}<br>",
+      "Defunciones (n): %{customdata[4]:,}<br>",
+      "Tasa bruta: %{customdata[5]:.2f} por 100.000<br>",
+      "<i>%{customdata[6]}</i>",
+      "<extra></extra>"
+    )
+  )
+}
+
+p <- layout(
+  p,
+  title = list(
+    text = paste0(
+      cat_causas[cod_causa == causa_defecto]$grupo_causa,
+      " · ", sexo_defecto
+    ),
+    x = 0.02
+  ),
+  xaxis = list(
+    title = "Año",
+    tickmode = "linear",
+    dtick = 1,
+    tickangle = -45
+  ),
+  yaxis = list(
+    title = "Tasa ajustada por edad (por 100.000 hab.)",
+    rangemode = "tozero"
+  ),
+  hovermode = "closest",
+  legend = list(
+    orientation = "v",
+    tracegroupgap = 2,
+    font = list(size = 11)
+  ),
+  shapes = list(
+    list(
+      type = "line",
+      x0 = 2021.5, x1 = 2021.5,
+      y0 = 0, y1 = 1,
+      xref = "x", yref = "paper",
+      line = list(color = "#64748b", width = 1.2, dash = "dash")
+    )
+  ),
+  annotations = list(
+    list(
+      x = 2021.5, y = 0.99,
+      xref = "x", yref = "paper",
+      text = "Empalme Censo 2010 → 2022",
+      showarrow = FALSE,
+      xanchor = "right",
+      yanchor = "top",
+      font = list(size = 10, color = "#64748b")
+    )
+  ),
+  margin = list(t = 55, b = 65)
+) |>
+  config(
+    locale = "es",
+    displaylogo = FALSE,
+    toImageButtonOptions = list(
+      format = "png",
+      filename = "tendencias_mortalidad_argentina"
+    )
+  )
+
+# Precalcular series por (cod_causa, sexo, indicador) en orden exacto de las 25 trazas
+series_payload <- list()
+for (ca in cat_causas$cod_causa) {
+  series_payload[[ca]] <- list()
+  for (sx in sexos_disp) {
+    sub_cs <- tasas[cod_causa == ca & sexo == sx]
+    trazas <- lapply(seq_len(nrow(unidades_ord)), function(i) {
+      cp <- unidades_ord$cod_prov[i]
+      np <- unidades_ord$nombre_prov[i]
+      dt_u <- sub_cs[cod_prov == cp][order(anio)]
+      list(
+        ta = dt_u$tasa_ajustada,
+        tb = dt_u$tasa_bruta,
+        cd = lapply(seq_len(nrow(dt_u)), function(k) {
+          list(
+            np,
+            dt_u$tasa_ajustada[k],
+            dt_u$ic_inf[k],
+            dt_u$ic_sup[k],
+            dt_u$defunciones[k],
+            dt_u$tasa_bruta[k],
+            dt_u$fuente_pob[k]
+          )
+        })
+      )
+    })
+    series_payload[[ca]][[sx]] <- trazas
+  }
+}
+
+causas_nombres <- setNames(as.list(cat_causas$grupo_causa), cat_causas$cod_causa)
+
+payload_tend <- list(
+  series = series_payload,
+  causas = causas_nombres,
+  n_trazas = nrow(unidades_ord)
+)
+```
+
+Hacé **doble clic** sobre una jurisdicción en la leyenda para aislarla y compararla con facilidad, o un clic simple para ocultar/mostrar líneas. La línea roja gruesa representa el **Total País** y la línea vertical punteada marca el empalme de denominadores censales (`2010–2021` base Censo 2010 vs. `2022–2024` base Censo 2022).
+
+```{r controles-tendencias}
+div(
+  class = "obs-controls",
+  div(
+    class = "obs-control-group",
+    tags$label(`for` = "sel-causa-tend", "Grupo de causas (CIE-10)"),
+    tags$select(
+      id = "sel-causa-tend",
+      lapply(seq_len(nrow(cat_causas)), function(i) {
+        cc <- cat_causas$cod_causa[i]
+        tags$option(
+          value = cc,
+          selected = if (cc == causa_defecto) "selected" else NULL,
+          paste0(cat_causas$grupo_causa[i], " (", cat_causas$rango_cie10[i], ")")
+        )
+      })
+    )
+  ),
+  div(
+    class = "obs-control-group",
+    tags$label(`for` = "sel-sexo-tend", "Sexo"),
+    tags$select(
+      id = "sel-sexo-tend",
+      lapply(sexos_disp, function(sx) {
+        tags$option(
+          value = sx,
+          selected = if (sx == sexo_defecto) "selected" else NULL,
+          sx
+        )
+      })
+    )
+  ),
+  div(
+    class = "obs-control-group",
+    tags$label(`for` = "sel-metrica-tend", "Indicador"),
+    tags$select(
+      id = "sel-metrica-tend",
+      tags$option(value = "ta", selected = "selected", "Tasa ajustada por edad (OMS)"),
+      tags$option(value = "tb", "Tasa bruta")
+    )
+  )
+)
+
+div(
+  class = "obs-toolbar",
+  span(class = "text-muted small", "Sugerencia: doble clic en la leyenda para aislar una provincia; clic simple para activar/ocultar."),
+  tags$button(
+    id = "btn-reset-leyenda",
+    type = "button",
+    class = "btn btn-sm btn-outline-secondary",
+    "Mostrar todas las jurisdicciones"
+  )
+)
+```
+
+```{r grafico-tendencias}
+js_tendencias <- "
+function(el, x, data) {
+  function actualizarTendencias() {
+    var causa = document.getElementById('sel-causa-tend').value;
+    var sexo = document.getElementById('sel-sexo-tend').value;
+    var metrica = document.getElementById('sel-metrica-tend').value;
+    var trazas = data.series[causa][sexo];
+    var yArrays = trazas.map(function(t) { return metrica === 'tb' ? t.tb : t.ta; });
+    var cdArrays = trazas.map(function(t) { return t.cd; });
+    var indices = [];
+    for (var i = 0; i < data.n_trazas; i++) indices.push(i);
+
+    var tituloY = metrica === 'tb'
+      ? 'Tasa bruta de mortalidad (por 100.000 hab.)'
+      : 'Tasa ajustada por edad (por 100.000 hab.)';
+
+    Plotly.restyle(el, { y: yArrays, customdata: cdArrays }, indices);
+    Plotly.relayout(el, {
+      'title.text': data.causas[causa] + ' · ' + sexo,
+      'yaxis.title.text': tituloY
+    });
+  }
+
+  ['sel-causa-tend', 'sel-sexo-tend', 'sel-metrica-tend'].forEach(function(id) {
+    var node = document.getElementById(id);
+    if (node) node.addEventListener('change', actualizarTendencias);
+  });
+
+  var btnReset = document.getElementById('btn-reset-leyenda');
+  if (btnReset) {
+    btnReset.addEventListener('click', function() {
+      var indices = [];
+      for (var i = 0; i < data.n_trazas; i++) indices.push(i);
+      Plotly.restyle(el, { visible: true }, indices);
+    });
+  }
+}
+"
+
+div(
+  class = "obs-widget-box",
+  htmlwidgets::onRender(p, js_tendencias, data = payload_tend)
+)
+```
+
+`r nota_fuente()`
