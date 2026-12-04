@@ -122,8 +122,8 @@ indicadores:
     fuente: Oficina Nacional de Presupuesto, Ministerio de Economía
     url: https://www.mecon.gob.ar/onp/documentos/fisica_presupuesto/2019/4totrim19.pdf
     licencia: Publicación oficial; condiciones de reutilización por verificar
-    fecha_descarga: null
-    ultima_edicion: "Ejecución al cuarto trimestre de 2019; incluye 2018–2019"
+    fecha_descarga: "2026-12-04"
+    ultima_edicion: "Ejecución al cuarto trimestre de 2019; tabla del programa en página impresa 110; incluye 2018–2019"
     periodicidad: Anual
   - id: ipc_indec
     nombre: IPC nacional, nivel general, base diciembre de 2016
@@ -131,8 +131,8 @@ indicadores:
     fuente: INDEC
     url: https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv
     licencia: Datos públicos; licencia específica del recurso por verificar
-    fecha_descarga: null
-    ultima_edicion: "Serie mensual desde diciembre de 2016; consultada el 03/12/2026"
+    fecha_descarga: "2026-12-04"
+    ultima_edicion: "Serie mensual desde diciembre de 2016; archivo INDEC consultado el 04/12/2026"
     periodicidad: Mensual
   - id: compras_remediar
     nombre: Contrataciones y compras de medicamentos del programa Remediar
@@ -147,10 +147,10 @@ indicadores:
     nombre: Establecimientos de salud y camas
     modulo: Servicios y determinantes
     fuente: REFES / SISA, Ministerio de Salud de la Nación
-    url: https://sisa.msal.gov.ar/
+    url: https://www.datos.gob.ar/th/dataset/salud-listado-establecimientos-salud-asentados-registro-federal-refes
     licencia: Acceso de consulta; descarga y licencia del conjunto por verificar
     fecha_descarga: null
-    ultima_edicion: "Consulta institucional: 03/12/2026; sin extracción descargada"
+    ultima_edicion: "Catálogo consultado 04/12/2026; sin extracción nacional actual descargada"
     periodicidad: Registro dinámico; corte no identificado
   - id: refeps
     nombre: Profesionales de salud matriculados y especialidades
@@ -159,25 +159,25 @@ indicadores:
     url: https://www.argentina.gob.ar/salud/garantia-de-calidad-de-la-atencion-medica/registros-federales-de-referencia-de
     licencia: Acceso de consulta; descarga y licencia del conjunto por verificar
     fecha_descarga: null
-    ultima_edicion: "Consulta institucional: 03/12/2026; sin extracción descargada"
+    ultima_edicion: "Consulta institucional 04/12/2026; sin extracción nacional descargada"
     periodicidad: Registro dinámico; corte no identificado
   - id: egresos_deis
     nombre: Egresos hospitalarios por causa, edad y jurisdicción
     modulo: Servicios y determinantes
     fuente: DEIS, Ministerio de Salud de la Nación
-    url: https://www.argentina.gob.ar/salud/deis
+    url: https://www.argentina.gob.ar/salud/deis/datos
     licencia: Por verificar para cada recurso
     fecha_descarga: null
-    ultima_edicion: "Serie estructurada y período comparables pendientes de verificación"
+    ultima_edicion: "Catálogo DEIS consultado 04/12/2026; publica CSV de defunciones y nacimientos, no se identificó recurso de egresos"
     periodicidad: Por verificar
   - id: censo_determinantes
     nombre: NBI, vivienda, servicios básicos y educación por jurisdicción
     modulo: Servicios y determinantes
     fuente: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022
-    url: https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165
-    licencia: Por verificar para cada tabla y recurso
+    url: https://www.indec.gob.ar/ftp/cuadros/poblacion/censo2022_condiciones_habitacionales.pdf
+    licencia: Por verificar para la publicación y los cuadros
     fecha_descarga: null
-    ultima_edicion: "Censo 2022; tablas requeridas por compilar y validar"
+    ultima_edicion: "Censo 2022, resultados definitivos; cuadro provincial PDF localizado, tabla por compilar y validar"
     periodicidad: Censal
   - id: cancer_incidencia_iarc
     nombre: Incidencia de cáncer estimada por localización tumoral

@@ -5,7 +5,7 @@ description: "Indicadores censales provinciales y asociaciones ecológicas descr
 
 ## Censo 2022
 
-El [Censo Nacional de Población, Hogares y Viviendas 2022](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165) permite caracterizar condiciones sociales y de vivienda. Para reproducir los indicadores solicitados hacen falta tablas provinciales con denominadores consistentes para necesidades básicas insatisfechas (NBI), hacinamiento, agua, saneamiento y nivel educativo. Esas tablas no están incorporadas todavía al repositorio en un archivo crudo descargado y validado; por eso aquí no se publican porcentajes ni rankings.
+El [Censo Nacional de Población, Hogares y Viviendas 2022](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165) permite caracterizar condiciones sociales y de vivienda. INDEC publica un cuadro provincial de condiciones habitacionales en [PDF](https://www.indec.gob.ar/ftp/cuadros/poblacion/censo2022_condiciones_habitacionales.pdf), con universos y denominadores definidos en la propia publicación. Sin embargo, ese cuadro no es un archivo tabular descargable y no se incorporó aún mediante un flujo R que contraste de forma automatizada los valores procesados con la fuente. Las tablas de NBI, hacinamiento y educación también requieren identificar universo y denominadores antes de analizarlas. Por eso esta página no publica porcentajes ni rankings propios todavía.
 
 ## Asociaciones ecológicas
 
@@ -17,4 +17,4 @@ Una correlación provincial es una asociación ecológica: no permite inferir qu
 
 Los indicadores de la EPH solo se usarán como contexto para aglomerados cubiertos por la encuesta y en sus períodos publicados. No se presentarán como estimaciones de todas las provincias ni se combinarán directamente con resultados censales sin señalar las diferencias de universo y período.
 
-**Estado:** indicadores y cautelas definidos; descarga, tabla provincial, variables y denominadores por validar antes del análisis. **Edición:** Censo 2022. **Última revisión:** 3 de diciembre de 2026. Ver [pendientes](../docs/pendientes.html#etapa-6).
+**Estado:** fuente primaria y cuadro provincial habitacional localizados; procesamiento reproducible, variables, denominadores y otras tablas por validar antes del análisis. **Edición:** Censo 2022, resultados definitivos. **Última revisión:** 4 de diciembre de 2026. Ver [pendientes](../docs/pendientes.html#etapa-6).

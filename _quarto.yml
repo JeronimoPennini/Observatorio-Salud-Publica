@@ -9,6 +9,7 @@ project:
     - data/processed/calidad_mortalidad_nacional.csv
     - data/processed/mortalidad_causas_seleccionadas.csv
     - data/processed/mortalidad_causas_externas.csv
+    - data/manual/remediar_presupuesto_2018_2019_transcripcion.csv
     - assets/CV-Jeronimo-Pennini.pdf
   render:
     - "*.qmd"

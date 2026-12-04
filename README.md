@@ -73,6 +73,8 @@ Rscript R/01_descarga.R
 Rscript R/02_limpieza.R
 Rscript R/03_tasas.R
 Rscript R/07_mortalidad_subgrupos.R
+Rscript R/11_descargar_remediar_presupuesto.R
+Rscript R/12_procesar_remediar_presupuesto.R
 ```
 
 El CSV de DALYs se puede regenerar con `python R/06_daly_oms.py <directorio>` usando Python con `openpyxl`. El directorio debe contener los ocho archivos XLSX de DALYs por país, edad y sexo de [Global Health Estimates 2023 de la OMS](https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys), guardados como `AAAA.xlsx`. El sitio renderiza con el subconjunto argentino versionado.
@@ -130,6 +132,8 @@ La simulación intenta una descarga a una dirección local no disponible en un a
 │   ├── 03_tasas.R              # Cálculo de tasas brutas, ajustadas e IC 95%
 │   ├── utils.R                 # Catálogos, pesos OMS 2000–2025 y funciones estadísticas
 │   ├── 06_remediar_eph_ic.R     # Bootstrap aproximado de IC EPH para dos semestres
+│   ├── 11_descargar_remediar_presupuesto.R # Descarga de fuentes ONP e IPC a data/raw
+│   └── 12_procesar_remediar_presupuesto.R  # Valida extracto ONP y procesa IPC a data/processed
 │   └── site_helpers.R          # Helpers de formato y notas de fuente para Quarto
 ├── data/
 │   └── processed/              # Tablas procesadas, geometrías y auditorías CSV/RDS

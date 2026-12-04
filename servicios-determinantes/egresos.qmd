@@ -5,7 +5,7 @@ description: "Egresos hospitalarios por causa, edad y provincia."
 
 ## Disponibilidad
 
-La [DEIS](https://www.argentina.gob.ar/salud/deis) publica estadísticas de servicios y egresos en anuarios y documentos institucionales. En esta revisión no se descargó un archivo nacional estructurado que permitiera validar conjuntamente diagnósticos, edades, residencia, jurisdicción del establecimiento y año. Tampoco se pudo comprobar una serie uniforme que cubra todas las jurisdicciones y permita construir tasas comparables.
+La [DEIS](https://www.argentina.gob.ar/salud/deis/datos) ofrece archivos CSV con diccionario para defunciones y nacidos vivos. En el catálogo de bases para procesamiento personalizado consultado el 4 de diciembre de 2026 no figura una descarga CSV de egresos hospitalarios. Los anuarios y documentos institucionales no bastan para validar aquí una base nacional con diagnóstico, edad, residencia, lugar de atención y año comparables entre jurisdicciones.
 
 La página queda como módulo identificado, sin gráficos ni tasas imputadas. Un conteo de egresos mide episodios de internación y no personas únicas; puede incluir reingresos.
 
@@ -13,4 +13,4 @@ La página queda como módulo identificado, sin gráficos ni tasas imputadas. Un
 
 Al incorporar una tabla validada, se documentarán la definición de egreso, criterios de residencia frente a lugar de atención, códigos de causa, grupos etarios, cobertura de establecimientos y faltantes. Las tasas crudas se calcularán con población por provincia y edad del mismo período. La estandarización por edad solo se presentará si las bandas y denominadores son compatibles con la población estándar y el método existente del observatorio.
 
-**Estado:** fuente institucional disponible, recurso, esquema y cobertura temporal pendientes de verificación. **Edición/año:** sin recurso homogéneo identificado. **Última revisión:** 3 de diciembre de 2026. Ver [pendientes](../docs/pendientes.html#etapa-6).
+**Estado:** la fuente publica bases de defunciones y nacimientos, pero no se identificó en el catálogo una base estructurada de egresos. No se calculan tasas ni conteos provinciales. **Edición/año:** sin recurso homogéneo de egresos identificado. **Última revisión:** 4 de diciembre de 2026. Ver [pendientes](../docs/pendientes.html#etapa-6).
