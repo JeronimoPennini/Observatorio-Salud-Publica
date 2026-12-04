@@ -1,0 +1,23 @@
+---
+title: "Mortalidad infantil, neonatal y materna"
+description: "Indicadores oficiales de mortalidad y razones con nacidos vivos como denominador."
+toc: false
+---
+
+## Estado de los datos
+
+La DEIS publica una serie de mortalidad infantil por jurisdicción para 1990–2024. La serie disponible es una tasa, no un conteo desagregado de defunciones y nacidos vivos con el que se puedan calcular intervalos exactos comparables. La publicación de estadísticas vitales también incluye tablas infantiles y maternas, pero no se integraron sus datos en este sitio porque los archivos y denominadores correspondientes no están localmente disponibles ni se pudieron validar aquí.
+
+::: {.callout-warning}
+Hasta contar con conteos de defunciones infantiles/neonatales y muertes maternas junto con nacidos vivos por provincia y año, no se estimarán intervalos ni se mostrarán mapas o comparaciones de eventos pequeños. La asociación descriptiva con acceso a anticonceptivos de Remediar queda pendiente; si se incorpora, incluirá un aviso explícito sobre falacia ecológica.
+:::
+
+## Medidas previstas
+
+- Mortalidad infantil y neonatal por 1.000 nacidos vivos.
+- Razón de mortalidad materna por 100.000 nacidos vivos.
+- IC exactos o agregación trienal cuando el número de eventos sea pequeño, con el criterio indicado en cada gráfico.
+
+::: {.obs-source-note}
+Fuentes: [DEIS, tasa de mortalidad infantil 1990–2024](https://datos.salud.gob.ar/dataset/tasa-de-mortalidad-infantil/archivo/c1253897-d507-41f7-a3e1-6ed756e7243b) (último cambio listado: 17/03/2026) y [publicaciones de Estadísticas Vitales](https://www.argentina.gob.ar/salud/deis). Descarga local de los conteos: pendiente. Frecuencia de actualización indicada para la serie de mortalidad infantil: anual.
+:::

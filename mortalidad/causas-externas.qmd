@@ -1,0 +1,61 @@
+---
+title: "Causas externas"
+description: "Mortalidad por causas externas y subgrupos disponibles."
+toc: false
+---
+
+```{r setup-externas}
+library(data.table)
+library(knitr)
+library(plotly)
+source("../R/site_helpers.R")
+tasas <- cargar_tasas_mortalidad()[cod_causa == "externas"]
+subgrupos <- as.data.table(readRDS(ruta_proyecto("data/processed/mortalidad_subgrupos.rds")))
+subgrupos <- subgrupos[cod_causa %in% c("transporte", "suicidios", "agresiones")]
+setnames(subgrupos, "grupo_causa", "indicador")
+tasas[, indicador := "Total de causas externas"]
+serie <- rbindlist(list(
+  tasas[, .(anio, cod_prov, nombre_prov, nombre_corto, sexo, indicador, rango_cie10,
+            defunciones, tasa_ajustada, ic_inf, ic_sup)],
+  subgrupos[, .(anio, cod_prov, nombre_prov, nombre_corto, sexo, indicador, rango_cie10,
+                 defunciones, tasa_ajustada, ic_inf, ic_sup)]
+), use.names = TRUE)
+fwrite(serie, "../data/processed/mortalidad_causas_externas.csv")
+ultimo <- max(serie$anio)
+nacional <- serie[cod_prov == "00" & sexo == "Ambos sexos"]
+```
+
+## Evolución nacional
+
+Las series disponibles incluyen el total de causas externas (V01–Y98) y tres subgrupos clasificados: transporte, lesiones autoinfligidas y agresiones. Las tasas están ajustadas por edad con IC del 95 %.
+
+```{r grafico-externas}
+plot_ly(nacional, x = ~anio, y = ~tasa_ajustada, color = ~indicador, type = "scatter", mode = "lines+markers",
+        error_y = ~list(type = "data", symmetric = FALSE,
+                        array = pmax(0, tasa_ajustada - ic_inf),
+                        arrayminus = pmax(0, ic_sup - tasa_ajustada))) |>
+  layout(xaxis = list(title = "Año"), yaxis = list(title = "Tasa ajustada por 100.000 habitantes"),
+         legend = list(orientation = "h", y = -0.25))
+```
+
+## Desglose para el último año disponible (`r ultimo`)
+
+```{r tabla-externas}
+actual <- serie[anio == ultimo & sexo == "Ambos sexos"]
+knitr::kable(actual[, .(Jurisdicción = nombre_prov, Indicador = indicador,
+                         `Códigos CIE-10` = rango_cie10, Defunciones = defunciones,
+                         `Tasa ajustada por 100.000` = tasa_ajustada,
+                         `IC 95 %` = paste0(ic_inf, "–", ic_sup))])
+```
+
+[Descargar CSV por provincia, año y sexo](../data/processed/mortalidad_causas_externas.csv)
+
+El total de causas externas comprende códigos no desglosados individualmente en los procesados. En particular, no se dispone de un cálculo separado de otras causas ni de intencionalidad indeterminada. Los conteos bajos pueden producir tasas inestables, especialmente en jurisdicciones pequeñas; los IC ayudan a describir su incertidumbre.
+
+::: {.callout-warning}
+Las estadísticas registradas pueden subestimar los eventos y la clasificación de la intencionalidad puede ser incompleta. Estas tasas describen mortalidad registrada y no identifican causas sociales individuales.
+:::
+
+::: {.obs-source-note}
+Fuente: [DEIS, defunciones ocurridas y registradas](https://datos.salud.gob.ar/dataset/defunciones-ocurridas-y-registradas-en-la-republica-argentina-en-el-ano). Edición usada: 2010–2024; descarga consignada: 02/12/2026. Estandarización OMS 2000–2025; función de tasas e IC Gamma existente en `R/utils.R`.
+:::

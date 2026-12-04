@@ -1,0 +1,21 @@
+---
+title: "Mortalidad prevenible y tratable"
+description: "Marco OECD/Eurostat para la clasificación de mortalidad evitable."
+toc: false
+---
+
+## Lista de referencia
+
+La clasificación oficial conjunta consultada es la **lista OECD/Eurostat, versión de enero de 2022**. Distingue mortalidad prevenible y tratable, incluye causas compartidas entre ambas categorías y aplica un umbral de edad de 0 a 74 años para sus causas especificadas. El [Manual de estadísticas de causas de muerte de Eurostat, edición 2025, anexo H](https://ec.europa.eu/eurostat/documents/3859598/21485981/KS-01-25-020-EN-N.pdf) también presenta la lista y sus códigos.
+
+## Estado del cálculo
+
+::: {.callout-warning}
+**Tasas pendientes:** el procesado actual no conserva códigos detallados ni edad específica para aplicar los límites de la lista causa por causa. La tabla existente contiene solo subgrupos seleccionados y cinco grupos de edad amplios. No se extrapolaron códigos ni se asignaron muertes a edades que el archivo no distingue.
+:::
+
+Cuando estén disponibles los registros DEIS con códigos y edades compatibles, se calcularán las tasas separadas de mortalidad prevenible y tratable, documentando causas compartidas y ponderaciones tal como establece la lista. La lista no se interpretará como una estimación causal de muertes que una intervención concreta habría evitado.
+
+::: {.obs-source-note}
+Fuentes: [OECD/Eurostat, Avoidable mortality list, enero de 2022](https://www.oecd.org/health/health-systems/Avoidable-mortality-2019-Joint-OECD-Eurostat-List-preventable-treatable-causes-of-death.pdf) y [Eurostat, Causes of death statistics manual, edición 2025, anexo H](https://ec.europa.eu/eurostat/documents/3859598/21485981/KS-01-25-020-EN-N.pdf). Referencia metodológica verificada; cálculo provincial pendiente de recuperar el detalle DEIS.
+:::

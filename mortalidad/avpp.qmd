@@ -1,0 +1,17 @@
+---
+title: "Mortalidad prematura y AVPP"
+description: "Mortalidad de 30 a 69 años y años potenciales de vida perdidos."
+toc: false
+---
+
+## Estado del indicador
+
+::: {.callout-warning}
+**Cálculo pendiente por resolución de edad insuficiente.** El archivo procesado actual agrupa defunciones en tramos amplios —0–14, 15–34, 35–54, 55–74 y 75 años o más—. Los tramos disponibles cruzan los límites de 30 y 69 años, por lo que no permiten contar correctamente la mortalidad de 30–69 ni asignar puntos medios adecuados para estimar AVPP. Tampoco se distribuyeron defunciones dentro de esos tramos.
+:::
+
+El indicador ODS 3.4.1 se refiere a la probabilidad de morir entre los 30 y los 70 años por enfermedades cardiovasculares, cáncer, diabetes y enfermedades respiratorias crónicas. Para este módulo se necesita recuperar los registros DEIS con edad detallada, validar los códigos CIE-10 incluidos y documentar por separado el método de AVPP, la edad límite y el tratamiento del grupo abierto. Hasta entonces no se presentan cifras ni rankings.
+
+::: {.obs-source-note}
+Fuente prevista: [DEIS, defunciones ocurridas y registradas](https://datos.salud.gob.ar/dataset/defunciones-ocurridas-y-registradas-en-la-republica-argentina-en-el-ano). Edición procesada actual: 2010–2024; descarga consignada: 02/12/2026. Metodología ODS: [Naciones Unidas, indicador 3.4.1](https://unstats.un.org/sdgs/metadata/files/Metadata-03-04-01.pdf). Método de AVPP: pendiente de especificación antes de calcular.
+:::

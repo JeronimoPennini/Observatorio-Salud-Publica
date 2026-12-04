@@ -8,7 +8,7 @@ Sitio web estático y flujo de análisis reproducible en **R + Quarto** sobre la
 
 ## Qué incluye actualmente
 
-- **Carga de Enfermedad (`carga-enfermedad.qmd`):** mapa de rectángulos de DALYs nacionales de la OMS y comparador de mortalidad por tipo de cáncer entre jurisdicciones.
+- **Carga de enfermedad (`carga-enfermedad.qmd`):** mapa de rectángulos de DALYs nacionales de la OMS, comparador jurisdiccional de mortalidad por cáncer y página de incidencia nacional.
 
 - **Portada (`index.qmd`):** tarjetas de indicadores clave del último año disponible (`2024`), tendencia nacional 2010–2024, módulos del Observatorio y tabla estática con resumen de causas CIE-10.
 - **Mapa provincial (`mortalidad/mapa.qmd`):** mapa coroplético `leaflet` de las 24 jurisdicciones con selectores de grupo de causas CIE-10, sexo y año (`2010–2024`), leyenda dinámica e intervalos de confianza del 95% (Gamma, Fay & Feuer, 1997).
@@ -16,7 +16,16 @@ Sitio web estático y flujo de análisis reproducible en **R + Quarto** sobre la
 - **Tablas y descarga (`mortalidad/tablas.qmd`):** tabla `reactable` + `crosstalk` con las `11.250` combinaciones año × jurisdicción × sexo × causa, filtros combinables, búsqueda global y descarga CSV.
 - **Metodología y validación (`mortalidad/metodologia.qmd`):** definición exhaustiva de causas CIE-10, estandarización directa OMS 2000–2025 (Ahmad et al., 2001) en 5 tramos etarios, empalme censal Censo 2010/2022, registro anual de exclusiones y validación nacional contra la serie histórica DEIS (`diferencia = 0` entre 2005 y 2024).
 - **Monitor Remediar (`remediar/`):** comparación de listados 2021/2026, exposición provincial, serie nacional de tratamientos 2022–2025, reducción provincial 2024–2025 y línea de base jurisdiccional 2022 con tasas según población sin obra social/prepaga.
-- **Acerca del Observatorio (`acerca.qmd`):** propósito, alcance, autoría, enlaces personales y cómo citar el proyecto.
+- **Calidad y módulos nuevos:** calidad de mortalidad, causas específicas disponibles, mortalidad externa, y páginas con el estado de natalidad, salud materno-infantil, vacunación y vigilancia.
+- **Materno-infantil y Vigilancia:** natalidad, mortalidad infantil y materna, vacunación, eventos notificables y exceso de mortalidad; cada página limita sus resultados a la granularidad verificada de la fuente.
+- **Remediar y gasto:** exposición provincial y entregas disponibles; ejemplo de variación real del devengado 2018–2019 para el antecedente presupuestario Cobertura Universal de Salud – Medicamentos; estado de compras públicas.
+- **Servicios y determinantes:** módulos para REFES/REFEPS, egresos hospitalarios y determinantes censales, con el estado de sus datos y métodos requeridos.
+- **Incidencia de cáncer:** estimaciones nacionales IARC/INC edición 2024; no hay una tabla provincial homogénea incorporada.
+- **Fuentes (`fuentes.qmd` y `metadata/indicadores.yml`):** inventario automático de indicadores, fuentes, licencias, ediciones y fechas registradas.
+- **Acerca del Observatorio (`acerca.qmd`):** presentación, correo, botones personales y herramientas; accesible también desde el pie de página.
+- **Fuentes (`fuentes.qmd` y `metadata/indicadores.yml`):** inventario automático de indicadores, fuentes, licencias, ediciones y fechas registradas.
+
+Las limitaciones y fuentes por validar están detalladas en [`docs/pendientes.md`](docs/pendientes.md). Las páginas señalan cuándo una fuente fue localizada, pero sus datos no están descargados y verificados.
 
 El seguimiento mensual de Remediar queda pendiente de una fuente con envíos de botiquines y tratamientos por mes y jurisdicción, fechas de corte y cobertura comparable antes y después del cambio normativo.
 
@@ -71,6 +80,31 @@ El CSV de DALYs se puede regenerar con `python R/06_daly_oms.py <directorio>` us
 ## Publicación automática
 
 El workflow [`.github/workflows/publish.yml`](.github/workflows/publish.yml) restaura el entorno `renv`, renderiza el sitio con Quarto y publica el contenido de `_site/` en GitHub Pages automáticamente en cada `push` a `main`. La fuente de publicación del repositorio es **GitHub Actions**.
+
+### Actualización programada
+
+El workflow [`.github/workflows/actualizar.yml`](.github/workflows/actualizar.yml) se ejecuta semanalmente y también se puede iniciar a mano desde **Actions → Actualizar datos del Observatorio → Run workflow**. Ejecuta `R/10_actualizar.R`, que descarga las fuentes DEIS/INDEC configuradas en `R/01_descarga.R`, vuelve a procesar mortalidad y actualiza las fechas de descarga correspondientes en `metadata/indicadores.yml`.
+
+Para actualizar localmente:
+
+```bash
+Rscript R/10_actualizar.R
+quarto render
+```
+
+Si una descarga falla, los archivos crudos se descargan primero a temporales; el archivo anterior se conserva hasta completar la descarga. El flujo no procesa ni publica datos nuevos si falla una descarga o una validación. Renderiza el sitio con las tablas procesadas anteriores, publica un aviso con la fecha de la última actualización exitosa y termina la ejecución de Actions con error.
+
+El workflow requiere permisos de GitHub Actions para **leer/escribir contenido** (`contents: write`), **publicar GitHub Pages** (`pages: write`) y solicitar el token de despliegue (`id-token: write`). La opción de publicación de Pages del repositorio debe estar configurada en **GitHub Actions**. Los datos crudos permanecen fuera de Git; solo se guardan los procesados, el inventario y el estado de actualización.
+
+Para comprobar localmente la ruta de fallo sin descargar fuentes oficiales, en PowerShell se puede ejecutar:
+
+```powershell
+$env:ACTUALIZAR_SIMULAR_FALLA = "true"
+Rscript R/10_actualizar.R
+Remove-Item Env:ACTUALIZAR_SIMULAR_FALLA
+```
+
+La simulación intenta una descarga a una dirección local no disponible en un archivo temporal con contenido centinela. Comprueba que ese archivo previo quede intacto, registra el aviso y devuelve error sin modificar las tablas procesadas.
 
 ## Estructura del repositorio
 

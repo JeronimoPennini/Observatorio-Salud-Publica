@@ -1,0 +1,97 @@
+name: Actualizar datos del Observatorio
+
+on:
+  schedule:
+    - cron: "30 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      update_outcome: ${{ steps.actualizacion.outcome }}
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar dependencias de sistema para R espacial
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libudunits2-dev libgdal-dev libgeos-dev libproj-dev \
+            libharfbuzz-dev libfribidi-dev libfreetype6-dev \
+            libpng-dev libtiff5-dev libjpeg-dev libcurl4-openssl-dev \
+            libssl-dev libxml2-dev
+
+      - name: Configurar Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.9.38"
+
+      - name: Configurar R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: renv
+          use-public-rspm: true
+
+      - name: Restaurar entorno renv
+        uses: r-lib/actions/setup-renv@v2
+
+      - name: Descargar, procesar y validar fuentes configuradas
+        id: actualizacion
+        continue-on-error: true
+        env:
+          ACTUALIZAR_FORZAR_DESCARGA: "true"
+        run: Rscript R/10_actualizar.R
+
+      - name: Guardar datos procesados y estado de actualización
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ steps.actualizacion.outcome }}" = "success" ]; then
+            git add data/processed metadata/indicadores.yml metadata/estado_actualizacion.yml
+          else
+            git add metadata/estado_actualizacion.yml
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar datos y estado del observatorio"
+            git push
+          fi
+
+      - name: Renderizar el sitio, incluidos avisos de actualización
+        run: quarto render
+
+      - name: Preparar el sitio para GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Informar falla de actualización
+        if: needs.build.outputs.update_outcome == 'failure'
+        run: |
+          echo "Falló una descarga o validación. Se conservaron los datos anteriores y se publicó el aviso de actualización." >&2
+          exit 1

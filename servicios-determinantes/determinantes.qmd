@@ -1,0 +1,20 @@
+---
+title: "Determinantes sociales y ambientales"
+description: "Indicadores censales provinciales y asociaciones ecológicas descriptivas."
+---
+
+## Censo 2022
+
+El [Censo Nacional de Población, Hogares y Viviendas 2022](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165) permite caracterizar condiciones sociales y de vivienda. Para reproducir los indicadores solicitados hacen falta tablas provinciales con denominadores consistentes para necesidades básicas insatisfechas (NBI), hacinamiento, agua, saneamiento y nivel educativo. Esas tablas no están incorporadas todavía al repositorio en un archivo crudo descargado y validado; por eso aquí no se publican porcentajes ni rankings.
+
+## Asociaciones ecológicas
+
+Cuando se integre el Censo, se podrá explorar la asociación de Spearman entre indicadores provinciales y tasas provinciales ajustadas de mortalidad. Se documentarán el año y universo de cada variable, el número de jurisdicciones, la definición del estimador y un intervalo de confianza obtenido mediante remuestreo de jurisdicciones. Los puntos representan jurisdicciones, no personas.
+
+Una correlación provincial es una asociación ecológica: no permite inferir que una característica individual cause o explique la mortalidad. Aun cuando se obtenga un coeficiente distinto de cero, puede reflejar composición demográfica, cobertura de registro, diferencias de acceso, azar u otras variables no medidas.
+
+## Encuesta Permanente de Hogares
+
+Los indicadores de la EPH solo se usarán como contexto para aglomerados cubiertos por la encuesta y en sus períodos publicados. No se presentarán como estimaciones de todas las provincias ni se combinarán directamente con resultados censales sin señalar las diferencias de universo y período.
+
+**Estado:** indicadores y cautelas definidos; descarga, tabla provincial, variables y denominadores por validar antes del análisis. **Edición:** Censo 2022. **Última revisión:** 3 de diciembre de 2026. Ver [pendientes](../docs/pendientes.html#etapa-6).

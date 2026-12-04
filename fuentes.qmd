@@ -1,0 +1,37 @@
+---
+title: "Fuentes e indicadores"
+description: "Inventario de indicadores, módulos y fuentes de datos del Observatorio."
+toc: false
+---
+
+## Inventario de indicadores
+
+La tabla se genera desde [`metadata/indicadores.yml`](metadata/indicadores.yml). Las fechas y licencias se identifican como no registradas o pendientes cuando no pudieron verificarse.
+
+```{r fuentes}
+library(data.table)
+library(knitr)
+library(yaml)
+source("R/site_helpers.R")
+
+items <- yaml::read_yaml(ruta_proyecto("metadata/indicadores.yml"))$indicadores
+tabla <- rbindlist(lapply(items, function(x) {
+  url <- if (is.null(x$url)) NA_character_ else as.character(x$url)
+  descarga <- if (is.null(x$fecha_descarga)) "Sin registro" else format(as.Date(x$fecha_descarga), "%d/%m/%Y")
+  data.table(
+    Indicador = x$nombre,
+    Módulo = x$modulo,
+    Fuente = if (is.na(url)) x$fuente else sprintf("[%s](%s)", x$fuente, url),
+    Licencia = x$licencia,
+    `Última edición disponible` = x$ultima_edicion,
+    `Fecha de descarga` = descarga
+  )
+}), fill = TRUE)
+knitr::kable(tabla, format = "pipe", escape = FALSE)
+```
+
+La frecuencia de publicación puede variar. Una fecha de descarga no equivale a la fecha de actualización de la fuente. Las condiciones de reutilización que figuran como pendientes se deben confirmar en cada recurso antes de redistribuir sus archivos.
+
+::: {.obs-source-note}
+Inventario: `metadata/indicadores.yml`. Se muestra el estado registrado en el repositorio al momento de renderizar esta página.
+:::

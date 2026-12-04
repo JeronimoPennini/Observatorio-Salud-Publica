@@ -1,0 +1,18 @@
+---
+title: "Entregas y presupuesto"
+description: "Lectura descriptiva de las entregas de Remediar y su presupuesto."
+---
+
+## Entregas y ejecución presupuestaria
+
+La serie documental de entregas y tratamientos disponible para el monitor Remediar se mantiene en [Evolución y distribución territorial](distribucion.qmd) y [Qué salió y para qué sirve](listado.qmd). El antecedente presupuestario oficial disponible para 2018–2019 está documentado en [Presupuesto y ejecución](presupuesto.qmd).
+
+**No se calcula una correlación ni una razón entregas/pesos:** las series hoy disponibles no coinciden en período, unidad ni nivel de desagregación y la serie completa de ejecución por apertura programática todavía no se descargó y validó. Una relación temporal, si se completa, será descriptiva y no permitirá atribuir cambios de entregas a cambios de presupuesto.
+
+## Botiquines por población con cobertura pública exclusiva
+
+El cálculo provincial de botiquines por 100.000 personas con cobertura pública exclusiva, usando población del Censo 2022, ya está en [Población y cobertura por provincia](exposicion.qmd). Esa página detalla las fuentes y el denominador. No se duplica ni se recalcula aquí.
+
+**Pendiente:** alinear períodos de entregas, crédito/devengado del programa y denominadores del Censo 2022 antes de presentar comparaciones conjuntas. El Censo es una observación censal de 2022; no representa por sí solo población actualizada de todos los años de la serie.
+
+**Fuentes y ediciones:** Remediar, registros y documentos de entregas disponibles en el monitor (2022–2026, con períodos incompletos); INDEC, Censo 2022; ONP, ejecución fiscal hasta el cuarto trimestre de 2019. **Última revisión:** 3 de diciembre de 2026.

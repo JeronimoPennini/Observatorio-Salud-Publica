@@ -1,0 +1,19 @@
+---
+title: "Eventos notificables"
+description: "Fuentes y disponibilidad de vigilancia epidemiológica semanal."
+toc: false
+---
+
+## Alcance y disponibilidad
+
+El [archivo de Boletines Epidemiológicos Nacionales](https://www.argentina.gob.ar/salud/boletin-epidemiologico-nacional/boletines-2026) publica informes por semana epidemiológica. En los boletines consultados, dengue aparece con casos por semana y jurisdicción; los informes de infecciones respiratorias agudas también reúnen eventos como influenza y bronquiolitis. Los contenidos se publican como boletines y las tablas, períodos y eventos incluidos varían entre ediciones.
+
+::: {.callout-warning}
+No se consolidan todavía series de dengue, influenza/IRA, bronquiolitis, tuberculosis, VIH y sífilis. Los archivos estructurados del SNVS no están en el repositorio y no se pudo descargar la serie desde este entorno. Antes de comparar temporadas es necesario comprobar para cada evento las fechas de corte, semanas, jurisdicciones, definiciones de caso y revisiones retrospectivas. Los valores de los boletines son **casos notificados**, no incidencia real.
+:::
+
+No se inferirán casos de provincias o semanas ausentes. Cuando se incorpore un evento, se informará la edición del boletín, la última semana cubierta, la granularidad efectivamente publicada y si sus cifras son preliminares o acumuladas.
+
+::: {.obs-source-note}
+Fuente: [Ministerio de Salud de la Nación, Boletines Epidemiológicos Nacionales](https://www.argentina.gob.ar/salud/boletin-epidemiologico-nacional/boletines-2026) y sistema SNVS. Ediciones disponibles por semana; el archivo consultado incluye dengue e infecciones respiratorias agudas. Descarga estructurada y fecha de actualización del módulo: pendientes.
+:::

@@ -58,7 +58,38 @@ Compará la mortalidad por causa, sexo y año en las `r n_provincias` jurisdicci
 [Leer los hallazgos](#lectura-epidemiologica){.btn .btn-outline-primary}
 [Carga de Enfermedad](carga-enfermedad.qmd){.btn .btn-outline-primary}
 [Abrir el monitor Remediar](remediar/index.qmd){.btn .btn-outline-primary}
+[Acerca del Observatorio](acerca.qmd){.btn .btn-outline-primary}
 :::
+
+## Novedades y actualizaciones
+
+```{r novedades}
+metadata_indicadores <- yaml::read_yaml(ruta_proyecto("metadata/indicadores.yml"))$indicadores
+fechas_modulo <- data.table::rbindlist(lapply(metadata_indicadores, function(x) {
+  data.table::data.table(
+    modulo = x$modulo,
+    fecha = if (is.null(x$fecha_descarga)) as.Date(NA) else as.Date(x$fecha_descarga)
+  )
+}), fill = TRUE)
+actualizaciones <- fechas_modulo[, .(fecha = if (all(is.na(fecha))) as.Date(NA) else max(fecha, na.rm = TRUE)), by = modulo]
+actualizaciones[, fecha_texto := ifelse(is.na(fecha), "Sin fecha registrada", format(fecha, "%d/%m/%Y"))]
+knitr::kable(actualizaciones[, .(Módulo = modulo, `Última actualización registrada` = fecha_texto)])
+```
+
+Las fechas corresponden a la descarga anotada en el inventario; no implican que la fuente publique con esa frecuencia.
+
+```{r estado-actualizacion}
+estado_actualizacion <- yaml::read_yaml(ruta_proyecto("metadata/estado_actualizacion.yml"))
+if (identical(estado_actualizacion$estado, "fallo")) {
+  fecha_ok <- estado_actualizacion$ultima_actualizacion_exitosa
+  fecha_ok <- if (is.null(fecha_ok) || is.na(fecha_ok)) "fecha no registrada" else format(as.Date(fecha_ok), "%d/%m/%Y")
+  htmltools::div(
+    class = "callout callout-style-default callout-warning",
+    htmltools::tags$strong(paste0("Datos no actualizados desde ", fecha_ok, ". ")),
+    "Falló una descarga o validación. Se conservan los datos procesados anteriores."
+  )
+}
+```
 
 ## Indicadores clave (`r anio_max`)
 
@@ -158,11 +189,26 @@ div(
   div(
     class = "nav-card",
     h3(tags$a(href = "carga-enfermedad.html", "Carga de Enfermedad")),
-    p("DALYs de la OMS y comparador jurisdiccional de mortalidad por cáncer.")
+    p("DALYs de la OMS, mortalidad por cáncer e incidencia nacional estimada por IARC.")
   ),
   div(
     class = "nav-card",
-    h3(tags$a(href = "remediar/index.html", "Monitor Remediar")),
+    h3(tags$a(href = "materno-infantil/natalidad.html", "Materno-infantil")),
+    p("Natalidad, mortalidad infantil y vacunación, con el alcance y los años verificables en cada fuente.")
+  ),
+  div(
+    class = "nav-card",
+    h3(tags$a(href = "vigilancia/notificables.html", "Vigilancia")),
+    p("Eventos notificados y seguimiento de exceso de mortalidad; las limitaciones de frecuencia y estructura están identificadas en cada módulo.")
+  ),
+  div(
+    class = "nav-card",
+    h3(tags$a(href = "servicios-determinantes/recursos.html", "Servicios y determinantes")),
+    p("Registros de establecimientos y profesionales, egresos hospitalarios y determinantes censales; los datos pendientes de extracción se muestran explícitamente.")
+  ),
+  div(
+    class = "nav-card",
+    h3(tags$a(href = "remediar/index.html", "Remediar y gasto")),
     p("Cambios en listados, exposición poblacional y evolución de la distribución de medicamentos esenciales.")
   )
 )

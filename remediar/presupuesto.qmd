@@ -1,0 +1,52 @@
+---
+title: "Presupuesto y ejecución"
+description: "Crédito y ejecución presupuestaria vinculados a medicamentos esenciales."
+---
+
+## Alcance y disponibilidad
+
+El portal [Presupuesto Abierto](https://www.presupuestoabierto.gob.ar/sici/datos-abiertos) publica crédito, compromiso, devengado y pagado. Su [API oficial](https://www.presupuestoabierto.gob.ar/sici/api-pac) requiere registrarse para obtener un token. Para evitar asignar cifras sin comprobar los clasificadores, esta primera serie usa el informe oficial de ejecución de 2018 y 2019 para **Cobertura Universal de Salud – Medicamentos**, antecedente presupuestario inmediato de Remediar.
+
+El informe oficial consigna los siguientes valores, en millones de pesos corrientes:
+
+| Año | Crédito vigente | Devengado | Ejecución del crédito |
+|---:|---:|---:|---:|
+| 2018 | 1.952,4 | 1.780,7 | 91,2% |
+| 2019 | 3.944,7 | 3.550,9 | 90,0% |
+
+Fuente: [Ejecución físico-financiera, cuarto trimestre de 2019, Oficina Nacional de Presupuesto](https://www.mecon.gob.ar/onp/documentos/fisica_presupuesto/2019/4totrim19.pdf), cuadro de programas asistenciales. En la [Resolución 248/2020](https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-248-2020-334714/texto), el Ministerio de Salud restableció la denominación «Programa Nacional Remediar» y reemplazó las denominaciones anteriores. El cambio de nombre se marca como quiebre de nomenclatura; no se asume equivalencia de alcance más allá de la continuidad expresada en la normativa.
+
+## Devengado a precios constantes: ejemplo reproducible
+
+Se expresa 2018 en pesos promedio de 2019 con el promedio anual del IPC nacional, nivel general, base diciembre de 2016 = 100. La serie oficial mensual se publica en [INDEC, series del IPC](https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv); la [metodología y tabla de promedios anuales calculados con doce observaciones publicadas](https://presupuestointeractivo.com/datos/metodo/) informa 151,58 para 2018 y 232,74 para 2019. Estos promedios se declaran explícitamente para que se pueda rastrear el deflactor.
+
+```{r calculo-presupuesto-constante}
+presupuesto <- data.frame(
+  anio = c(2018L, 2019L),
+  credito_vigente_millones = c(1952.4, 3944.7),
+  devengado_millones = c(1780.7, 3550.9),
+  ipc_promedio = c(151.58, 232.74)
+)
+factor_ipc <- presupuesto$ipc_promedio[2] / presupuesto$ipc_promedio[1]
+devengado_2018_pesos_2019 <- presupuesto$devengado_millones[1] * factor_ipc
+variacion_real <- (presupuesto$devengado_millones[2] / devengado_2018_pesos_2019 - 1) * 100
+fmt_es <- function(x, digits = 1) formatC(x, format = "f", digits = digits, big.mark = ".", decimal.mark = ",")
+knitr::kable(data.frame(
+  Concepto = c("Factor IPC 2018→2019", "Devengado 2018 en pesos promedio de 2019 (millones)", "Variación real del devengado 2018–2019"),
+  Resultado = c(fmt_es(factor_ipc, 4), fmt_es(devengado_2018_pesos_2019, 1), paste0(fmt_es(variacion_real, 1), "%"))
+), col.names = c("Cálculo", "Resultado"))
+```
+
+1. Factor de actualización: `232,74 / 151,58 = `r fmt_es(factor_ipc, 4)`.
+2. Devengado 2018 expresado en pesos promedio de 2019: `$1.780,7 millones × `r fmt_es(factor_ipc, 4)` = $`r fmt_es(devengado_2018_pesos_2019, 1)` millones`.
+3. Variación real del devengado entre 2018 y 2019: `(($3.550,9 / $`r fmt_es(devengado_2018_pesos_2019, 1)`) − 1) × 100 = `r fmt_es(variacion_real, 1)`%`.
+
+El devengado nominal aumentó de $1.780,7 a $3.550,9 millones; al descontar la variación del promedio anual del IPC, el aumento real calculado es 29,9%. Los montos de entrada provienen del informe ONP indicado arriba y los índices de la serie oficial de INDEC. Los resultados se redondean a una cifra decimal.
+
+Este ejemplo no constituye todavía una serie histórica completa del programa Remediar. El acceso reproducible al detalle anual por apertura programática de Presupuesto Abierto queda pendiente de obtener y probar el token de API y de verificar los códigos/programas de cada ejercicio. Tampoco se extrapola este ejemplo a «Finalidad Salud» ni a otras transferencias.
+
+## Método y actualización
+
+Para completar la serie se requiere bajar los recursos abiertos de ejecución anual y el clasificador programático de cada ejercicio; cotejar organismo, programa, actividad, crédito vigente y devengado; documentar los cambios de estructura; y deflactar cada monto por el promedio anual de los doce meses observados del IPC nacional. La API de Presupuesto Abierto informa que contiene las etapas presupuesto, compromiso, devengado y pagado, pero sus consultas automatizadas requieren token.
+
+**Última edición consultada:** ejecución presupuestaria 2019, cuarto trimestre. **Actualización de esta página:** 3 de diciembre de 2026. Ver [pendientes de acceso a datos](../docs/pendientes.html#etapa-5).

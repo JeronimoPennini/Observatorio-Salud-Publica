@@ -6,26 +6,7 @@
 
 dir.create("data/raw", recursive = TRUE, showWarnings = FALSE)
 dir.create("data/processed", recursive = TRUE, showWarnings = FALSE)
-
-descargar_si_falta <- function(url, destino, descripcion) {
-  if (file.exists(destino) && file.info(destino)$size > 0) {
-    message("Ya existe: ", destino, " (", descripcion, ")")
-    return(invisible(destino))
-  }
-  message("Descargando ", descripcion, " -> ", destino)
-  ok <- tryCatch({
-    utils::download.file(url, destfile = destino, mode = "wb", quiet = FALSE)
-    TRUE
-  }, error = function(e) {
-    warning("download.file falló para ", url, ": ", e$message, " — intentando con curl.")
-    FALSE
-  })
-  if (!ok || !file.exists(destino) || file.info(destino)$size == 0) {
-    status <- system2("curl", args = c("-fSL", "-o", shQuote(destino), shQuote(url)))
-    if (status != 0) stop("No se pudo descargar: ", url)
-  }
-  invisible(destino)
-}
+source("R/download_helpers.R")
 
 recursos <- list(
   list(

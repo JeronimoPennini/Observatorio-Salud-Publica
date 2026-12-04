@@ -1,0 +1,19 @@
+---
+title: "Coberturas de vacunación"
+description: "Coberturas del Calendario Nacional de Vacunación por jurisdicción."
+toc: false
+---
+
+## Estado de la fuente
+
+El Ministerio de Salud informa que publicó coberturas por vacuna y jurisdicción para 2025 y datos del año en curso en su tablero abierto. Los indicadores de 2025 se calcularon con cambios recientes en el registro nominal y en algunas cohortes; por eso no se empalmarán automáticamente con las series administrativas anteriores.
+
+::: {.callout-warning}
+El tablero consultado no proporcionó un archivo estructurado descargable y verificable desde este entorno. Hasta poder comprobar su esquema, denominadores por vacuna/cohorte, revisiones y metas oficiales, no se reproducen porcentajes ni se completan años o vacunas que no estén publicados. La meta debe identificarse para cada vacuna en su fuente normativa; no se asumirá un único umbral para todo el calendario.
+:::
+
+La [página oficial de coberturas](https://www.argentina.gob.ar/salud/inmunoprevenibles/coberturas-de-vacunacion) permite consultar las publicaciones disponibles. El Ministerio también advierte que los registros pueden revisarse y modificarse mientras se validan.
+
+::: {.obs-source-note}
+Fuente: Ministerio de Salud de la Nación, Dirección de Control de Enfermedades Inmunoprevenibles. Edición histórica más reciente identificada: coberturas 2025; el tablero también incluye información del año en curso. Fecha de actualización y datos descargados: pendientes de verificar a nivel de cada vacuna.
+:::

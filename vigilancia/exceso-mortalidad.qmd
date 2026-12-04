@@ -1,0 +1,23 @@
+---
+title: "Exceso de mortalidad"
+description: "Disponibilidad temporal de los datos para estimar mortalidad observada y esperada."
+toc: false
+---
+
+## Estado de los datos
+
+La DEIS dispone de una serie de defunciones generales mensuales, con recursos para 2015–2024 y actualización indicada como anual. La serie consultada no es semanal; por lo tanto, no se calculará ni etiquetará una estimación semanal con estos datos.
+
+::: {.callout-warning}
+El modelo de mortalidad esperada está pendiente de contar con un archivo temporal compatible y validado. Cuando se implemente, documentará una línea de base de años previos y la exclusión de 2020–2021, y mostrará incertidumbre del esperado. No se superpondrán olas de calor o frío hasta verificar series abiertas del SMN con resolución temporal y cobertura jurisdiccional compatibles.
+:::
+
+## Datos necesarios
+
+- Defunciones registradas por período y jurisdicción con definiciones estables.
+- Denominadores y documentación sobre retrasos de inscripción y revisiones.
+- Para el componente climático, observaciones de temperatura del SMN con metadatos, fechas y cobertura espacial adecuados.
+
+::: {.obs-source-note}
+Fuente de mortalidad disponible: [DEIS, Defunciones Generales Mensuales, recurso 2024](https://datos.salud.gob.ar/dataset/datos-salud-gob-ar-dataset-defunciones-mensuales-ocurridas-en-la-republica-argentina/archivo/29550b47-cce1-4061-a5b6-1e39f87828c1). Edición: 2015–2024; recurso 2024 con último cambio indicado el 30/03/2026. Frecuencia de actualización: anual. Fecha de descarga local: pendiente.
+:::

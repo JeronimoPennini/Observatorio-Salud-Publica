@@ -1,0 +1,7 @@
+---
+title: "Pendientes y límites de las fuentes"
+description: "Fuentes no disponibles, límites y cálculos pendientes del Observatorio."
+toc: true
+---
+
+{{< include pendientes.md >}}

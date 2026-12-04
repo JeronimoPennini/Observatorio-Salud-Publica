@@ -1,0 +1,51 @@
+---
+title: "Causas específicas de mortalidad"
+description: "Subgrupos CIE-10 seleccionados disponibles en los datos procesados."
+toc: false
+---
+
+```{r setup-causas-especificas}
+library(data.table)
+library(knitr)
+source("../R/site_helpers.R")
+causas <- as.data.table(readRDS(ruta_proyecto("data/processed/mortalidad_subgrupos.rds")))
+ultimo <- max(causas$anio)
+top <- causas[cod_prov == "00" & sexo == "Ambos sexos" & anio == ultimo][order(-tasa_ajustada)][1:20]
+fwrite(top, "../data/processed/mortalidad_causas_seleccionadas.csv")
+```
+
+## Veinte tasas más altas entre los subgrupos procesados
+
+El ranking presenta los subgrupos seleccionados que ya están disponibles en el repositorio para el último año y el total país. Incluye tasas ajustadas por edad e intervalos Gamma del 95 % del flujo existente.
+
+```{r tabla-top-causas}
+knitr::kable(top[, .(Causa = grupo_causa, `Códigos CIE-10` = rango_cie10,
+                      Defunciones = defunciones,
+                      `Tasa ajustada por 100.000` = tasa_ajustada,
+                      `IC 95 %` = paste0(ic_inf, "–", ic_sup))])
+```
+
+[Descargar tabla CSV](../data/processed/mortalidad_causas_seleccionadas.csv)
+
+::: {.callout-warning}
+**Cobertura limitada:** esto no es un ranking exhaustivo de todas las causas CIE-10 de tres caracteres. El archivo procesado solo contiene subgrupos seleccionados y no conserva el detalle por edad; por eso no hay filtros por edad ni resultados completos por provincia y sexo. Los datos crudos DEIS necesarios para rehacer la clasificación no están disponibles en este entorno. La lista incluida tampoco permite interpretar estos valores como incidencia.
+:::
+
+## Control de los totales contra la serie histórica DEIS
+
+La validación guardada compara los conteos nacionales del conjunto de defunciones abiertas con la serie histórica DEIS. Se muestran tres años distribuidos en el período; las diferencias deben ser cero.
+
+```{r control-totales}
+validacion <- fread(ruta_proyecto("data/processed/validacion_nacional_deis.csv"))
+seleccion <- validacion[anio %in% c(2010L, 2019L, 2024L),
+                        .(Año = anio, `CSV de defunciones` = csv_abierto_nacional,
+                          `Serie histórica DEIS` = deis_anuario_nacional,
+                          Diferencia = diferencia)]
+knitr::kable(seleccion)
+```
+
+Los tres conteos cotejados coinciden con la serie histórica oficial. La serie de tasas publicada permanece calculada con `calcular_tasas_estrato()` y sus resultados no se recalcularon a partir del ranking parcial de esta página.
+
+::: {.obs-source-note}
+Fuente: [DEIS, defunciones ocurridas y registradas](https://datos.salud.gob.ar/dataset/defunciones-ocurridas-y-registradas-en-la-republica-argentina-en-el-ano) y [serie histórica por jurisdicción](https://datos.salud.gob.ar/dataset/serie-historica-de-defunciones-ocurridas-en-argentina-por-jurisdiccion). Ediciones usadas: 2010–2024. Descarga registrada: 02/12/2026. IC calculados con la función Gamma existente del proyecto.
+:::

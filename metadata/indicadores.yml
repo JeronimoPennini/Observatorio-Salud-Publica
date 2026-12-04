@@ -1,0 +1,190 @@
+indicadores:
+  - id: mortalidad_deis
+    nombre: Defunciones por causa, edad, sexo y jurisdicción
+    modulo: Mortalidad
+    fuente: DEIS, Ministerio de Salud de la Nación
+    url: https://datos.salud.gob.ar/dataset/27c588e8-43d0-411a-a40c-7ecc563c2c9f
+    licencia: CC BY 4.0 (metadatos del conjunto en datos.gob.ar)
+    fecha_descarga: "2026-12-02"
+    ultima_edicion: "2024"
+    periodicidad: Anual; publicación sujeta a disponibilidad oficial
+  - id: mortalidad_evitables_oecd_eurostat
+    nombre: Lista de causas de mortalidad prevenible y tratable
+    modulo: Mortalidad
+    fuente: OECD/Eurostat
+    url: https://www.oecd.org/health/health-systems/Avoidable-mortality-2019-Joint-OECD-Eurostat-List-preventable-treatable-causes-of-death.pdf
+    licencia: Publicación pública; condiciones de reutilización por verificar
+    fecha_descarga: null
+    ultima_edicion: "Versión de enero de 2022"
+    periodicidad: Sin periodicidad identificada
+  - id: natalidad_deis
+    nombre: Nacidos vivos por jurisdicción y características seleccionadas
+    modulo: Materno-infantil
+    fuente: DEIS, Ministerio de Salud de la Nación
+    url: https://datos.salud.gob.ar/dataset/nacidos-vivos-registrados-por-jurisdiccion-de-residencia-de-la-madre-republica-argentina-ano/archivo/ace82479-4659-4788-9609-5b98bc9081bd
+    licencia: Acceso público; licencia del recurso 2024 por verificar
+    fecha_descarga: null
+    ultima_edicion: "2024; recurso creado 2026-03-16"
+    periodicidad: Anual
+  - id: mortalidad_infantil_deis
+    nombre: Tasa de mortalidad infantil por jurisdicción
+    modulo: Materno-infantil
+    fuente: DEIS, Ministerio de Salud de la Nación
+    url: https://datos.salud.gob.ar/dataset/tasa-de-mortalidad-infantil/archivo/c1253897-d507-41f7-a3e1-6ed756e7243b
+    licencia: CC BY 4.0
+    fecha_descarga: null
+    ultima_edicion: "1990–2024; último cambio 2026-03-17"
+    periodicidad: Anual
+  - id: coberturas_vacunacion
+    nombre: Cobertura del Calendario Nacional de Vacunación por jurisdicción y vacuna
+    modulo: Materno-infantil
+    fuente: Ministerio de Salud de la Nación, Dirección de Control de Enfermedades Inmunoprevenibles
+    url: https://www.argentina.gob.ar/salud/inmunoprevenibles/coberturas-de-vacunacion
+    licencia: Condiciones de reutilización del tablero por verificar
+    fecha_descarga: null
+    ultima_edicion: "2025; el tablero también informa cobertura del año en curso"
+    periodicidad: Anual y actualización intranual según tablero vigente
+  - id: vigilancia_ben
+    nombre: Eventos de vigilancia epidemiológica por semana
+    modulo: Vigilancia
+    fuente: Ministerio de Salud de la Nación, Boletín Epidemiológico Nacional / SNVS
+    url: https://www.argentina.gob.ar/salud/boletin-epidemiologico-nacional/boletines-2026
+    licencia: Publicación oficial; condiciones de reutilización de tablas por verificar
+    fecha_descarga: null
+    ultima_edicion: "Boletín 828, SE 38 de 2026; verificar el último boletín publicado al descargar"
+    periodicidad: Semanal para boletines; granularidad variable según evento
+  - id: defunciones_mensuales_deis
+    nombre: Defunciones generales mensuales
+    modulo: Vigilancia
+    fuente: DEIS, Ministerio de Salud de la Nación
+    url: https://datos.salud.gob.ar/dataset/datos-salud-gob-ar-dataset-defunciones-mensuales-ocurridas-en-la-republica-argentina/archivo/29550b47-cce1-4061-a5b6-1e39f87828c1
+    licencia: CC BY 4.0
+    fecha_descarga: null
+    ultima_edicion: "2024; último cambio 2026-03-30"
+    periodicidad: Anual; el registro tiene desagregación mensual
+  - id: poblacion_indec
+    nombre: Proyecciones de población por jurisdicción, sexo y edad
+    modulo: Mortalidad
+    fuente: INDEC
+    url: https://www.indec.gob.ar/ftp/cuadros/poblacion/proyecciones_jurisdicciones_2022_2040_base.csv
+    licencia: CC BY 4.0 (metadatos del conjunto en datos.gob.ar)
+    fecha_descarga: "2026-12-02"
+    ultima_edicion: "Base Censo 2022; proyecciones 2022–2040"
+    periodicidad: Proyecciones; actualización no especificada
+  - id: daly_oms
+    nombre: DALYs por causa, edad, sexo y país
+    modulo: Carga de enfermedad
+    fuente: OMS, Global Health Estimates 2023
+    url: https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys
+    licencia: Condiciones de reutilización por verificar en la fuente
+    fecha_descarga: null
+    ultima_edicion: "GHE 2023; estimaciones disponibles hasta 2023 según el archivo procesado"
+    periodicidad: Ediciones periódicas; frecuencia por verificar
+  - id: remediar_listados
+    nombre: Listados de medicamentos esenciales del programa
+    modulo: Remediar
+    fuente: Boletín Oficial de la República Argentina, resoluciones 3424/2021 y 1447/2026
+    url: https://www.boletinoficial.gob.ar/
+    licencia: Normativa de acceso público; condiciones de reutilización por verificar
+    fecha_descarga: "2026-12-02"
+    ultima_edicion: "2026-10-15"
+    periodicidad: Por resolución; sin periodicidad fija identificada
+  - id: remediar_exposicion_censo
+    nombre: Población con cobertura pública exclusiva por jurisdicción
+    modulo: Remediar
+    fuente: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022
+    url: https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165
+    licencia: Acceso público; licencia específica por verificar en la fuente
+    fecha_descarga: "2026-12-02"
+    ultima_edicion: "Censo 2022"
+    periodicidad: Censal
+  - id: remediar_eph
+    nombre: Indicadores de hogares y personas por cobertura de salud
+    modulo: Remediar
+    fuente: INDEC, Encuesta Permanente de Hogares
+    url: https://www.indec.gob.ar/indec/web/Institucional-Indec-BasesDeDatos
+    licencia: Acceso público; licencia específica por verificar en la fuente
+    fecha_descarga: "2026-12-02"
+    ultima_edicion: "Primer semestre de 2026"
+    periodicidad: Semestral
+  - id: remediar_entregas
+    nombre: Entregas y tratamientos del programa Remediar
+    modulo: Remediar
+    fuente: Fuentes documentales públicas recopiladas en el repositorio
+    url: null
+    licencia: Verificar condiciones de cada fuente documental
+    fecha_descarga: null
+    ultima_edicion: "2022–2026, según serie o documento"
+    periodicidad: No determinada; series incompletas
+  - id: remediar_presupuesto
+    nombre: Crédito vigente y devengado de Cobertura Universal de Salud – Medicamentos
+    modulo: Remediar y gasto
+    fuente: Oficina Nacional de Presupuesto, Ministerio de Economía
+    url: https://www.mecon.gob.ar/onp/documentos/fisica_presupuesto/2019/4totrim19.pdf
+    licencia: Publicación oficial; condiciones de reutilización por verificar
+    fecha_descarga: null
+    ultima_edicion: "Ejecución al cuarto trimestre de 2019; incluye 2018–2019"
+    periodicidad: Anual
+  - id: ipc_indec
+    nombre: IPC nacional, nivel general, base diciembre de 2016
+    modulo: Remediar y gasto
+    fuente: INDEC
+    url: https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv
+    licencia: Datos públicos; licencia específica del recurso por verificar
+    fecha_descarga: null
+    ultima_edicion: "Serie mensual desde diciembre de 2016; consultada el 03/12/2026"
+    periodicidad: Mensual
+  - id: compras_remediar
+    nombre: Contrataciones y compras de medicamentos del programa Remediar
+    modulo: Remediar y gasto
+    fuente: COMPR.AR y Ministerio de Salud de la Nación
+    url: https://comprar.gob.ar/
+    licencia: Depende de cada conjunto/recurso; por verificar
+    fecha_descarga: null
+    ultima_edicion: "Consulta de portales: 03/12/2026; sin archivo validado"
+    periodicidad: Por contratación
+  - id: refes
+    nombre: Establecimientos de salud y camas
+    modulo: Servicios y determinantes
+    fuente: REFES / SISA, Ministerio de Salud de la Nación
+    url: https://sisa.msal.gov.ar/
+    licencia: Acceso de consulta; descarga y licencia del conjunto por verificar
+    fecha_descarga: null
+    ultima_edicion: "Consulta institucional: 03/12/2026; sin extracción descargada"
+    periodicidad: Registro dinámico; corte no identificado
+  - id: refeps
+    nombre: Profesionales de salud matriculados y especialidades
+    modulo: Servicios y determinantes
+    fuente: REFEPS, Ministerio de Salud de la Nación
+    url: https://www.argentina.gob.ar/salud/garantia-de-calidad-de-la-atencion-medica/registros-federales-de-referencia-de
+    licencia: Acceso de consulta; descarga y licencia del conjunto por verificar
+    fecha_descarga: null
+    ultima_edicion: "Consulta institucional: 03/12/2026; sin extracción descargada"
+    periodicidad: Registro dinámico; corte no identificado
+  - id: egresos_deis
+    nombre: Egresos hospitalarios por causa, edad y jurisdicción
+    modulo: Servicios y determinantes
+    fuente: DEIS, Ministerio de Salud de la Nación
+    url: https://www.argentina.gob.ar/salud/deis
+    licencia: Por verificar para cada recurso
+    fecha_descarga: null
+    ultima_edicion: "Serie estructurada y período comparables pendientes de verificación"
+    periodicidad: Por verificar
+  - id: censo_determinantes
+    nombre: NBI, vivienda, servicios básicos y educación por jurisdicción
+    modulo: Servicios y determinantes
+    fuente: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022
+    url: https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165
+    licencia: Por verificar para cada tabla y recurso
+    fecha_descarga: null
+    ultima_edicion: "Censo 2022; tablas requeridas por compilar y validar"
+    periodicidad: Censal
+  - id: cancer_incidencia_iarc
+    nombre: Incidencia de cáncer estimada por localización tumoral
+    modulo: Carga de enfermedad
+    fuente: INC / SIVER-Ca en base a IARC, Global Cancer Observatory
+    url: https://www.argentina.gob.ar/salud/instituto-nacional-del-cancer/estadisticas/incidencia
+    licencia: Página oficial; licencia de las estimaciones y archivos por verificar
+    fecha_descarga: null
+    ultima_edicion: "Estimaciones nacionales IARC 2024; página consultada el 03/12/2026"
+    periodicidad: Por edición de Globocan

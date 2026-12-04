@@ -1,0 +1,16 @@
+---
+title: "Compras de medicamentos"
+description: "Fuentes públicas y alcance comprobable de las contrataciones asociadas a Remediar."
+---
+
+## Estado de la información
+
+El sitio oficial de [Remediar](https://www.argentina.gob.ar/salud/remediar) cuenta con una sección de información pública y compras. La [plataforma COMPR.AR](https://comprar.gob.ar/) permite consultar procesos de contratación pública. Sin embargo, no se encontró una descarga estructurada validada que identifique de manera completa las contrataciones del programa, con campos consistentes para expediente, medicamento, proveedor, monto adjudicado, fechas y estado contractual.
+
+Por ese motivo, esta página no presenta montos ni rankings de proveedores. Las noticias o montos anunciados para una licitación no se tratan como gasto devengado: representan etapas distintas del ciclo de contratación y ejecución presupuestaria.
+
+## Datos necesarios para el análisis
+
+Para incorporar compras se debe obtener y archivar el recurso oficial, confirmar su esquema real y documentar al menos: organismo contratante, procedimiento, objeto, renglón, producto, adjudicatario, monto, moneda, fecha y estado. La identificación de compras Remediar debe verificarse con expediente y unidad ejecutora, no solo mediante coincidencias de texto. Cuando la descarga y las columnas sean reproducibles, se podrá resumir por año y producto y vincular descriptivamente con la ejecución presupuestaria.
+
+**Última revisión de fuentes:** 3 de diciembre de 2026. La validación del acceso estructurado y de las licencias queda registrada en [pendientes](../docs/pendientes.html#etapa-5).

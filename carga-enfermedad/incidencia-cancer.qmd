@@ -1,0 +1,22 @@
+---
+title: "Incidencia de cáncer"
+description: "Estimaciones de incidencia publicadas por el Instituto Nacional del Cáncer e IARC."
+---
+
+## Estimaciones nacionales disponibles
+
+El [Instituto Nacional del Cáncer (INC)](https://www.argentina.gob.ar/salud/instituto-nacional-del-cancer/estadisticas/incidencia) publica estimaciones nacionales elaboradas por el Observatorio Global del Cáncer de IARC a partir de registros poblacionales. La edición consultada informa para **Argentina, 2024**, 139.470 casos nuevos incluyendo cáncer de piel no melanoma. Excluyendo ese sitio, informa 133.448 casos y una tasa estandarizada por edad de 207,5 por 100.000 habitantes.
+
+Estos valores nacionales describen estimaciones Globocan/IARC; no son conteos observados de un registro nacional exhaustivo ni equivalen a la mortalidad por cáncer publicada en el [comparador existente](../cancer.qmd).
+
+| Indicador | Valor | Año y edición | Fuente |
+|---|---:|---|---|
+| Casos nuevos, ambos sexos, incluye piel no melanoma | 139.470 | 2024; página INC consultada el 03/12/2026 | [INC, Incidencia](https://www.argentina.gob.ar/salud/instituto-nacional-del-cancer/estadisticas/incidencia) |
+| Casos nuevos, excluye piel no melanoma | 133.448 | 2024; página INC consultada el 03/12/2026 | [INC, Incidencia](https://www.argentina.gob.ar/salud/instituto-nacional-del-cancer/estadisticas/incidencia) |
+| Tasa estandarizada por edad, excluye piel no melanoma | 207,5 por 100.000 | 2024; estándar mundial IARC | [INC, Incidencia](https://www.argentina.gob.ar/salud/instituto-nacional-del-cancer/estadisticas/incidencia) |
+
+## Límite provincial
+
+El INC explica que la incidencia territorial depende de registros de cáncer de base poblacional jurisdiccionales y de estimaciones del Observatorio Global del Cáncer. No se encontró en la página consultada una tabla descargable y homogénea de casos y tasas por provincia que pudiera incorporarse y reproducirse junto con la edición. Por eso no se construye un mapa provincial ni se desagregan los valores nacionales.
+
+**Método:** se informa la cifra nacional tal como la publica INC/IARC, sin recalcularla. Para sumar provincias habrá que descargar una edición verificable, registrar la población estándar y el período de cada registro, e identificar las jurisdicciones con cobertura suficiente. **Edición:** estimaciones 2024, INC/IARC. **Última revisión de la fuente:** 3 de diciembre de 2026. Ver [pendientes](../docs/pendientes.html#etapa-6).

@@ -5,11 +5,20 @@ project:
     - data/manual/remediar_botiquines_jurisdiccion_2022.csv
     - data/manual/remediar_caida_tratamientos_2024_2025.csv
     - data/processed/daly_argentina_oms.csv
+    - data/processed/calidad_mortalidad_provincia.csv
+    - data/processed/calidad_mortalidad_nacional.csv
+    - data/processed/mortalidad_causas_seleccionadas.csv
+    - data/processed/mortalidad_causas_externas.csv
     - assets/CV-Jeronimo-Pennini.pdf
   render:
     - "*.qmd"
     - "mortalidad/*.qmd"
+    - "materno-infantil/*.qmd"
+    - "vigilancia/*.qmd"
+    - "servicios-determinantes/*.qmd"
+    - "carga-enfermedad/*.qmd"
     - "remediar/*.qmd"
+    - "docs/*.qmd"
 
 lang: es
 
@@ -41,7 +50,31 @@ website:
             href: mortalidad/tablas.qmd
           - text: "Metodología y validación"
             href: mortalidad/metodologia.qmd
-      - text: "Carga de Enfermedad"
+          - text: "Calidad de los datos"
+            href: mortalidad/calidad.qmd
+          - text: "Causas específicas"
+            href: mortalidad/causas-especificas.qmd
+          - text: "AVPP y mortalidad prematura"
+            href: mortalidad/avpp.qmd
+          - text: "Causas externas"
+            href: mortalidad/causas-externas.qmd
+          - text: "Mortalidad evitable"
+            href: mortalidad/evitable.qmd
+      - text: "Materno-infantil"
+        menu:
+          - text: "Natalidad"
+            href: materno-infantil/natalidad.qmd
+          - text: "Mortalidad infantil y materna"
+            href: materno-infantil/mortalidad-infantil.qmd
+          - text: "Vacunación"
+            href: materno-infantil/vacunacion.qmd
+      - text: "Vigilancia"
+        menu:
+          - text: "Eventos notificables"
+            href: vigilancia/notificables.qmd
+          - text: "Exceso de mortalidad"
+            href: vigilancia/exceso-mortalidad.qmd
+      - text: "Carga de enfermedad"
         menu:
           - text: "Resumen"
             href: carga-enfermedad.qmd
@@ -49,7 +82,17 @@ website:
             href: daly.qmd
           - text: "Comparador de cáncer"
             href: cancer.qmd
-      - text: "Remediar"
+          - text: "Incidencia de cáncer"
+            href: carga-enfermedad/incidencia-cancer.qmd
+      - text: "Servicios y determinantes"
+        menu:
+          - text: "Recursos y personal de salud"
+            href: servicios-determinantes/recursos.qmd
+          - text: "Egresos hospitalarios"
+            href: servicios-determinantes/egresos.qmd
+          - text: "Determinantes sociales y ambientales"
+            href: servicios-determinantes/determinantes.qmd
+      - text: "Remediar y gasto"
         menu:
           - text: "Resumen del monitor"
             href: remediar/index.qmd
@@ -61,8 +104,14 @@ website:
             href: remediar/exposicion.qmd
           - text: "Evolución y distribución territorial"
             href: remediar/distribucion.qmd
-      - text: "Acerca de"
-        href: acerca.qmd
+          - text: "Presupuesto y ejecución"
+            href: remediar/presupuesto.qmd
+          - text: "Entregas y presupuesto"
+            href: remediar/entregas-vs-presupuesto.qmd
+          - text: "Compras de medicamentos"
+            href: remediar/compras.qmd
+      - text: "Fuentes"
+        href: fuentes.qmd
   page-footer:
     left: |
       Página desarrollada por Jerónimo Pennini (Epidemiólogo).<br>

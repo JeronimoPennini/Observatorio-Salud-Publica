@@ -1,0 +1,55 @@
+---
+title: "Calidad y datos faltantes"
+description: "Causas mal definidas y exclusiones en las estadísticas de mortalidad."
+toc: false
+---
+
+```{r setup-calidad}
+library(data.table)
+library(knitr)
+source("../R/site_helpers.R")
+source("../R/08_calidad_mortalidad.R")
+provincia <- fread(ruta_proyecto("data/processed/calidad_mortalidad_provincia.csv"))
+nacional <- fread(ruta_proyecto("data/processed/calidad_mortalidad_nacional.csv"))
+```
+
+## Causas mal definidas por jurisdicción y año
+
+Se muestra el porcentaje de defunciones codificadas como R00–R99 sobre las defunciones válidas incluidas en el cálculo de tasas en cada jurisdicción y año. La base procesada excluye antes los registros sin jurisdicción reconocida, edad especificada o sexo clasificable; por eso este porcentaje describe la calidad de causa entre registros utilizables y no la totalidad de las omisiones.
+
+```{r tabla-calidad-provincia}
+knitr::kable(provincia[order(anio, nombre_prov),
+                        .(Año = anio, Jurisdicción = nombre_prov,
+                          `Defunciones válidas` = defunciones_validas,
+                          `Causas R00-R99` = defunciones_r00_r99,
+                          `% R00-R99` = round(pct_r00_r99, 2))])
+```
+
+[Descargar CSV provincial por año](../data/processed/calidad_mortalidad_provincia.csv)
+
+## Datos sin edad, sexo o jurisdicción
+
+El archivo procesado de exclusiones permite cuantificar estos faltantes por año a nivel nacional. Los faltantes de edad y sexo son marginales y pueden coincidir con registros sin jurisdicción; las columnas `excl_*` corresponden a la secuencia aplicada para calcular tasas y no se deben sumar como categorías independientes.
+
+```{r tabla-calidad-nacional}
+knitr::kable(nacional[, .(Año = anio, `Defunciones observadas` = total_observado,
+                          `Jurisdicción desconocida, secuencial` = excl_prov_desconocida,
+                          `Edad sin especificar, marginal` = marg_edad_sin_esp,
+                          `Sexo indeterminado, marginal` = marg_sexo_indet_desc,
+                          `Exclusión secuencial total` = total_observado - defunciones_validas,
+                          `Exclusión secuencial (%)` = round(pct_excluidas, 3))])
+```
+
+[Descargar CSV nacional por año](../data/processed/calidad_mortalidad_nacional.csv)
+
+En 2024 se excluyó el **0,733 %** de las defunciones observadas por falta de jurisdicción válida, edad especificada o sexo clasificable; redondeado a dos decimales, coincide con el **0,73 %** informado en la portada. La proporción de R00–R99 usa otra base de cálculo y no forma parte de ese porcentaje.
+
+La distribución desigual de causas mal definidas y datos faltantes puede afectar las comparaciones entre jurisdicciones. Un valor menor no garantiza por sí mismo una mejor clasificación en todos los aspectos.
+
+::: {.callout-warning}
+**Límite de desagregación:** los CSV crudos de defunciones no están disponibles en este entorno y la conexión al portal oficial no pudo resolverse durante esta actualización. Por ese motivo, los porcentajes de edad, sexo y jurisdicción se informan a nivel nacional por año; su desagregación provincial no está calculada. El dato R00–R99 sí se calcula por provincia y año a partir del archivo procesado vigente. Esta página no imputa ni replica faltantes entre provincias.
+:::
+
+::: {.obs-source-note}
+Fuente: [DEIS, defunciones ocurridas y registradas](https://datos.salud.gob.ar/dataset/defunciones-ocurridas-y-registradas-en-la-republica-argentina-en-el-ano). Edición usada: 2010–2024. Datos procesados del repositorio; descarga consignada: 02/12/2026. Procesamiento: `R/01_descarga.R`, `R/02_limpieza.R`, `R/03_tasas.R` y `R/08_calidad_mortalidad.R`.
+:::

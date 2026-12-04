@@ -1,0 +1,21 @@
+cod_prov,cod_causa,anio,sexo,fuente_pob,defunciones,poblacion,tasa_bruta,tasa_ajustada,ic_inf,ic_sup,grupo_padre,grupo_causa,rango_cie10,orden,nombre_prov,nombre_corto,region
+00,influenza_neumonia,2024,Ambos sexos,INDEC base Censo 2022,40452,46301743,87.37,57.03,56.47,57.61,respiratorias,Influenza y neumonía,J09–J18,26,Total del país,Total País,Nacional
+00,isquemicas,2024,Ambos sexos,INDEC base Censo 2022,22687,46301743,49,34.35,33.9,34.81,circulatorias,Enfermedades isquémicas del corazón,I20–I25,11,Total del país,Total País,Nacional
+00,cerebrovasculares,2024,Ambos sexos,INDEC base Censo 2022,17697,46301743,38.22,26.79,26.39,27.2,circulatorias,Enfermedades cerebrovasculares,I60–I69,12,Total del país,Total País,Nacional
+00,pulmon,2024,Ambos sexos,INDEC base Censo 2022,8369,46301743,18.07,13.61,13.32,13.91,tumores_malignos,"Tumores malignos de tráquea, bronquios y pulmón",C33–C34,14,Total del país,Total País,Nacional
+00,colorrectal,2024,Ambos sexos,INDEC base Censo 2022,7565,46301743,16.34,12.25,11.97,12.53,tumores_malignos,"Tumores malignos de colon, recto y ano",C18–C21,15,Total del país,Total País,Nacional
+00,hipertensivas,2024,Ambos sexos,INDEC base Censo 2022,7377,46301743,15.93,10.23,9.99,10.47,circulatorias,Enfermedades hipertensivas,I10–I15,13,Total del país,Total País,Nacional
+00,mama,2024,Ambos sexos,INDEC base Censo 2022,5912,46301743,12.77,9.86,9.61,10.12,tumores_malignos,Tumor maligno de mama,C50,16,Total del país,Total País,Nacional
+00,diabetes_no_especificada,2024,Ambos sexos,INDEC base Censo 2022,5982,46301743,12.92,9.42,9.18,9.67,diabetes,Diabetes mellitus no especificada,E14,36,Total del país,Total País,Nacional
+00,epoc,2024,Ambos sexos,INDEC base Censo 2022,5898,46301743,12.74,8.76,8.53,8.99,respiratorias,Enfermedad pulmonar obstructiva crónica,J40–J44,27,Total del país,Total País,Nacional
+00,suicidios,2024,Ambos sexos,INDEC base Censo 2022,3585,46301743,7.74,7.39,7.15,7.64,externas,Lesiones autoinfligidas intencionalmente,X60–X84,32,Total del país,Total País,Nacional
+00,pancreas,2024,Ambos sexos,INDEC base Censo 2022,4365,46301743,9.43,6.99,6.78,7.21,tumores_malignos,Tumor maligno de páncreas,C25,20,Total del país,Total País,Nacional
+00,transporte,2024,Ambos sexos,INDEC base Censo 2022,3137,46301743,6.78,6.45,6.22,6.68,externas,Accidentes de transporte,V01–V99,31,Total del país,Total País,Nacional
+00,prostata,2024,Ambos sexos,INDEC base Censo 2022,3483,46301743,7.52,4.98,4.82,5.16,tumores_malignos,Tumor maligno de próstata,C61,17,Total del país,Total País,Nacional
+00,estomago,2024,Ambos sexos,INDEC base Censo 2022,2712,46301743,5.86,4.47,4.3,4.64,tumores_malignos,Tumor maligno de estómago,C16,18,Total del país,Total País,Nacional
+00,diabetes_tipo2,2024,Ambos sexos,INDEC base Censo 2022,2303,46301743,4.97,3.57,3.42,3.72,diabetes,Diabetes mellitus tipo 2,E11,35,Total del país,Total País,Nacional
+00,rinon,2024,Ambos sexos,INDEC base Censo 2022,2068,46301743,4.47,3.4,3.25,3.55,tumores_malignos,Tumores malignos de riñón y uréter,C64–C66,22,Total del país,Total País,Nacional
+00,higado,2024,Ambos sexos,INDEC base Censo 2022,1955,46301743,4.22,3.19,3.05,3.34,tumores_malignos,Tumor maligno de hígado y vías biliares intrahepáticas,C22,19,Total del país,Total País,Nacional
+00,leucemias,2024,Ambos sexos,INDEC base Censo 2022,1704,46301743,3.68,3.03,2.88,3.18,tumores_malignos,Leucemias,C91–C95,25,Total del país,Total País,Nacional
+00,cuello_uterino,2024,Ambos sexos,INDEC base Censo 2022,1555,46301743,3.36,3,2.85,3.15,tumores_malignos,Tumor maligno de cuello uterino,C53,21,Total del país,Total País,Nacional
+00,sistema_nervioso,2024,Ambos sexos,INDEC base Censo 2022,1376,46301743,2.97,2.49,2.36,2.63,tumores_malignos,"Tumores malignos de meninges, encéfalo y sistema nervioso central",C70–C72,24,Total del país,Total País,Nacional
