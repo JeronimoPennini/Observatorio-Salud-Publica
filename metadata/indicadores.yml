@@ -188,3 +188,30 @@ indicadores:
     fecha_descarga: null
     ultima_edicion: "Estimaciones nacionales IARC 2024; página consultada el 03/12/2026"
     periodicidad: Por edición de Globocan
+  - id: conetec_ets_informes
+    nombre: Informes de Evaluación de Tecnologías Sanitarias (CONETEC)
+    modulo: Medicamentos y ETS
+    fuente: CONETEC, Ministerio de Salud de la Nación
+    url: https://www.argentina.gob.ar/salud/publicaciones-ets
+    licencia: Portal oficial del Ministerio de Salud de la Nación
+    fecha_descarga: "2026-12-18"
+    ultima_edicion: "115 informes (2019–2026), hoja oficial Informes descargada el 18/12/2026"
+    periodicidad: Continua según publicación de informes
+  - id: determinantes_eph_aglomerados
+    nombre: Indicadores de condiciones de vida y determinantes sociales en 31 aglomerados urbanos
+    modulo: Determinantes sociales y ambientales
+    fuente: INDEC, Encuesta Permanente de Hogares (EPH)
+    url: https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58
+    licencia: Datos estadísticos públicos del INDEC (Argentina.gob.ar)
+    fecha_descarga: "2026-12-18"
+    ultima_edicion: "2° semestre 2016 a 1° semestre 2026 (20 semestres, Total 31 aglomerados urbanos)"
+    periodicidad: Semestral
+  - id: boletines_epidemiologicos_nacionales
+    nombre: Boletines Epidemiológicos Nacionales (BEN)
+    modulo: Epidemiología y situación sanitaria
+    fuente: Dirección de Epidemiología, Ministerio de Salud de la Nación
+    url: https://www.argentina.gob.ar/salud/boletin-epidemiologico-nacional
+    licencia: Portal oficial del Ministerio de Salud de la Nación
+    fecha_descarga: "2026-12-18"
+    ultima_edicion: "Descarga y extracción determinística automatizada por edición semanal"
+    periodicidad: Semanal

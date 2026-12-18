@@ -1,0 +1,77 @@
+---
+title: "Medicamentos y tecnologías sanitarias"
+subtitle: "Monitor de acceso a medicamentos esenciales (Programa Remediar), presupuesto público y evaluaciones de tecnologías sanitarias (CONETEC)"
+---
+
+```{r}
+library(data.table)
+library(htmltools)
+
+source("../R/site_helpers.R")
+
+l21 <- fread(ruta_proyecto("data/manual/listado_2021.csv"))
+l26 <- fread(ruta_proyecto("data/manual/listado_2026.csv"))
+ets <- readRDS(ruta_proyecto("data/processed/ets_argentina.rds"))
+pres <- readRDS(ruta_proyecto("data/processed/remediar_presupuesto_cus_medicamentos.rds"))
+caida <- fread(ruta_proyecto("data/manual/remediar_caida_tratamientos_2024_2025.csv"))
+
+ult_pres <- pres[order(-anio)][1]
+```
+
+::: {.obs-breadcrumb}
+[Inicio](../index.html) / Medicamentos y tecnologías sanitarias
+:::
+
+Esta dimensión integra el monitoreo empírico sobre **acceso a medicamentos esenciales en atención primaria de la salud (Programa Remediar)**, la **ejecución presupuestaria nacional verificada** y el **repositorio oficial de Evaluaciones de Tecnologías Sanitarias (CONETEC)** de la Argentina.
+
+## Indicadores clave del módulo
+
+```{r}
+browsable(
+  div(
+    class = "kpi-grid",
+    div(
+      class = "kpi-card",
+      div(class = "kpi-label", "Vademécum Res. 3424/2021 vs 1447/2026"),
+      div(class = "kpi-value", paste0(nrow(l21), " → ", nrow(l26))),
+      div(class = "kpi-note", "Presentaciones comparadas en Boletín Oficial (APS)")
+    ),
+    div(
+      class = "kpi-card kpi-card--teal",
+      div(class = "kpi-label", "Informes oficiales de ETS (CONETEC)"),
+      div(class = "kpi-value", fmt_entero(nrow(ets))),
+      div(class = "kpi-note", paste0("Evaluaciones publicadas (", min(ets$anio, na.rm = TRUE), "–", max(ets$anio, na.rm = TRUE), ")"))
+    ),
+    div(
+      class = "kpi-card kpi-card--amber",
+      div(class = "kpi-label", "Presupuesto CUS Medicamentos (ONP)"),
+      div(class = "kpi-value", paste0("$", fmt_entero(round(ult_pres$devengado_millones)), " M")),
+      div(class = "kpi-note", paste0("Devengado ", ult_pres$anio, " (ejecución ", fmt_num(ult_pres$ejecucion_credito_pct, 1), "%)"))
+    ),
+    div(
+      class = "kpi-card kpi-card--coral",
+      div(class = "kpi-label", "Series documentadas de entregas"),
+      div(class = "kpi-value", fmt_entero(nrow(caida))),
+      div(class = "kpi-note", "Registros de contraste institucional 2024–2025")
+    )
+  )
+)
+```
+
+## Submódulos y tableros
+
+| Submódulo | Descripción | Alcance y limitaciones | Acceso |
+|---|---|---|---|
+| **Evaluaciones de Tecnologías Sanitarias (CONETEC)** | Catálogo oficial completo (`115` informes) por problema de salud, tecnología, tipo y fecha | Fuente: hoja pública oficial CONETEC (sin inventar recomendaciones no extraídas) | [Abrir repositorio ETS](ets.html) |
+| **Remediar: Presentación y contexto** | Marco normativo (Res. 3424/2021, 1445/2026 y 1447/2026) | Enfoque de exposición poblacional, no causal sobre resultados clínicos | [Ver contexto](../remediar/index.html) |
+| **Remediar: Listado 2021 vs 2026** | Comparación de principios activos, grupos ATC y problemas de salud | Reglas determinísticas y asignación ATC validada | [Ver listado](../remediar/listado.html) |
+| **Remediar: Población expuesta** | Población con cobertura pública exclusiva y mujeres 15–49 por provincia + ENFR | Censo 2022 + ENFR 2018 (sin estimar celdas omitidas) | [Ver exposición](../remediar/exposicion.html) |
+| **Remediar: Distribución y análisis** | Evolución territorial de botiquines, entregas y contraste institucional | Incluye análisis de distribución 2022 y serie 2024–2025 | [Distribución](../remediar/distribucion.html) · [Análisis](../remediar/analisis.html) |
+| **Presupuesto y compras públicas** | Ejecución presupuestaria ONP (2018–2019) y monitoreo COMPR.AR | Pendiente serie presupuestaria 2020–2026 | [Presupuesto](../remediar/presupuesto.html) · [Compras](../remediar/compras.html) |
+
+```{r}
+nota_fuente(
+  "Ministerio de Salud de la Nación (Boletín Oficial, CONETEC), INDEC (Censo 2022, EPH, ENFR 2018) y ONP.",
+  "data/processed/ets_argentina.rds"
+)
+```

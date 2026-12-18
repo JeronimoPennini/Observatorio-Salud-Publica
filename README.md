@@ -6,24 +6,16 @@ Sitio web estático y flujo de análisis reproducible en **R + Quarto** sobre la
 
 ![Mapa provincial interactivo del Observatorio de Salud Pública – Argentina](assets/captura_sitio.png)
 
-## Qué incluye actualmente
+## Qué incluye el Observatorio (8 dimensiones)
 
-- **Carga de enfermedad (`carga-enfermedad.qmd`):** mapa de rectángulos de DALYs nacionales de la OMS, comparador jurisdiccional de mortalidad por cáncer y página de incidencia nacional.
-
-- **Portada (`index.qmd`):** tarjetas de indicadores clave del último año disponible (`2024`), tendencia nacional 2010–2024, módulos del Observatorio y tabla estática con resumen de causas CIE-10.
-- **Mapa provincial (`mortalidad/mapa.qmd`):** mapa coroplético `leaflet` de las 24 jurisdicciones con selectores de grupo de causas CIE-10, sexo y año (`2010–2024`), leyenda dinámica e intervalos de confianza del 95% (Gamma, Fay & Feuer, 1997).
-- **Tendencias (`mortalidad/tendencias.qmd`):** series temporales interactivas `plotly` comparando las 24 jurisdicciones frente al **Total País**, con aislamiento desde la leyenda y señalización del empalme de bases censales `2010–2021` / `2022–2024`.
-- **Tablas y descarga (`mortalidad/tablas.qmd`):** tabla `reactable` + `crosstalk` con las `11.250` combinaciones año × jurisdicción × sexo × causa, filtros combinables, búsqueda global y descarga CSV.
-- **Metodología y validación (`mortalidad/metodologia.qmd`):** definición exhaustiva de causas CIE-10, estandarización directa OMS 2000–2025 (Ahmad et al., 2001) en 5 tramos etarios, empalme censal Censo 2010/2022, registro anual de exclusiones y validación nacional contra la serie histórica DEIS (`diferencia = 0` entre 2005 y 2024).
-- **Monitor Remediar (`remediar/`):** comparación de listados 2021/2026, exposición provincial, serie nacional de tratamientos 2022–2025, reducción provincial 2024–2025 y línea de base jurisdiccional 2022 con tasas según población sin obra social/prepaga.
-- **Calidad y módulos nuevos:** calidad de mortalidad, causas específicas disponibles, mortalidad externa, y páginas con el estado de natalidad, salud materno-infantil, vacunación y vigilancia.
-- **Materno-infantil y Vigilancia:** natalidad, mortalidad infantil y materna, vacunación, eventos notificables y exceso de mortalidad; cada página limita sus resultados a la granularidad verificada de la fuente.
-- **Remediar y gasto:** exposición provincial y entregas disponibles; ejemplo de variación real del devengado 2018–2019 para el antecedente presupuestario Cobertura Universal de Salud – Medicamentos; estado de compras públicas.
-- **Servicios y determinantes:** módulos para REFES/REFEPS, egresos hospitalarios y determinantes censales, con el estado de sus datos y métodos requeridos.
-- **Incidencia de cáncer:** estimaciones nacionales IARC/INC edición 2024; no hay una tabla provincial homogénea incorporada.
-- **Fuentes (`fuentes.qmd` y `metadata/indicadores.yml`):** inventario automático de indicadores, fuentes, licencias, ediciones y fechas registradas.
-- **Acerca del Observatorio (`acerca.qmd`):** presentación, correo, botones personales y herramientas; accesible también desde el pie de página.
-- **Fuentes (`fuentes.qmd` y `metadata/indicadores.yml`):** inventario automático de indicadores, fuentes, licencias, ediciones y fechas registradas.
+- **Inicio (`index.qmd`):** síntesis ejecutiva del estado sanitario argentino, indicadores clave, desigualdades territoriales, novedades de fuentes y acceso visual a todos los módulos.
+- **Estadísticas vitales y demografía (`estadisticas-vitales/index.qmd`, `mortalidad/*.qmd`, `materno-infantil/*.qmd`):** mapa provincial `leaflet`, tendencias históricas `plotly` (2010–2024), subgrupos CIE-10, causas externas, calidad de registro, tablas `reactable` descargables y estructura etaria poblacional.
+- **Epidemiología y situación sanitaria (`epidemiologia/index.qmd`, `epidemiologia/boletines.qmd`, `daly.qmd`, `cancer.qmd`, `vigilancia/*.qmd`):** sistema automatizado sin IA para Boletines Epidemiológicos Nacionales (BEN), carga de enfermedad OMS (DALYs), mortalidad e incidencia estimada de cáncer, perfil provincial ENFR 2018 y eventos notificables.
+- **Sistema de salud y servicios sanitarios (`sistema-salud/index.qmd`, `sistema-salud/cobertura.qmd`, `servicios-determinantes/*.qmd`):** segmentación de cobertura sanitaria según Censo 2022 y EPH (31 aglomerados), establecimientos/recursos humanos (REFES/REFEPS) y egresos hospitalarios.
+- **Medicamentos y tecnologías sanitarias (`medicamentos/index.qmd`, `medicamentos/ets.qmd`, `remediar/*.qmd`):** monitor del Programa Remediar (2021 vs 2026), población expuesta, distribución territorial, presupuesto ONP y repositorio oficial completo de Evaluaciones de Tecnologías Sanitarias de **CONETEC** (`R/13_remediar_ets_conetec.R`).
+- **Determinantes sociales y ambientales (`determinantes/index.qmd`, `servicios-determinantes/determinantes.qmd`):** serie semestral INDEC EPH 2016–2026 de vivienda, hacinamiento, agua de red, cloacas, gas, cercanía a basurales, zonas inundables y clima educativo (`R/14_determinantes_eph.R`).
+- **Biblioteca de evidencia (`biblioteca/index.qmd`):** catálogo transversal de documentos oficiales, normativa, evaluaciones CONETEC, boletines BEN y referencias científicas (`data/manual/biblioteca_evidencia.csv`).
+- **Fuentes y metodología (`metodologia/index.qmd`, `mortalidad/metodologia.qmd`, `fuentes.qmd`, `docs/pendientes.qmd`, `docs/arquitectura_ben.md`):** numeradores, denominadores, fórmulas, estándares OMS, validaciones, brechas documentadas y documentación completa del sistema BEN.
 
 Las limitaciones y fuentes por validar están detalladas en [`docs/pendientes.md`](docs/pendientes.md). Las páginas señalan cuándo una fuente fue localizada, pero sus datos no están descargados y verificados.
 
@@ -93,6 +85,20 @@ Para actualizar localmente:
 Rscript R/10_actualizar.R
 quarto render
 ```
+
+### Sistema determinístico de Boletines Epidemiológicos Nacionales (Python sin IA)
+
+El workflow diario [`.github/workflows/update_ben.yml`](.github/workflows/update_ben.yml) ejecuta `python -m python.run_ben_pipeline` utilizando exclusivamente `PyMuPDF`, `pdfplumber`, `Tesseract OCR`, expresiones regulares, diccionarios epidemiológicos controlados y reglas determinísticas (sin modelos de IA ni APIs de LLM). Los PDFs archivados y las bases JSON normalizadas (`index.json`, `events.json`, `indicators.json`, `extracted/`) se versionan en `data/boletines/` y se integran en `epidemiologia/boletines.qmd`.
+
+Para ejecutar manualmente el procesamiento y sus pruebas unitarias:
+
+```bash
+python -m pip install -r requirements.txt
+python -m python.run_ben_pipeline --years 2026 --max-per-year 5
+pytest -v
+```
+
+Ver el detalle completo del esquema JSON, reglas de calidad y limitaciones en [`docs/arquitectura_ben.md`](docs/arquitectura_ben.md).
 
 Si una descarga falla, los archivos crudos se descargan primero a temporales; el archivo anterior se conserva hasta completar la descarga. El flujo no procesa ni publica datos nuevos si falla una descarga o una validación. Renderiza el sitio con las tablas procesadas anteriores, publica un aviso con la fecha de la última actualización exitosa y termina la ejecución de Actions con error.
 

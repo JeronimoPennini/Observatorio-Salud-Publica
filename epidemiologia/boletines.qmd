@@ -1,0 +1,296 @@
+---
+title: "Boletines Epidemiológicos Nacionales (BEN)"
+subtitle: "Detección, archivo y extracción determinística (sin IA) de los boletines semanales de la Dirección de Epidemiología (MSAL)"
+---
+
+```{r}
+library(jsonlite)
+library(data.table)
+library(reactable)
+library(htmltools)
+
+source("../R/site_helpers.R")
+
+idx_path <- ruta_proyecto("data/boletines/index.json")
+ev_path <- ruta_proyecto("data/boletines/events.json")
+ind_path <- ruta_proyecto("data/boletines/indicators.json")
+res_path <- ruta_proyecto("data/boletines/processed/resumen_boletines.json")
+
+idx_json <- fromJSON(idx_path, simplifyVector = TRUE)
+ev_json <- fromJSON(ev_path, simplifyVector = TRUE)
+ind_json <- fromJSON(ind_path, simplifyVector = TRUE)
+res_json <- fromJSON(res_path, simplifyDataFrame = FALSE)
+
+boletines_df <- as.data.table(idx_json$boletines)
+eventos_df <- as.data.table(ev_json$eventos)
+indicadores_df <- as.data.table(ind_json$indicadores)
+
+n_bol <- nrow(boletines_df)
+n_ev_uniq <- length(unique(eventos_df$enfermedad))
+n_ind <- nrow(indicadores_df)
+n_auto <- sum(indicadores_df$estado_validacion == "extraido_automaticamente", na.rm = TRUE)
+n_rev <- sum(indicadores_df$estado_validacion == "requiere_revision_manual", na.rm = TRUE)
+ult_bol <- boletines_df[1]
+fecha_act_ben <- idx_json$actualizado_en
+```
+
+::: {.obs-breadcrumb}
+[Inicio](../index.html) / [Epidemiología](index.html) / Boletines Epidemiológicos Nacionales (BEN)
+:::
+
+::: {.callout-important}
+### Advertencia metodológica y estado de validación
+Los datos aquí expuestos provienen del procesamiento **exclusivamente determinístico (sin inteligencia artificial)** de los PDFs oficiales publicados en [argentina.gob.ar/salud/boletin-epidemiologico-nacional](https://www.argentina.gob.ar/salud/boletin-epidemiologico-nacional).
+
+- Todo indicador se diferencia según su estado: **`extraido_automaticamente`**, **`requiere_revision_manual`**, **`revisado`**, **`validado`** o **`error_extraccion`**. Ningún registro automático se publica como validado sin revisión humana.
+- **No comparar valores entre ediciones como serie temporal homogénea** sin verificar previamente que compartan período de corte (`periodo_referencia`), definición de caso (sospechoso, notificado o confirmado) y estrategia de vigilancia en el SNVS 2.0.
+:::
+
+## Indicadores de cobertura del sistema BEN
+
+```{r}
+browsable(
+  div(
+    class = "kpi-grid",
+    div(
+      class = "kpi-card",
+      div(class = "kpi-label", "Boletines procesados"),
+      div(class = "kpi-value", fmt_entero(n_bol)),
+      div(class = "kpi-note", paste0("Última edición: BEN ", ult_bol$numero_ben, " (SE ", ult_bol$semana_epidemiologica, "/", ult_bol$anio, ")"))
+    ),
+    div(
+      class = "kpi-card kpi-card--teal",
+      div(class = "kpi-label", "Indicadores extraídos"),
+      div(class = "kpi-value", fmt_entero(n_ind)),
+      div(class = "kpi-note", paste0(fmt_entero(n_auto), " automáticos · ", fmt_entero(n_rev), " para revisión manual"))
+    ),
+    div(
+      class = "kpi-card kpi-card--amber",
+      div(class = "kpi-label", "Eventos / enfermedades detectadas"),
+      div(class = "kpi-value", fmt_entero(n_ev_uniq)),
+      div(class = "kpi-note", "Diccionario epidemiológico controlado sin IA")
+    ),
+    div(
+      class = "kpi-card kpi-card--coral",
+      div(class = "kpi-label", "Última actualización JSON"),
+      div(class = "kpi-value", substr(fecha_act_ben, 1, 10)),
+      div(class = "kpi-note", "Sincronización diaria automatizada (GitHub Actions)")
+    )
+  )
+)
+```
+
+## Ficha individual por boletín
+
+Seleccioná una edición para inspeccionar su período oficial, temas declarados en el portal, capítulos del índice, jurisdicciones mencionadas, recomendaciones extraídas y acceso al PDF original archivado.
+
+```{r}
+fichas_payload <- lapply(seq_len(nrow(boletines_df)), function(i) {
+  b <- boletines_df[i]
+  bid <- b$boletin_id
+  r_match <- Filter(function(x) identical(x$boletin_id, bid), res_json$boletines)
+  r_obj <- if (length(r_match) > 0) r_match[[1]] else list()
+  evs_b <- eventos_df[boletin_id == bid, .(enfermedad, evento_sanitario, menciones, tiene_alerta_emergente, paginas_pdf)]
+  list(
+    boletin_id = bid,
+    numero_ben = b$numero_ben,
+    anio = b$anio,
+    semana = b$semana_epidemiologica,
+    fecha_publicacion = b$fecha_publicacion,
+    periodo_referencia = b$periodo_referencia,
+    url_pdf = b$url_pdf,
+    archivo_local = paste0("../", b$archivo_local),
+    sha256 = substr(b$sha256, 1, 16),
+    estado_validacion = b$estado_validacion,
+    temas_portal = unlist(b$temas_portal),
+    jurisdicciones = unlist(b$jurisdicciones_mencionadas),
+    total_indicadores = b$total_indicadores,
+    total_revision = b$total_indicadores_revision_manual,
+    advertencias = unlist(b$advertencias_calidad),
+    recomendaciones = unlist(r_obj$recomendaciones),
+    eventos = lapply(seq_len(nrow(evs_b)), function(j) {
+      list(
+        enfermedad = evs_b$enfermedad[j],
+        grupo = evs_b$evento_sanitario[j],
+        menciones = evs_b$menciones[j],
+        alerta = evs_b$tiene_alerta_emergente[j]
+      )
+    })
+  )
+})
+
+fichas_json_str <- jsonlite::toJSON(fichas_payload, auto_unbox = TRUE)
+
+browsable(
+  tagList(
+    div(
+      class = "obs-controls",
+      div(
+        class = "obs-control-group",
+        tags$label(`for` = "ben-select", "Seleccionar edición del BEN"),
+        tags$select(
+          id = "ben-select",
+          lapply(fichas_payload, function(f) {
+            tags$option(
+              value = f$boletin_id,
+              paste0("BEN ", f$numero_ben, " · SE ", f$semana, " (", f$anio, ") — ", f$periodo_referencia)
+            )
+          })
+        )
+      )
+    ),
+    div(id = "ben-ficha-container", class = "obs-panel"),
+    tags$script(HTML(paste0(
+      "(() => {",
+      "const fichas = ", fichas_json_str, ";",
+      "const byId = Object.fromEntries(fichas.map(f => [f.boletin_id, f]));",
+      "const sel = document.getElementById('ben-select');",
+      "const box = document.getElementById('ben-ficha-container');",
+      "function esc(s){return String(s??'').replace(/[&<>\"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[m]));}",
+      "function render(id){",
+      " const f = byId[id]; if(!f) return;",
+      " const temas = (f.temas_portal||[]).map(t=>`<li>${esc(t)}</li>`).join('') || '<li>Sin lista declarada en portada HTML</li>';",
+      " const jurs = (f.jurisdicciones||[]).length ? f.jurisdicciones.map(j=>`<span class=\"obs-badge obs-badge-info\" style=\"margin:2px\">${esc(j)}</span>`).join(' ') : '<span class=\"text-muted\">Solo nivel nacional / regional</span>';",
+      " const recs = (f.recomendaciones||[]).slice(0,5).map(r=>`<li>${esc(r)}</li>`).join('') || '<li>Consultar recomendaciones completas en el PDF original.</li>';",
+      " const adv = (f.advertencias||[]).length ? `<p class=\"small text-warning mb-1\"><strong>Controles de calidad:</strong> ${f.advertencias.map(esc).join(' · ')}</p>` : '';",
+      " box.innerHTML = `",
+      " <div style=\"display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:0.75rem\">",
+      "   <div><h4 style=\"margin:0\">Boletín Epidemiológico Nacional N.° ${esc(f.numero_ben)} — SE ${esc(f.semana)} (${esc(f.anio)})</h4>",
+      "   <div class=\"small text-muted\">Período: ${esc(f.periodo_referencia||'s/d')} · Publicación PDF: ${esc(f.fecha_publicacion||'s/d')} · SHA-256: <code>${esc(f.sha256)}…</code></div></div>",
+      "   <div style=\"display:flex;gap:0.5rem;flex-wrap:wrap\">",
+      "     <span class=\"obs-badge obs-badge-warn\">Estado: ${esc(f.estado_validacion)}</span>",
+      "     <a class=\"btn btn-sm btn-primary\" href=\"${esc(f.archivo_local)}\" target=\"_blank\" rel=\"noopener\">PDF archivado</a>",
+      "     <a class=\"btn btn-sm btn-outline-secondary\" href=\"${esc(f.url_pdf)}\" target=\"_blank\" rel=\"noopener\">Fuente oficial MSAL</a>",
+      "   </div>",
+      " </div>",
+      " ${adv}",
+      " <div class=\"obs-exec-two-col\">",
+      "   <div><strong>Temas destacados en el portal MSAL</strong><ul>${temas}</ul><strong>Jurisdicciones identificadas en secciones nacionales</strong><div>${jurs}</div></div>",
+      "   <div><strong>Extractos de recomendaciones sanitarias</strong><ul>${recs}</ul><div class=\"small text-muted\">Indicadores extraídos: ${esc(f.total_indicadores)} (${esc(f.total_revision)} marcados para revisión manual)</div></div>",
+      " </div>`;",
+      "}",
+      "sel.addEventListener('change', ()=>render(sel.value));",
+      "render(sel.value);",
+      "})();"
+    )))
+  )
+)
+```
+
+## Catálogo de boletines archivados
+
+```{r}
+tbl_bol <- boletines_df[, .(
+  Boletín = paste0("BEN ", numero_ben),
+  Año = anio,
+  SE = semana_epidemiologica,
+  `Período` = periodo_referencia,
+  `Publicación` = fecha_publicacion,
+  `Indicadores` = total_indicadores,
+  `Para revisión` = total_indicadores_revision_manual,
+  Estado = estado_validacion,
+  `PDF local` = paste0("../", archivo_local),
+  `PDF oficial` = url_pdf
+)]
+
+reactable(
+  tbl_bol,
+  searchable = TRUE,
+  filterable = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  defaultPageSize = 10,
+  columns = list(
+    Año = colDef(minWidth = 70, align = "center"),
+    SE = colDef(minWidth = 65, align = "center"),
+    Indicadores = colDef(minWidth = 95, align = "center"),
+    `Para revisión` = colDef(minWidth = 105, align = "center"),
+    `PDF local` = colDef(
+      filterable = FALSE,
+      cell = function(value) tags$a(href = value, target = "_blank", rel = "noopener", "Abrir archivo")
+    ),
+    `PDF oficial` = colDef(
+      filterable = FALSE,
+      cell = function(value) tags$a(href = value, target = "_blank", rel = "noopener", "Fuente MSAL")
+    )
+  )
+)
+```
+
+## Vista general de eventos identificados
+
+```{r}
+ev_tbl <- eventos_df[, .(
+  Boletín = paste0("BEN ", numero_ben),
+  Año = anio,
+  SE = semana_epidemiologica,
+  `Grupo sanitario` = evento_sanitario,
+  Enfermedad = enfermedad,
+  Jurisdicciones = sapply(jurisdicciones, function(x) if (length(x) == 0) "Nacional / sin desagregación" else paste(x, collapse = ", ")),
+  Menciones = menciones,
+  `Alerta / brote` = fifelse(tiene_alerta_emergente, "Sí (mención textual)", "No"),
+  `Páginas PDF` = sapply(paginas_pdf, function(x) paste(x, collapse = ", ")),
+  Estado = estado_validacion
+)]
+
+reactable(
+  ev_tbl,
+  searchable = TRUE,
+  filterable = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  defaultPageSize = 12
+)
+```
+
+## Cifras e indicadores extraídos con trazabilidad de página y texto fuente
+
+*Cada fila conserva la página exacta del PDF, la sección o tabla de origen, el fragmento literal de respaldo, el método determinístico aplicado y el estado de validación. Descarga directa: [indicators.json](../data/boletines/indicators.json).*
+
+```{r}
+ind_tbl <- indicadores_df[, .(
+  Boletín = paste0("BEN ", numero_ben),
+  Año = anio,
+  SE = semana_epidemiologica,
+  Enfermedad = enfermedad,
+  Jurisdicción = jurisdiccion,
+  Indicador = indicador,
+  Valor = valor,
+  Unidad = unidad,
+  Período = periodo_referencia,
+  `Pág.` = pagina_pdf,
+  Sección = seccion_origen,
+  Estado = estado_validacion,
+  `Texto de referencia` = texto_origen,
+  PDF = url_documento
+)]
+
+reactable(
+  ind_tbl,
+  searchable = TRUE,
+  filterable = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  defaultPageSize = 15,
+  columns = list(
+    Año = colDef(minWidth = 65, align = "center"),
+    SE = colDef(minWidth = 55, align = "center"),
+    `Pág.` = colDef(minWidth = 60, align = "center"),
+    Valor = colDef(minWidth = 85, format = colFormat(separators = TRUE, locales = "es-AR")),
+    `Texto de referencia` = colDef(minWidth = 260),
+    PDF = colDef(
+      minWidth = 90,
+      filterable = FALSE,
+      cell = function(value) tags$a(href = value, target = "_blank", rel = "noopener", "Abrir PDF")
+    )
+  )
+)
+```
+
+```{r}
+nota_fuente(
+  paste0("Dirección de Epidemiología — Ministerio de Salud de la Nación (BEN). Extracción determinística sin IA actualizada el ",
+         substr(fecha_act_ben, 1, 10), "."),
+  "data/boletines/indicators.json"
+)
+```

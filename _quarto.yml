@@ -4,15 +4,29 @@ project:
   resources:
     - data/manual/remediar_botiquines_jurisdiccion_2022.csv
     - data/manual/remediar_caida_tratamientos_2024_2025.csv
+    - data/manual/remediar_presupuesto_2018_2019_transcripcion.csv
+    - data/manual/ets_argentina.csv
+    - data/manual/biblioteca_evidencia.csv
     - data/processed/daly_argentina_oms.csv
     - data/processed/calidad_mortalidad_provincia.csv
     - data/processed/calidad_mortalidad_nacional.csv
     - data/processed/mortalidad_causas_seleccionadas.csv
     - data/processed/mortalidad_causas_externas.csv
-    - data/manual/remediar_presupuesto_2018_2019_transcripcion.csv
+    - data/processed/determinantes_eph_aglomerados.csv
+    - data/boletines/index.json
+    - data/boletines/events.json
+    - data/boletines/indicators.json
+    - data/boletines/raw/
     - assets/CV-Jeronimo-Pennini.pdf
   render:
     - "*.qmd"
+    - "estadisticas-vitales/*.qmd"
+    - "epidemiologia/*.qmd"
+    - "sistema-salud/*.qmd"
+    - "medicamentos/*.qmd"
+    - "determinantes/*.qmd"
+    - "biblioteca/*.qmd"
+    - "metodologia/*.qmd"
     - "mortalidad/*.qmd"
     - "materno-infantil/*.qmd"
     - "vigilancia/*.qmd"
@@ -25,10 +39,10 @@ lang: es
 
 website:
   title: "Observatorio de Salud Pública"
-  description: "Análisis reproducible de mortalidad provincial (2010–2024) y acceso a medicamentos esenciales en Argentina."
+  description: "Observatorio de Salud Pública de Argentina: estadísticas vitales, epidemiología, sistema de salud, acceso a medicamentos, ETS, determinantes sociales y boletines epidemiológicos."
   site-url: "https://jeronimopennini.github.io/Observatorio-Salud-Publica/"
   image: "assets/captura_sitio.png"
-  image-alt: "Mapa provincial interactivo del Observatorio de Salud Pública"
+  image-alt: "Observatorio de Salud Pública de Argentina"
   open-graph:
     locale: es_AR
   twitter-card: true
@@ -37,87 +51,110 @@ website:
     left:
       - text: "Inicio"
         href: index.qmd
-      - text: "Mortalidad"
+      - text: "Estadísticas vitales"
         menu:
-          - text: "Hallazgos epidemiológicos"
-            href: index.qmd#lectura-epidemiologica
-          - text: "Análisis epidemiológico"
-            href: mortalidad/analisis.qmd
-          - text: "Mapa provincial"
+          - text: "Panorama del módulo y demografía"
+            href: estadisticas-vitales/index.qmd
+          - text: "---"
+          - text: "Mortalidad: Mapa provincial"
             href: mortalidad/mapa.qmd
-          - text: "Tendencias 2010–2024"
+          - text: "Mortalidad: Tendencias históricas"
             href: mortalidad/tendencias.qmd
-          - text: "Tablas y descarga"
-            href: mortalidad/tablas.qmd
-          - text: "Metodología y validación"
-            href: mortalidad/metodologia.qmd
-          - text: "Calidad de los datos"
-            href: mortalidad/calidad.qmd
-          - text: "Causas específicas"
+          - text: "Análisis territorial e histórico"
+            href: mortalidad/analisis.qmd
+          - text: "Causas específicas CIE-10"
             href: mortalidad/causas-especificas.qmd
-          - text: "AVPP y mortalidad prematura"
-            href: mortalidad/avpp.qmd
           - text: "Causas externas"
             href: mortalidad/causas-externas.qmd
+          - text: "Calidad de registro"
+            href: mortalidad/calidad.qmd
+          - text: "Tablas y descargas"
+            href: mortalidad/tablas.qmd
+          - text: "---"
+          - text: "AVPP y mortalidad prematura"
+            href: mortalidad/avpp.qmd
           - text: "Mortalidad evitable"
             href: mortalidad/evitable.qmd
-      - text: "Materno-infantil"
-        menu:
-          - text: "Natalidad"
+          - text: "Natalidad y fecundidad"
             href: materno-infantil/natalidad.qmd
           - text: "Mortalidad infantil y materna"
             href: materno-infantil/mortalidad-infantil.qmd
-          - text: "Vacunación"
-            href: materno-infantil/vacunacion.qmd
-      - text: "Vigilancia"
+      - text: "Epidemiología"
         menu:
-          - text: "Eventos notificables"
+          - text: "Panorama epidemiológico y ENT"
+            href: epidemiologia/index.qmd
+          - text: "Boletines Epidemiológicos Nacionales (BEN)"
+            href: epidemiologia/boletines.qmd
+          - text: "---"
+          - text: "Carga de enfermedad y AVAD (OMS)"
+            href: daly.qmd
+          - text: "Cáncer en Argentina (mortalidad)"
+            href: cancer.qmd
+          - text: "Incidencia estimada de cáncer"
+            href: carga-enfermedad/incidencia-cancer.qmd
+          - text: "---"
+          - text: "Enfermedades notificables"
             href: vigilancia/notificables.qmd
           - text: "Exceso de mortalidad"
             href: vigilancia/exceso-mortalidad.qmd
-      - text: "Carga de enfermedad"
+          - text: "Coberturas de vacunación"
+            href: materno-infantil/vacunacion.qmd
+      - text: "Sistema de salud"
         menu:
-          - text: "Resumen"
-            href: carga-enfermedad.qmd
-          - text: "DALYs"
-            href: daly.qmd
-          - text: "Comparador de cáncer"
-            href: cancer.qmd
-          - text: "Incidencia de cáncer"
-            href: carga-enfermedad/incidencia-cancer.qmd
-      - text: "Servicios y determinantes"
-        menu:
-          - text: "Recursos y personal de salud"
+          - text: "Panorama del sistema sanitario"
+            href: sistema-salud/index.qmd
+          - text: "Cobertura sanitaria (Censo 2022 y EPH)"
+            href: sistema-salud/cobertura.qmd
+          - text: "Establecimientos y recursos humanos"
             href: servicios-determinantes/recursos.qmd
           - text: "Egresos hospitalarios"
             href: servicios-determinantes/egresos.qmd
-          - text: "Determinantes sociales y ambientales"
-            href: servicios-determinantes/determinantes.qmd
-      - text: "Remediar y gasto"
+      - text: "Medicamentos y ETS"
         menu:
-          - text: "Resumen del monitor"
+          - text: "Panorama de medicamentos y ETS"
+            href: medicamentos/index.qmd
+          - text: "Evaluaciones de Tecnologías (CONETEC)"
+            href: medicamentos/ets.qmd
+          - text: "---"
+          - text: "Remediar: Presentación y contexto"
             href: remediar/index.qmd
-          - text: "Análisis epidemiológico"
+          - text: "Remediar: Análisis integral"
             href: remediar/analisis.qmd
-          - text: "Qué salió y para qué sirve (2021 vs. 2026)"
+          - text: "Listado de medicamentos (2021 vs 2026)"
             href: remediar/listado.qmd
-          - text: "Población y cobertura por provincia"
+          - text: "Población expuesta por provincia"
             href: remediar/exposicion.qmd
-          - text: "Evolución y distribución territorial"
+          - text: "Evolución y distribución de botiquines"
             href: remediar/distribucion.qmd
           - text: "Presupuesto y ejecución"
             href: remediar/presupuesto.qmd
-          - text: "Entregas y presupuesto"
-            href: remediar/entregas-vs-presupuesto.qmd
-          - text: "Compras de medicamentos"
+          - text: "Compras públicas y precios"
             href: remediar/compras.qmd
-      - text: "Fuentes"
-        href: fuentes.qmd
+      - text: "Determinantes"
+        menu:
+          - text: "Determinantes sociales y hábitat (EPH)"
+            href: determinantes/index.qmd
+          - text: "Desigualdades territoriales (Censo 2022)"
+            href: servicios-determinantes/determinantes.qmd
+      - text: "Biblioteca"
+        href: biblioteca/index.qmd
+      - text: "Metodología"
+        menu:
+          - text: "Fuentes y marco metodológico"
+            href: metodologia/index.qmd
+          - text: "Metodología de mortalidad"
+            href: mortalidad/metodologia.qmd
+          - text: "Inventario completo de fuentes"
+            href: fuentes.qmd
+          - text: "Brechas de datos y pendientes"
+            href: docs/pendientes.qmd
+          - text: "Acerca del proyecto"
+            href: acerca.qmd
   page-footer:
     left: |
-      Página desarrollada por Jerónimo Pennini (Epidemiólogo).<br>
-      Herramientas utilizadas: RStudio, Quarto, Github y Antigravity.
-    right: "Fuentes: DEIS (Ministerio de Salud de la Nación), INDEC, geoAr, entre otras fuentes de acceso público"
+      Observatorio de Salud Pública de Argentina — Jerónimo Pennini (Epidemiólogo).<br>
+      Desarrollado en R, Python, Quarto y GitHub Actions.
+    right: "Fuentes oficiales: DEIS, Dirección de Epidemiología (MSAL), CONETEC, INDEC, OMS, geoAr"
 
 format:
   html:

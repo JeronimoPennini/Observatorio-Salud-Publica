@@ -1,0 +1,80 @@
+---
+title: "Fuentes y marco metodológico"
+subtitle: "Documentación transversal de fuentes de información, definiciones de indicadores, numeradores, denominadores, fórmulas, calidad de datos y limitaciones"
+---
+
+```{r}
+library(yaml)
+library(data.table)
+library(reactable)
+library(htmltools)
+
+source("../R/site_helpers.R")
+
+meta <- yaml::read_yaml(ruta_proyecto("metadata/indicadores.yml"))
+ind_dt <- rbindlist(lapply(meta$indicadores, as.data.table), fill = TRUE)
+```
+
+::: {.obs-breadcrumb}
+[Inicio](../index.html) / Fuentes y metodología
+:::
+
+Este apartado centraliza las definiciones operacionales, los criterios de estandarización y validación estadística, las coberturas temporales y territoriales, y las limitaciones documentadas de todos los módulos del **Observatorio de Salud Pública de Argentina**.
+
+## Principios metodológicos transversales
+
+1. **No inferencia ni completado sintético:** cuando una fuente oficial carece de una desagregación provincial, un período o una definición comparable, el Observatorio deja explícito el faltante y registra la brecha en [Pendientes](../docs/pendientes.html).
+2. **Estándar de comparación territorial:** las tasas de mortalidad comparables entre provincias están ajustadas por edad mediante método directo usando la población estándar mundial OMS 2000–2025 (Ahmad et al., 2001) en 5 grupos etarios compatibles con los datos abiertos DEIS (`0–14`, `15–34`, `35–54`, `55–74`, `75+`), con intervalos de confianza exactos basados en la distribución Gamma (Fay & Feuer, 1997). Ver detalle completo en [Metodología de mortalidad](../mortalidad/metodologia.html).
+3. **Empalme demográfico de denominadores:** el período `2010–2021` emplea proyecciones INDEC base Censo 2010, mientras que `2022–2024` utiliza proyecciones INDEC base Censo 2022. No interpretar saltos puntuales entre `2021` y `2022` sin considerar el ajuste de base censal y el impacto de la pandemia COVID-19.
+4. **Cautela ecológica y eventos poco frecuentes:** en análisis agregados por jurisdicción no deben inferirse asociaciones causales individuales (*falacia ecológica*). En jurisdicciones pequeñas o causas específicas con pocos casos, evaluar la amplitud de los intervalos de confianza Gamma antes de establecer comparaciones.
+5. **Extracción determinística sin IA (Boletines Epidemiológicos Nacionales):** los boletines PDF semanales del Ministerio de Salud se procesan mediante Python (`PyMuPDF`/`pdfplumber`, reglas determinísticas, expresiones regulares y diccionarios controlados) conservando número de página, sección/tabla y texto original de respaldo, diferenciando estrictamente registros `extraido_automaticamente`, `requiere_revision_manual`, `revisado`, `validado` y `error_extraccion`.
+
+## Numeradores, denominadores y cobertura por dimensión
+
+| Dimensión | Numerador | Denominador | Cobertura territorial y temporal | Periodicidad |
+|---|---|---|---|---|
+| **Mortalidad general y por causas** | Defunciones registradas por provincia de residencia, sexo, edad y causa CIE-10 (DEIS) | Proyecciones poblacionales INDEC (base Censo 2010 para `2010–2021`; base Censo 2022 para `2022–2024`) | 24 jurisdicciones + Total País (`2010–2024`) | Anual |
+| **Carga de enfermedad OMS** | Años de vida ajustados por discapacidad (AVAD/DALYs) estimados (GHE) | Población total estimada OMS | Nacional (`2000–2023`, según corte GHE) | Por edición OMS |
+| **Boletines Epidemiológicos (BEN)** | Cifras epidemiológicas semanales reportadas textualmente o en tabla oficial del PDF | No recalculado; preserva denominadores y tasas publicadas por BEN | Nacional y jurisdiccional según edición | Semanal |
+| **Cobertura y exposición Remediar** | Población sin obra social/prepaga o sólo cobertura pública (Censo 2022) y prevalencias ECNT (ENFR 2018) | Población total censal / mujeres 15–49 años / adultos 18+ años (ENFR) | 24 jurisdicciones (Censo 2022 / ENFR 2018); 31 aglomerados urbanos (EPH `2016–2026`) | Censal / Semestral (EPH) |
+| **Evaluaciones de Tecnologías (CONETEC)** | Conteo e inventario de informes técnicos publicados | Catálogo completo de la hoja oficial CONETEC | Nacional (`2019–2026`) | Continua |
+| **Determinantes sociales (EPH)** | Hogares y personas según condiciones habitacionales, agua, cloacas y ambiente | Total de hogares o personas en 31 aglomerados urbanos (EPH INDEC) | 31 aglomerados urbanos (`2016 2.° sem.–2026 1.° sem.`) | Semestral |
+
+## Inventario técnico de indicadores y fuentes registradas (`metadata/indicadores.yml`)
+
+```{r}
+tbl_meta <- ind_dt[, .(
+  ID = id,
+  Módulo = modulo,
+  Indicador = nombre,
+  Fuente = fuente,
+  `Última edición` = ultima_edicion,
+  Periodicidad = periodicidad,
+  URL = url
+)]
+
+reactable(
+  tbl_meta,
+  searchable = TRUE,
+  filterable = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  defaultPageSize = 15,
+  columns = list(
+    URL = colDef(
+      filterable = FALSE,
+      cell = function(value) {
+        if (is.na(value) || !nzchar(value)) return("—")
+        tags$a(href = value, target = "_blank", rel = "noopener", "Ver fuente")
+      }
+    )
+  )
+)
+```
+
+## Documentación específica relacionada
+
+- [Metodología detallada de mortalidad, CIE-10, exclusiones y validación DEIS](../mortalidad/metodologia.html)
+- [Inventario extendido de fuentes y descargas](../fuentes.html)
+- [Brechas de datos y desarrollos pendientes](../docs/pendientes.html)
+- [Acerca del proyecto y autoría](../acerca.html)

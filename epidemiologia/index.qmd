@@ -1,0 +1,121 @@
+---
+title: "Epidemiología y situación sanitaria"
+subtitle: "Vigilancia semanal (BEN), carga de enfermedad OMS (DALYs), cáncer, enfermedades crónicas no transmisibles y eventos notificables"
+---
+
+```{r}
+library(data.table)
+library(plotly)
+library(htmltools)
+
+source("../R/site_helpers.R")
+
+exp_prov <- readRDS(ruta_proyecto("data/processed/remediar_exposicion_prov.rds"))
+daly <- fread(ruta_proyecto("data/processed/daly_argentina_oms.csv"))
+
+anio_daly <- max(daly$anio, na.rm = TRUE)
+daly_ult <- daly[anio == anio_daly & vista == "grupos" & sexo == "Both sexes"]
+top_daly <- daly_ult[order(-daly)][1]
+
+enfr_nac <- exp_prov[cod_prov == "00"][1]
+
+ben_index_path <- ruta_proyecto("data/boletines/index.json")
+ben_n <- 0L
+ben_estado_txt <- "Módulo de actualización diaria preparado"
+if (file.exists(ben_index_path) && requireNamespace("jsonlite", quietly = TRUE)) {
+  bj <- tryCatch(jsonlite::fromJSON(ben_index_path), error = function(e) NULL)
+  if (!is.null(bj) && !is.null(bj$boletines) && length(bj$boletines) > 0) {
+    ben_n <- nrow(as.data.frame(bj$boletines))
+    ben_estado_txt <- paste0(ben_n, " boletines oficiales incorporados")
+  }
+}
+```
+
+::: {.obs-breadcrumb}
+[Inicio](../index.html) / Epidemiología y situación sanitaria
+:::
+
+Esta dimensión integra la vigilancia epidemiológica nacional a partir de los **Boletines Epidemiológicos Nacionales (BEN)**, la carga global de enfermedad (AVAD/DALYs), los indicadores oncológicos y la prevalencia provincial de enfermedades crónicas no transmisibles (ECNT).
+
+## Indicadores sintéticos
+
+```{r}
+browsable(
+  div(
+    class = "kpi-grid",
+    div(
+      class = "kpi-card",
+      div(class = "kpi-label", "Boletines Epidemiológicos (BEN)"),
+      div(class = "kpi-value", if (ben_n > 0) fmt_entero(ben_n) else "Activo"),
+      div(class = "kpi-note", ben_estado_txt)
+    ),
+    div(
+      class = "kpi-card kpi-card--teal",
+      div(class = "kpi-label", "Hipertensión arterial (ENFR 2018)"),
+      div(class = "kpi-value", paste0(fmt_num(enfr_nac$enfr_hta_pct, 1), "%")),
+      div(class = "kpi-note", paste0("En tratamiento: ", fmt_num(enfr_nac$enfr_hta_tto_pct, 1), "% (18 años y más)"))
+    ),
+    div(
+      class = "kpi-card kpi-card--amber",
+      div(class = "kpi-label", "Diabetes / glucemia elevada (ENFR 2018)"),
+      div(class = "kpi-value", paste0(fmt_num(enfr_nac$enfr_dbt_pct, 1), "%")),
+      div(class = "kpi-note", paste0("En tratamiento: ", fmt_num(enfr_nac$enfr_dbt_tto_pct, 1), "% (18 años y más)"))
+    ),
+    div(
+      class = "kpi-card kpi-card--coral",
+      div(class = "kpi-label", paste0("Primera carga AVAD OMS (", anio_daly, ")")),
+      div(class = "kpi-value", top_daly$causa),
+      div(class = "kpi-note", paste0(fmt_entero(round(top_daly$daly)), " AVAD estimados (Global Health Estimates)"))
+    )
+  )
+)
+```
+
+## Apartados del módulo
+
+| Área temática | Contenido | Estado | Acceso |
+|---|---|---|---|
+| **Boletines Epidemiológicos Nacionales (BEN)** | Repositorio automatizado de ediciones PDF, extracción determinística sin IA y eventos semanales | <span class="obs-badge obs-badge-ok">Automatizado</span> | [Abrir BEN](boletines.html) |
+| **Carga de enfermedad (DALYs / AVAD)** | Estimaciones Global Health Estimates de OMS para Argentina (`2000–`r anio_daly``) | <span class="obs-badge obs-badge-ok">Activo</span> | [Ver DALYs](../daly.html) |
+| **Cáncer en Argentina** | Mortalidad oncológica por sitio y provincia (DEIS `2010–2024`) | <span class="obs-badge obs-badge-ok">Activo</span> | [Mortalidad](../cancer.html) · [Incidencia](../carga-enfermedad/incidencia-cancer.html) |
+| **Vigilancia y exceso de mortalidad** | Enfermedades notificables (SNVS) y análisis de exceso de mortalidad | <span class="obs-badge obs-badge-warn">Pendiente</span> | [Notificables](../vigilancia/notificables.html) · [Exceso](../vigilancia/exceso-mortalidad.html) |
+| **Inmunizaciones** | Coberturas nacionales y provinciales de vacunación | <span class="obs-badge obs-badge-warn">Pendiente</span> | [Vacunación](../materno-infantil/vacunacion.html) |
+
+## Perfil provincial de enfermedades no transmisibles (ENFR 2018)
+
+Prevalencia autorreportada en población de 18 años y más y porcentaje bajo tratamiento farmacológico/médico según la 4.° Encuesta Nacional de Factores de Riesgo (última edición oficial consolidada con representatividad provincial).
+
+```{r}
+ent_prov <- exp_prov[cod_prov != "00", .(
+  Provincia = nombre_corto,
+  `HTA (%)` = enfr_hta_pct,
+  `HTA en trat. (%)` = enfr_hta_tto_pct,
+  `Diabetes (%)` = enfr_dbt_pct,
+  `Colesterol (%)` = enfr_col_pct,
+  `Tabaco (%)` = enfr_tabaco_pct
+)]
+setorder(ent_prov, -`HTA (%)`)
+
+plot_ly(ent_prov, x = ~reorder(Provincia, `HTA (%)`), y = ~`HTA (%)`, type = "bar",
+        name = "HTA (%)", marker = list(color = "#264653"),
+        hovertemplate = "%{x}<br>HTA: %{y:.1f}%<extra></extra>") %>%
+  add_trace(y = ~`Diabetes (%)`, name = "Diabetes / glucemia elevada (%)",
+            marker = list(color = "#e76f51"),
+            hovertemplate = "%{x}<br>Diabetes: %{y:.1f}%<extra></extra>") %>%
+  layout(
+    title = "Prevalencia provincial de hipertensión arterial y diabetes (ENFR 2018)",
+    xaxis = list(title = "", tickangle = -45),
+    yaxis = list(title = "Prevalencia (%)"),
+    barmode = "group",
+    legend = list(orientation = "h", y = -0.3)
+  )
+```
+
+*Advertencia metodológica: las estimaciones provinciales de la ENFR 2018 provienen de muestra probabilística y presentan coeficientes de variación disponibles en [Población expuesta](../remediar/exposicion.html). No realizar inferencias ecológicas individuales a partir de prevalencias agregadas.*
+
+```{r}
+nota_fuente(
+  "Ministerio de Salud de la Nación (BEN, ENFR 2018 junto a INDEC) y OMS (Global Health Estimates).",
+  "data/processed/daly_argentina_oms.csv"
+)
+```

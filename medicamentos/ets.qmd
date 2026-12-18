@@ -1,0 +1,144 @@
+---
+title: "Repositorio de Evaluaciones de Tecnologías Sanitarias (CONETEC)"
+subtitle: "Catálogo oficial de informes de Evaluación de Tecnologías Sanitarias de Argentina por problema de salud, tecnología, institución, jurisdicción y fecha"
+---
+
+```{r}
+library(data.table)
+library(plotly)
+library(reactable)
+library(htmltools)
+
+source("../R/site_helpers.R")
+
+ets <- readRDS(ruta_proyecto("data/processed/ets_argentina.rds"))
+```
+
+::: {.obs-breadcrumb}
+[Inicio](../index.html) / [Medicamentos y ETS](index.html) / Evaluaciones de Tecnologías Sanitarias (CONETEC)
+:::
+
+Este repositorio sistematiza los informes oficiales publicados por la **Comisión Nacional de Evaluación de Tecnologías Sanitarias y Excelencia Clínica (CONETEC)** del Ministerio de Salud de la Nación ([portal oficial](https://www.argentina.gob.ar/salud/publicaciones-ets)).
+
+*Trazabilidad y criterio no inferencial: los campos de título original, fecha de publicación y enlace al PDF se toman textualmente del registro oficial. La separación en `tecnología` y `problema de salud` aplica reglas determinísticas únicamente cuando el título contiene separadores explícitos (`" para "` / `" en "`); en los demás casos remite al título original sin completar información ausente.*
+
+## Resumen cuantitativo
+
+```{r}
+por_tipo <- ets[, .(cantidad = .N), by = tipo_evaluacion][order(-cantidad)]
+por_anio <- ets[!is.na(anio), .(cantidad = .N), by = anio][order(anio)]
+
+browsable(
+  div(
+    class = "kpi-grid",
+    div(
+      class = "kpi-card",
+      div(class = "kpi-label", "Total de evaluaciones catalogadas"),
+      div(class = "kpi-value", fmt_entero(nrow(ets))),
+      div(class = "kpi-note", "Jurisdicción Nacional — CONETEC")
+    ),
+    div(
+      class = "kpi-card kpi-card--teal",
+      div(class = "kpi-label", "Período cubierto"),
+      div(class = "kpi-value", paste0(min(ets$anio, na.rm = TRUE), "–", max(ets$anio, na.rm = TRUE))),
+      div(class = "kpi-note", "Año calendario de publicación oficial")
+    ),
+    div(
+      class = "kpi-card kpi-card--amber",
+      div(class = "kpi-label", "Tipo más frecuente"),
+      div(class = "kpi-value", fmt_entero(por_tipo$cantidad[1])),
+      div(class = "kpi-note", por_tipo$tipo_evaluacion[1])
+    ),
+    div(
+      class = "kpi-card kpi-card--coral",
+      div(class = "kpi-label", "Último informe ingresado"),
+      div(class = "kpi-value", as.character(max(ets$anio, na.rm = TRUE))),
+      div(class = "kpi-note", ets$titulo[1])
+    )
+  )
+)
+```
+
+## Distribución por año y área clínica
+
+```{r}
+por_area <- ets[, .(cantidad = .N), by = area_clinica][order(cantidad)]
+
+p1 <- plot_ly(por_anio, x = ~factor(anio), y = ~cantidad, type = "bar",
+              name = "Informes por año", marker = list(color = "#264653"),
+              hovertemplate = "Año %{x}<br>Informes: %{y}<extra></extra>") %>%
+  layout(
+    title = "Evaluaciones CONETEC por año de publicación",
+    xaxis = list(title = "Año"),
+    yaxis = list(title = "Cantidad de informes")
+  )
+
+p2 <- plot_ly(por_area, y = ~reorder(area_clinica, cantidad), x = ~cantidad, type = "bar",
+              orientation = "h", name = "Por área", marker = list(color = "#2a9d8f"),
+              hovertemplate = "%{y}: %{x} informes<extra></extra>") %>%
+  layout(
+    title = "Clasificación temática determinística por título",
+    xaxis = list(title = "Cantidad de informes"),
+    yaxis = list(title = "")
+  )
+
+subplot(p1, p2, widths = c(0.45, 0.55), margin = 0.08, titleX = TRUE, titleY = TRUE) %>%
+  layout(showlegend = FALSE, title = "Producción de informes CONETEC según año y área temática")
+```
+
+## Buscador de evaluaciones CONETEC
+
+La tabla permite buscar por principio activo, enfermedad o título, filtrar por columna y acceder directamente al documento PDF oficial de CONETEC. También podés descargar la base completa en [ets_argentina.csv](../data/manual/ets_argentina.csv).
+
+```{r}
+tbl_ets <- ets[, .(
+  ID = id_ets,
+  Año = anio,
+  Fecha = publicacion_fecha,
+  `Tipo de evaluación` = tipo_evaluacion,
+  `Área clínica` = area_clinica,
+  `Tecnología / intervención` = tecnologia,
+  `Problema de salud / contexto` = problema_salud,
+  Institución = "CONETEC",
+  Jurisdicción = jurisdiccion,
+  Título = titulo,
+  PDF = url_pdf
+)]
+
+reactable(
+  tbl_ets,
+  searchable = TRUE,
+  filterable = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  defaultPageSize = 15,
+  columns = list(
+    ID = colDef(minWidth = 105),
+    Año = colDef(minWidth = 75, align = "center"),
+    Fecha = colDef(minWidth = 120),
+    `Tipo de evaluación` = colDef(minWidth = 170),
+    `Área clínica` = colDef(minWidth = 175),
+    `Tecnología / intervención` = colDef(minWidth = 180),
+    `Problema de salud / contexto` = colDef(minWidth = 220),
+    Institución = colDef(minWidth = 95),
+    Jurisdicción = colDef(minWidth = 95),
+    Título = colDef(minWidth = 260),
+    PDF = colDef(
+      minWidth = 95,
+      filterable = FALSE,
+      cell = function(value) {
+        if (is.na(value) || !nzchar(value)) return("—")
+        tags$a(href = value, target = "_blank", rel = "noopener", "Abrir PDF")
+      }
+    )
+  )
+)
+```
+
+```{r}
+nota_fuente(
+  paste0("CONETEC — Ministerio de Salud de la Nación (hoja pública oficial, descargada el ",
+         as.character(ets$fecha_descarga[1]), ")."),
+  "data/processed/ets_argentina.rds"
+)
+```
