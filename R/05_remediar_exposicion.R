@@ -109,8 +109,8 @@ c2_merged <- merge(
 )
 stopifnot(nrow(c2_merged) == 24L, !any(is.na(c2_merged$cod_prov)), !any(is.na(c2_merged$muj_15_49_total)))
 
-# Contrastar suma nacional de mujeres 15-49 contra censo2022_tp_salud_c2.xlsx
-tp_c2 <- as.data.table(read_excel("data/raw/remediar/censo2022_tp_salud_c2.xlsx", sheet = "Cuadro 2", col_names = FALSE, .name_repair = "minimal"))
+# Contrastar suma nacional de mujeres 15-49 contra c2022_tp_salud_c2.xlsx
+tp_c2 <- as.data.table(read_excel("data/raw/remediar/c2022_tp_salud_c2.xlsx", sheet = "Cuadro 2", col_names = FALSE, .name_repair = "minimal"))
 names(tp_c2) <- c("etiqueta", "tot", "os_prep", "plan_est", "solo_pub")
 idx_m_tp <- which(grepl("^Mujeres\\s*/\\s*femenino", tp_c2$etiqueta, ignore.case = TRUE))[1]
 idx_v_tp <- which(grepl("^Varones\\s*/\\s*masculino", tp_c2$etiqueta, ignore.case = TRUE))[1]

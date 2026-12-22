@@ -31,5 +31,6 @@ Este registro distingue lo que ya está disponible de lo que requiere verificaci
 
 ## Requisitos transversales pendientes
 
+- **Remediar – exposición:** `R/05_remediar_exposicion.R` requiere los 24 cuadros provinciales `c2022_*_salud_c2_*.xlsx`, el total nacional `c2022_tp_salud_c2.xlsx` y el archivo de indicadores `eph_indicadores_hogares_1_sem_2026.xls`. Esos archivos no están en `data/raw/remediar/` ni se descargan con un script, por lo que los procesados de exposición no se pueden regenerar desde el repositorio; se conservan para renderizar. Falta incorporar su descarga verificada y validar esquema y licencia.
 - Las páginas nuevas y el inventario distinguen datos calculados de fuentes localizadas pero no descargadas. Las licencias de recursos específicos pendientes se deben verificar antes de redistribuir archivos.
 - La etapa 5 usa un extracto revisable de un informe oficial para ilustrar el cálculo real; su descarga y extracción automatizada aún no forman parte del workflow semanal. No se debe interpretar el ejemplo como una serie presupuestaria completa.
