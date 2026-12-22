@@ -1,0 +1,1281 @@
+{
+  "version_esquema": "1.0.0",
+  "actualizado_en": "2026-12-18T18:46:03+00:00",
+  "boletines": [
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "secciones": [
+        {
+          "codigo_seccion": "I",
+          "titulo": "Sobre este BEN",
+          "pagina_inicio": 4,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "TABLA DE EVENTOS DE NOTIFICACIÓN OBLIGATORIA SELECCIONADOS",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II",
+          "titulo": "Actualización de la tabla de eventos priorizados",
+          "pagina_inicio": 7,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.1",
+          "titulo": "Fundamentación",
+          "pagina_inicio": 7,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2",
+          "titulo": "Metodología de análisis",
+          "pagina_inicio": 7,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.A",
+          "titulo": "Sobre la construcción de la tabla",
+          "pagina_inicio": 7,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.B",
+          "titulo": "Clasificación de la situación epidemiológica",
+          "pagina_inicio": 7,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.C",
+          "titulo": "Visualización de los casos según semanas epidemiológicas 2022-2026",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.D",
+          "titulo": "Notas generales sobre la presentación de los eventos",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.3",
+          "titulo": "Utilidad para la vigilancia epidemiológica",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "EVENTOS PRIORIZADOS",
+          "pagina_inicio": 10,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III",
+          "titulo": "Vigilancia de infecciones respiratorias agudas",
+          "pagina_inicio": 11,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.1",
+          "titulo": "Nota Metodológica",
+          "pagina_inicio": 11,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.2",
+          "titulo": "Situación regional de influenza y otros virus respiratorios",
+          "pagina_inicio": 11,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "III.3",
+          "titulo": "Síntesis de la información nacional destacada",
+          "pagina_inicio": 11,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.4",
+          "titulo": "Vigilancia centinela de virus respiratorios priorizados",
+          "pagina_inicio": 13,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.4.A",
+          "titulo": "Unidades de Monitoreo Ambulatorio de ETI",
+          "pagina_inicio": 13,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.4.B",
+          "titulo": "Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave -IRAG",
+          "pagina_inicio": 16,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.5",
+          "titulo": "Recomendaciones para la prevención y control de infecciones respiratorias agudas",
+          "pagina_inicio": 19,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.5.A",
+          "titulo": "Recomendaciones para equipos de salud",
+          "pagina_inicio": 19,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.6",
+          "titulo": "Vigilancia epidemiológica",
+          "pagina_inicio": 19,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.6.A",
+          "titulo": "Recomendaciones para la población",
+          "pagina_inicio": 21,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.6.B",
+          "titulo": "Vacunación antigripal",
+          "pagina_inicio": 21,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.6.C",
+          "titulo": "Tratamiento antiviral",
+          "pagina_inicio": 22,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV",
+          "titulo": "Vigilancia de dengue y otros Arbovirus",
+          "pagina_inicio": 24,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.1",
+          "titulo": "Situación regional de dengue y otros Arbovirus",
+          "pagina_inicio": 24,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "IV.2",
+          "titulo": "Situación de dengue en Argentina",
+          "pagina_inicio": 27,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.3",
+          "titulo": "Estimación de escenarios epidemiológicos nacionales para la temporada de Dengue. Período 2025-2026",
+          "pagina_inicio": 30,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.4",
+          "titulo": "Situación epidemiológica de otros Arbovirus",
+          "pagina_inicio": 34,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "SITUACIONES EMERGENTES",
+          "pagina_inicio": 35,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V",
+          "titulo": "Actualización epidemiológica de Sarampión",
+          "pagina_inicio": 36,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.1",
+          "titulo": "Situación epidemiológica actual",
+          "pagina_inicio": 36,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.2",
+          "titulo": "Acciones en curso",
+          "pagina_inicio": 36,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.3",
+          "titulo": "Recomendaciones para los equipos de salud",
+          "pagina_inicio": 37,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.4",
+          "titulo": "Recomendaciones para residentes en Argentina que viajen al exterior",
+          "pagina_inicio": 38,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.5",
+          "titulo": "Medidas ante casos y contactos",
+          "pagina_inicio": 38,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "ALERTAS Y COMUNICACIONES INTERNACIONALES",
+          "pagina_inicio": 41,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "VI",
+          "titulo": "Introducción",
+          "pagina_inicio": 42,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VI.1",
+          "titulo": "Sarampión - Situación epidemiológica regional",
+          "pagina_inicio": 42,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "VI.2",
+          "titulo": "Enfermedades arbovirales (chikungunya, dengue y Zika) - Situación mundial",
+          "pagina_inicio": 48,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "VI.3",
+          "titulo": "Enfermedad por el virus del Ébola causada por el virus Bundibugyo – República Democrática del Congo",
+          "pagina_inicio": 49,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "VI.4",
+          "titulo": "Alerta Epidemiológica Fiebre amarilla en la Región de las Américas",
+          "pagina_inicio": 52,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "HERRAMIENTAS PARA VIGILANCIA",
+          "pagina_inicio": 67,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII",
+          "titulo": "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+          "pagina_inicio": 68,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VIII",
+          "titulo": "Curso Herramientas básicas para la implementación de Salas de Situación de Salud - 10° Edición",
+          "pagina_inicio": 69,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX",
+          "titulo": "Curso “Vigilancia y notificación de dengue - 3° edición”",
+          "pagina_inicio": 70,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        }
+      ],
+      "recomendaciones": [
+        "[Pág. 4 · Sobre este BEN] Se incorpora además un apartado sobre la situación emergente del sarampión en Argentina, con información sobre la situación epidemiológica actual, las acciones en curso y las recomendaciones para los equipos de salud y la población.",
+        "[Pág. 4 · Sobre este BEN] El apartado se completa con recomendaciones para la prevención y el control, vigilancia epidemiológica, vacunación antigripal y tratamiento antiviral.",
+        "[Pág. 4 · Sobre este BEN] La sección de situaciones emergentes aborda la actualización epidemiológica del sarampión en Argentina, incluyendo las acciones en curso y las recomendaciones para los equipos de salud, la vigilancia, las personas residentes en el país que viajen al exterior y las medidas de prev",
+        "[Pág. 5 · Sobre este BEN] Recomendaciones para la prevención y control de infecciones respiratorias agudas 19 III.5.A.",
+        "[Pág. 5 · Sobre este BEN] Recomendaciones para equipos de salud 19 III.6.",
+        "[Pág. 5 · Sobre este BEN] Recomendaciones para la población 21 III.6.B.",
+        "[Pág. 5 · Sobre este BEN] Recomendaciones para los equipos de salud 37 Vigilancia epidemiológica 37 V.4.",
+        "[Pág. 5 · Sobre este BEN] Recomendaciones para residentes en Argentina que viajen al exterior 38 V.5.",
+        "[Pág. 13 · Unidades de Monitoreo Ambulatorio de ETI] 4 Para más información, consultar Guía para la vigilancia epidemiológica y recomendaciones para la prevención y control de Infecciones Respiratorias Agudas en https://www.argentina.gob.ar/sites/default/files/guia_para_la_vigilancia_prevencion_y_control_ira-2024.pdf 5 Los datos de",
+        "[Pág. 19 · Vigilancia epidemiológica] Recomendaciones para la prevención y control de infecciones respiratorias agudas III.5.A.",
+        "[Pág. 19 · Vigilancia epidemiológica] RECOMENDACIONES PARA EQUIPOS DE SALUD En el contexto de aumento de circulación estacional de virus respiratorios, se recuerda a los equipos de salud seguir los lineamientos para la prevención, control y atención clínica de las infecciones respiratorias agudas (IRAs), así como man",
+        "[Pág. 21 · Vacunación antigripal] Los lineamientos vigentes para la vigilancia epidemiológica, organización de servicios de salud, prevención y control de las infecciones respiratorias agudas virales están disponibles en: Guía para la vigilancia epidemiológica y recomendaciones para la prevención y control 2026: ",
+        "[Pág. 21 · Vacunación antigripal] RECOMENDACIONES PARA LA POBLACIÓN Se reiteran las recomendaciones generales para la prevención y control de la transmisión de las infecciones respiratorias agudas: • Mantener completos los esquemas de vacunación contra influenza, SARS-CoV-2, neumococo, Haemophilus influenzae tipo",
+        "[Pág. 22 · Tratamiento antiviral] Se recomienda a los equipos de salud mantener la indicación de la vacunación antigripal anual a las personas de los grupos poblacionales que se detallan a continuación, según las recomendaciones nacionales, recordando que su administración en forma oportuna es una medida preventi",
+        "[Pág. 37 · Recomendaciones para los equipos de salud] Recomendaciones para los equipos de salud VIGILANCIA EPIDEMIOLÓGICA Los casos de Enfermedad Febril Exantemática (EFE) constituyen eventos de notificación obligatoria en el marco de la ley 15.465 y la resolución 2827/2022 del Ministerio de Salud de la Nación que actualiza las norm",
+        "[Pág. 37 · Recomendaciones para los equipos de salud] En este contexto, resulta fundamental fortalecer las coberturas de vacunación en todos los grupos de edad, a fin de reducir la población susceptible y sostener la eliminación de la enfermedad.",
+        "[Pág. 38 · Medidas ante casos y contactos] Recomendaciones para residentes en Argentina que viajen al exterior ● Niños menores de 6 meses: La vacuna está contraindicada, motivo por el cual se sugiere aplazar el viaje por considerarse la edad de mayor vulnerabilidad."
+      ],
+      "control_calidad": {
+        "estado_validacion": "extraido_automaticamente",
+        "advertencias": [
+          "3 indicadores marcados para revisión manual por ambigüedad numérica o contextual."
+        ],
+        "errores": [],
+        "duplicados_removidos": 0,
+        "total_indicadores": 47,
+        "total_indicadores_revision_manual": 3,
+        "total_eventos": 22
+      }
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "secciones": [
+        {
+          "codigo_seccion": "I",
+          "titulo": "Sobre este BEN",
+          "pagina_inicio": 4,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX",
+          "titulo": "Introducción",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX.1",
+          "titulo": "Sarampión - Situación epidemiológica regional",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "IX.1.A",
+          "titulo": "Canadá",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX.1.B",
+          "titulo": "Estados Unidos de América",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX.1.C",
+          "titulo": "México3F",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX.1.D",
+          "titulo": "peru3F",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX.2",
+          "titulo": "Alerta Epidemiológica Emergencia de Enterobacterales productores de múltiples carbapenemasas en",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.3",
+          "titulo": "Sobre las acciones del Ministerio de Salud de la Nación",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.4",
+          "titulo": "Recomendaciones para el equipo de salud",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.5",
+          "titulo": "Recomendaciones para la población",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.6",
+          "titulo": "Conclusiones",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "X",
+          "titulo": "Boletines Jurisdiccionales",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "X.1",
+          "titulo": "Salta: Dengue",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "X.2",
+          "titulo": "Santa Fe: Leptospirosis",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "X.3",
+          "titulo": "Tucumán: Bronquiolitis en menores de 2 años",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "XI",
+          "titulo": "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "XII",
+          "titulo": "Curso Herramientas básicas para la implementación de Salas de Situación de Salud - 10° Edición",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "XIII",
+          "titulo": "Curso “Vigilancia y notificación de dengue - 3° edición”",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "TABLA DE EVENTOS DE NOTIFICACIÓN OBLIGATORIA SELECCIONADOS",
+          "pagina_inicio": 7,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II",
+          "titulo": "Actualización de la tabla de eventos priorizados",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.1",
+          "titulo": "Fundamentación",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2",
+          "titulo": "Metodología de análisis",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.A",
+          "titulo": "Sobre la construcción de la tabla",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.B",
+          "titulo": "Clasificación de la situación epidemiológica",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.C",
+          "titulo": "Visualización de los casos según semanas epidemiológicas 2022-2026",
+          "pagina_inicio": 9,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.D",
+          "titulo": "Notas generales sobre la presentación de los eventos",
+          "pagina_inicio": 9,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.3",
+          "titulo": "Utilidad para la vigilancia epidemiológica",
+          "pagina_inicio": 9,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "EVENTOS PRIORIZADOS",
+          "pagina_inicio": 11,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III",
+          "titulo": "Vigilancia de infecciones respiratorias agudas",
+          "pagina_inicio": 12,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.1",
+          "titulo": "Nota Metodológica",
+          "pagina_inicio": 12,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.2",
+          "titulo": "Situación regional de influenza y otros virus respiratorios",
+          "pagina_inicio": 12,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "III.3",
+          "titulo": "Síntesis de la información nacional destacada",
+          "pagina_inicio": 12,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.4",
+          "titulo": "Vigilancia clínica de Enfermedad tipo influenza (ETI), Neumonía y Bronquiolitis",
+          "pagina_inicio": 14,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.4.A",
+          "titulo": "Enfermedad tipo influenza (ETI)",
+          "pagina_inicio": 14,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.4.B",
+          "titulo": "Neumonía",
+          "pagina_inicio": 15,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.4.C",
+          "titulo": "Bronquiolitis",
+          "pagina_inicio": 16,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.5",
+          "titulo": "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+          "pagina_inicio": 18,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.6",
+          "titulo": "Vigilancia Universal de Virus Respiratorios en personas internadas y fallecidas",
+          "pagina_inicio": 22,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.7",
+          "titulo": "Subtipificación y caracterización genómica de Influenza en el Laboratorio Nacional de Referencia",
+          "pagina_inicio": 24,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.7.B",
+          "titulo": "caracterización de casos de influenza recibidos en el lnr desde se1 a se 45/2026.",
+          "pagina_inicio": 26,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.8",
+          "titulo": "Vigilancia Genómica de SARS-CoV-2: actualización de la situación del linaje PJ.2.1 en Argentina",
+          "pagina_inicio": 30,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.9",
+          "titulo": "Recomendaciones para la prevención y control de infecciones respiratorias agudas",
+          "pagina_inicio": 31,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV",
+          "titulo": "Vigilancia de dengue y otros Arbovirus",
+          "pagina_inicio": 36,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.1",
+          "titulo": "Situación regional de dengue y otros Arbovirus",
+          "pagina_inicio": 36,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "IV.2",
+          "titulo": "Situación de dengue en Argentina",
+          "pagina_inicio": 39,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.3",
+          "titulo": "Estimación de escenarios epidemiológicos nacionales para la temporada de Dengue. Período 2025-2026",
+          "pagina_inicio": 42,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.4",
+          "titulo": "Situación de Fiebre Chikungunya en Argentina",
+          "pagina_inicio": 44,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.5",
+          "titulo": "Situación epidemiológica de otros Arbovirus",
+          "pagina_inicio": 45,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V",
+          "titulo": "Vigilancia de diarreas agudas",
+          "pagina_inicio": 47,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.1",
+          "titulo": "Introducción",
+          "pagina_inicio": 47,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.2",
+          "titulo": "Diarreas agudas en Argentina",
+          "pagina_inicio": 47,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.3",
+          "titulo": "Situación nacional actual",
+          "pagina_inicio": 48,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.4",
+          "titulo": "Situación nacional según región y provincia",
+          "pagina_inicio": 51,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.5",
+          "titulo": "Medidas preventivas",
+          "pagina_inicio": 53,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.6",
+          "titulo": "Medidas ante casos y contactos",
+          "pagina_inicio": 54,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.7",
+          "titulo": "Medidas ante brotes",
+          "pagina_inicio": 55,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "INFORMES ESPECIALES",
+          "pagina_inicio": 57,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII",
+          "titulo": "Ofidismo - Informe epidemiológico",
+          "pagina_inicio": 58,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.1",
+          "titulo": "Introducción",
+          "pagina_inicio": 58,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.2",
+          "titulo": "Situación de ofidismo en general en Argentina",
+          "pagina_inicio": 58,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.3",
+          "titulo": "Sobre las acciones del Ministerio de Salud de la",
+          "pagina_inicio": 69,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.4",
+          "titulo": "Recomendaciones para el equipo de salud",
+          "pagina_inicio": 72,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.5",
+          "titulo": "Recomendaciones para la población",
+          "pagina_inicio": 74,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.6",
+          "titulo": "Conclusiones",
+          "pagina_inicio": 75,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX",
+          "titulo": "Introducción",
+          "pagina_inicio": 77,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX.1",
+          "titulo": "Sarampión - Situación epidemiológica regional",
+          "pagina_inicio": 78,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "IX.1.A",
+          "titulo": "CANADÁ17",
+          "pagina_inicio": 78,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX.1.B",
+          "titulo": "ESTADOS UNIDOS DE AMÉRICA18",
+          "pagina_inicio": 78,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX.1.C",
+          "titulo": "MÉXICO3F",
+          "pagina_inicio": 79,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX.1.D",
+          "titulo": "PERU3F",
+          "pagina_inicio": 80,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX.2",
+          "titulo": "Alerta",
+          "pagina_inicio": 81,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "X",
+          "titulo": "Boletines Jurisdiccionales",
+          "pagina_inicio": 85,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "X.1",
+          "titulo": "Salta: Dengue",
+          "pagina_inicio": 85,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "X.2",
+          "titulo": "Santa Fe: Leptospirosis",
+          "pagina_inicio": 86,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "X.3",
+          "titulo": "Tucumán: Bronquiolitis en menores de 2 años",
+          "pagina_inicio": 87,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "XI",
+          "titulo": "Listado de modificaciones en codificaciones",
+          "pagina_inicio": 89,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "XII",
+          "titulo": "Curso",
+          "pagina_inicio": 90,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "XIII",
+          "titulo": "Curso “Vigilancia y notificación de dengue - 3°",
+          "pagina_inicio": 91,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        }
+      ],
+      "recomendaciones": [
+        "[Pág. 4 · Sobre este BEN] El apartado se completa con recomendaciones para la prevención y el control, vigilancia epidemiológica, vacunación antigripal y tratamiento antiviral.",
+        "[Pág. 4 · Sobre este BEN] Se incorpora también un apartado sobre vigilancia de diarreas agudas, que presenta la situación nacional y su distribución por región y provincia, junto con medidas preventivas y recomendaciones para la actuación ante casos, contactos y brotes.",
+        "[Pág. 5 · Sobre este BEN] Recomendaciones para la prevención y control de infecciones respiratorias agudas 31 Recomendaciones para equipos de salud 31 Vigilancia epidemiológica 31 Recomendaciones para la población 32 Vacunación antigripal 33 Tratamiento antiviral 34 IV.",
+        "[Pág. 6 · Curso “Vigilancia y notificación de dengue - 3° edición”] Recomendaciones para el equipo de salud 72 VII.5.",
+        "[Pág. 6 · Curso “Vigilancia y notificación de dengue - 3° edición”] Recomendaciones para la población 74 VII.6.",
+        "[Pág. 31 · Recomendaciones para la prevención y control de infecciones respiratorias agudas] Recomendaciones para la prevención y control de infecciones respiratorias agudas RECOMENDACIONES PARA EQUIPOS DE SALUD En el contexto de aumento de circulación estacional de virus respiratorios, se recuerda a los equipos de salud seguir los lineamientos para la prevención, contro",
+        "[Pág. 31 · Recomendaciones para la prevención y control de infecciones respiratorias agudas] En este marco, se recomienda: ● Fortalecer la vigilancia de la Enfermedad Tipo Influenza (ETI), a través del monitoreo y la evaluación de la oportunidad y regularidad de la notificación de los establecimientos que realizan la misma.",
+        "[Pág. 31 · Recomendaciones para la prevención y control de infecciones respiratorias agudas] Asimismo, se recomienda el estudio por subtipificación y la caracterización genética de muestras seleccionadas, con el objetivo de favorecer la detección temprana de cambios en los patrones de circulación viral y la caracterización virológica oportuna.",
+        "[Pág. 32 · Recomendaciones para la prevención y control de infecciones respiratorias agudas] Los lineamientos vigentes para la vigilancia epidemiológica, organización de servicios de salud, prevención y control de las infecciones respiratorias agudas virales están disponibles en: Guía para la vigilancia epidemiológica y recomendaciones para la prevención y control 2024.",
+        "[Pág. 32 · Recomendaciones para la prevención y control de infecciones respiratorias agudas] RECOMENDACIONES PARA LA POBLACIÓN Se reiteran las recomendaciones generales para la prevención y control de la transmisión de las infecciones respiratorias agudas: • Mantener completos los esquemas de vacunación contra influenza, SARS-CoV-2, neumococo, Haemophilus influenzae tipo",
+        "[Pág. 33 · Recomendaciones para la prevención y control de infecciones respiratorias agudas] Se recomienda a los equipos de salud mantener la indicación de la vacunación antigripal anual a las personas de los grupos poblacionales que se detallan a continuación, según las recomendaciones nacionales, recordando que su administración en forma oportuna es una medida preventi",
+        "[Pág. 35 · Recomendaciones para la prevención y control de infecciones respiratorias agudas] En períodos de circulación de virus Influenza, se recomienda la indicación de tratamiento en aquellos pacientes con resultado positivo para Influenza o en caso de no disponer de estudio diagnóstico o con resultado más allá de las 48 horas, iniciar tratamiento empírico.",
+        "[Pág. 56 · Medidas ante brotes] - Realizar un informe de la investigación efectuada, sintetizando resultados de laboratorio, observaciones y recomendaciones para la toma de decisiones.",
+        "[Pág. 72 · Recomendaciones para el equipo de salud] Recomendaciones para el equipo de salud Ante un caso sospechoso de envenenamiento por mordedura de serpiente, los equipos de salud deben garantizar la evaluación clínica inmediata, la identificación de signos de envenenamiento, la administración oportuna del tratamiento específic",
+        "[Pág. 74 · Recomendaciones para la población] Recomendaciones para la población ● Utilizar vestimenta adecuada al transitar por áreas rurales, selváticas o con vegetación abundante.",
+        "[Pág. 74 · Recomendaciones para la población] Se recomienda el uso de pantalones largos de tela resistente y botas altas de cuero o goma gruesa, colocadas por debajo del pantalón, o polainas de protección."
+      ],
+      "control_calidad": {
+        "estado_validacion": "extraido_automaticamente",
+        "advertencias": [
+          "8 indicadores marcados para revisión manual por ambigüedad numérica o contextual."
+        ],
+        "errores": [],
+        "duplicados_removidos": 0,
+        "total_indicadores": 54,
+        "total_indicadores_revision_manual": 8,
+        "total_eventos": 23
+      }
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "secciones": [
+        {
+          "codigo_seccion": "I",
+          "titulo": "Sobre este BEN",
+          "pagina_inicio": 4,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX",
+          "titulo": "Curso Herramientas básicas para la implementación de Salas de Situación de Salud - 10° Edición",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VI.2",
+          "titulo": "Alerta epidemiológica Influenza aviar A(H5N1) en la Región de las Américas",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "VI.3",
+          "titulo": "Alerta Epidemiológica Mpox en la Región de las Américas",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "VI.4",
+          "titulo": "Enfermedad por el virus del Ébola de Bundibugyo – República Democrática del Congo, Kenya y Nigeria",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "VI.5",
+          "titulo": "Poliovirus derivado de la vacuna tipo 1 circulante (cVDPV1) – República Árabe Siria",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VI.6",
+          "titulo": "Influenza A(H5N1) – Estados Unidos de América",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII",
+          "titulo": "Boletines Jurisdiccionales",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.1",
+          "titulo": "Salta: Dengue",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.2",
+          "titulo": "Santa Fe: Leptospirosis",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.3",
+          "titulo": "Tierra del Fuego: Diarrea aguda",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.4",
+          "titulo": "Tucumán: Bronquiolitis en menores de 2 años",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VIII",
+          "titulo": "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "X",
+          "titulo": "Curso “Vigilancia y notificación de dengue - 3° edición”",
+          "pagina_inicio": 6,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "TABLA DE EVENTOS DE NOTIFICACIÓN OBLIGATORIA SELECCIONADOS",
+          "pagina_inicio": 7,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II",
+          "titulo": "Actualización de la tabla de eventos priorizados",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.1",
+          "titulo": "Fundamentación",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2",
+          "titulo": "Metodología de análisis",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.A",
+          "titulo": "Sobre la construcción de la tabla",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.B",
+          "titulo": "Clasificación de la situación epidemiológica",
+          "pagina_inicio": 8,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.C",
+          "titulo": "Visualización de los casos según semanas epidemiológicas 2022-2026",
+          "pagina_inicio": 9,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.2.D",
+          "titulo": "Notas generales sobre la presentación de los eventos",
+          "pagina_inicio": 9,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "II.3",
+          "titulo": "Utilidad para la vigilancia epidemiológica",
+          "pagina_inicio": 9,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "EVENTOS PRIORIZADOS",
+          "pagina_inicio": 11,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III",
+          "titulo": "Vigilancia de infecciones respiratorias agudas",
+          "pagina_inicio": 12,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.1",
+          "titulo": "Nota Metodológica",
+          "pagina_inicio": 12,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.2",
+          "titulo": "Situación regional de influenza y otros virus respiratorios",
+          "pagina_inicio": 12,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "III.3",
+          "titulo": "Síntesis de la información nacional destacada",
+          "pagina_inicio": 12,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.4",
+          "titulo": "Vigilancia centinela de virus respiratorios priorizados",
+          "pagina_inicio": 14,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.4.A",
+          "titulo": "Unidades de Monitoreo Ambulatorio de ETI",
+          "pagina_inicio": 14,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.4.B",
+          "titulo": "Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave -IRAG",
+          "pagina_inicio": 16,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.5",
+          "titulo": "Subtipificación y caracterización genómica de Influenza en el Laboratorio Nacional de Referencia",
+          "pagina_inicio": 19,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.5.B",
+          "titulo": "caracterización de casos de influenza recibidos en el lnr desde se1 a se 44/2026",
+          "pagina_inicio": 21,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.6",
+          "titulo": "Recomendaciones para la prevención y control de infecciones respiratorias agudas",
+          "pagina_inicio": 26,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.6.A",
+          "titulo": "Recomendaciones para equipos de salud",
+          "pagina_inicio": 26,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.7",
+          "titulo": "Vigilancia epidemiológica",
+          "pagina_inicio": 26,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.7.A",
+          "titulo": "Recomendaciones para la población",
+          "pagina_inicio": 27,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.7.B",
+          "titulo": "Vacunación antigripal",
+          "pagina_inicio": 28,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "III.7.C",
+          "titulo": "Tratamiento antiviral",
+          "pagina_inicio": 29,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV",
+          "titulo": "Vigilancia de dengue y otros Arbovirus",
+          "pagina_inicio": 31,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.1",
+          "titulo": "Situación regional de dengue y otros Arbovirus",
+          "pagina_inicio": 31,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "IV.2",
+          "titulo": "Situación de dengue en Argentina",
+          "pagina_inicio": 35,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.3",
+          "titulo": "Estimación de escenarios epidemiológicos nacionales para la temporada de Dengue. Período 2025-2026",
+          "pagina_inicio": 37,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.4",
+          "titulo": "Situación de Fiebre Chikungunya en Argentina",
+          "pagina_inicio": 39,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IV.5",
+          "titulo": "Situación epidemiológica de otros Arbovirus",
+          "pagina_inicio": 40,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "SITUACIONES EMERGENTES",
+          "pagina_inicio": 42,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V",
+          "titulo": "Caso Confirmado de Sarampión en viajero internacional residente en la Provincia de Neuquén",
+          "pagina_inicio": 43,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.1",
+          "titulo": "Situación actual",
+          "pagina_inicio": 43,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.2",
+          "titulo": "Situación epidemiológica y antecedentes en Argentina",
+          "pagina_inicio": 44,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.3",
+          "titulo": "Situación epidemiológica mundial y regional",
+          "pagina_inicio": 44,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.4",
+          "titulo": "Recomendaciones para los equipos de salud",
+          "pagina_inicio": 45,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "V.5",
+          "titulo": "Medidas ante casos y contactos",
+          "pagina_inicio": 47,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": null,
+          "titulo": "ALERTAS Y COMUNICACIONES INTERNACIONALES",
+          "pagina_inicio": 49,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "VI",
+          "titulo": "Introducción",
+          "pagina_inicio": 50,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VI.1",
+          "titulo": "Sarampión - Situación epidemiológica regional",
+          "pagina_inicio": 51,
+          "ambito_geografico": "Regional / Internacional"
+        },
+        {
+          "codigo_seccion": "VI.2",
+          "titulo": "Alerta epidemiológica Influenza aviar A(H5N1) en la",
+          "pagina_inicio": 57,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VI.3",
+          "titulo": "Alerta Epidemiológica Mpox en la Región de las",
+          "pagina_inicio": 63,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VI.4",
+          "titulo": "Enfermedad por el virus del Ébola de Bundibugyo –",
+          "pagina_inicio": 72,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VI.5",
+          "titulo": "Poliovirus derivado de la vacuna tipo 1 circulante",
+          "pagina_inicio": 77,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VI.6",
+          "titulo": "Influenza A(H5N1) – Estados Unidos de América",
+          "pagina_inicio": 78,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII",
+          "titulo": "Boletines Jurisdiccionales",
+          "pagina_inicio": 81,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.1",
+          "titulo": "Salta: Dengue",
+          "pagina_inicio": 81,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.2",
+          "titulo": "Santa Fe: Leptospirosis",
+          "pagina_inicio": 82,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.3",
+          "titulo": "Tierra del Fuego: Diarrea aguda",
+          "pagina_inicio": 83,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VII.4",
+          "titulo": "Tucumán: Bronquiolitis en menores de 2 años",
+          "pagina_inicio": 84,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "VIII",
+          "titulo": "Listado de modificaciones en codificaciones",
+          "pagina_inicio": 86,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "IX",
+          "titulo": "Curso",
+          "pagina_inicio": 87,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        },
+        {
+          "codigo_seccion": "X",
+          "titulo": "Curso “Vigilancia y notificación de dengue - 3°",
+          "pagina_inicio": 88,
+          "ambito_geografico": "Nacional / Jurisdiccional"
+        }
+      ],
+      "recomendaciones": [
+        "[Pág. 4 · Sobre este BEN] El apartado se completa con recomendaciones para la prevención y el control de las infecciones respiratorias, vigilancia epidemiológica, vacunación antigripal y tratamiento antiviral.",
+        "[Pág. 5 · Sobre este BEN] Recomendaciones para la prevención y control de infecciones respiratorias agudas 26 III.6.A.",
+        "[Pág. 5 · Sobre este BEN] Recomendaciones para equipos de salud 26 III.7.",
+        "[Pág. 5 · Sobre este BEN] Recomendaciones para la población 27 III.7.B.",
+        "[Pág. 5 · Sobre este BEN] Recomendaciones para los equipos de salud 45 Vigilancia epidemiológica 45 V.5.",
+        "[Pág. 14 · Unidades de Monitoreo Ambulatorio de ETI] 3 Para más información, consultar Guía para la vigilancia epidemiológica y recomendaciones para la prevención y control de Infecciones Respiratorias Agudas en https://www.argentina.gob.ar/sites/default/files/guia_para_la_vigilancia_prevencion_y_control_ira-2024.pdf 4 Los datos de",
+        "[Pág. 26 · Vigilancia epidemiológica] Recomendaciones para la prevención y control de infecciones respiratorias agudas III.6.A.",
+        "[Pág. 26 · Vigilancia epidemiológica] RECOMENDACIONES PARA EQUIPOS DE SALUD En el contexto de aumento de circulación estacional de virus respiratorios, se recuerda a los equipos de salud seguir los lineamientos para la prevención, control y atención clínica de las infecciones respiratorias agudas (IRAs), así como man",
+        "[Pág. 27 · Recomendaciones para la población] Los lineamientos vigentes para la vigilancia epidemiológica, organización de servicios de salud, prevención y control de las infecciones respiratorias agudas virales están disponibles en: Guía para la vigilancia epidemiológica y recomendaciones para la prevención y control 2026: ",
+        "[Pág. 27 · Recomendaciones para la población] RECOMENDACIONES PARA LA POBLACIÓN Se reiteran las recomendaciones generales para la prevención y control de la transmisión de las infecciones respiratorias agudas:",
+        "[Pág. 28 · Vacunación antigripal] Se recomienda a los equipos de salud mantener la indicación de la vacunación antigripal anual a las personas de los grupos poblacionales que se detallan a continuación, según las recomendaciones nacionales, recordando que su administración en forma oportuna es una medida preventi",
+        "[Pág. 45 · Recomendaciones para los equipos de salud] Recomendaciones para los equipos de salud VIGILANCIA EPIDEMIOLÓGICA Los casos de Enfermedad Febril Exantemática (EFE) constituyen eventos de notificación obligatoria en el marco de la ley 15.465 y la resolución 2827/2022 del Ministerio de Salud de la Nación que actualiza las norm",
+        "[Pág. 45 · Recomendaciones para los equipos de salud] En este contexto, resulta fundamental fortalecer las coberturas de vacunación en todos los grupos de edad, a fin de reducir la población susceptible y sostener la eliminación de la enfermedad.",
+        "[Pág. 46 · Recomendaciones para los equipos de salud] Recomendaciones para residentes en Argentina que viajen al exterior: • Niños menores de 6 meses: La vacuna está contraindicada, motivo por el cual se sugiere aplazar el viaje por considerarse la edad de mayor vulnerabilidad."
+      ],
+      "control_calidad": {
+        "estado_validacion": "extraido_automaticamente",
+        "advertencias": [
+          "Se filtraron 1 registros duplicados durante control de calidad.",
+          "7 indicadores marcados para revisión manual por ambigüedad numérica o contextual."
+        ],
+        "errores": [],
+        "duplicados_removidos": 1,
+        "total_indicadores": 53,
+        "total_indicadores_revision_manual": 7,
+        "total_eventos": 24
+      }
+    }
+  ]
+}

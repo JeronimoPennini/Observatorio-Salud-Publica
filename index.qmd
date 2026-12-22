@@ -1,270 +1,223 @@
 ---
-title: "Observatorio de Salud Pública – Argentina"
-pagetitle: "Observatorio de Salud Pública – Argentina"
-subtitle: "Mortalidad por provincia (2010–2024) y acceso a medicamentos esenciales"
+title: "Observatorio de Salud Pública de Argentina"
+subtitle: "Panorama sanitario argentino: estadísticas vitales, epidemiología, sistema sanitario, medicamentos esenciales, ETS y determinantes sociales"
 page-layout: full
 toc: false
 ---
 
-```{r setup-portada}
+```{r}
 library(data.table)
 library(htmltools)
-library(ggplot2)
+library(yaml)
+
 source("R/site_helpers.R")
 
-tasas <- cargar_tasas_mortalidad()[cod_causa != "resto"]
-val_nac <- fread(ruta_proyecto("data/processed/validacion_nacional_deis.csv"))
+dt_mort <- cargar_tasas_mortalidad()
+exp_prov <- readRDS(ruta_proyecto("data/processed/remediar_exposicion_prov.rds"))
+ets_dt <- readRDS(ruta_proyecto("data/processed/ets_argentina.rds"))
+det_eph <- readRDS(ruta_proyecto("data/processed/determinantes_eph_aglomerados.rds"))
+estado <- yaml::read_yaml(ruta_proyecto("metadata/estado_actualizacion.yml"))
 
-anio_min <- min(tasas$anio)
-anio_max <- max(tasas$anio)
-n_provincias <- length(unique(tasas[cod_prov != "00"]$cod_prov))
+anio_mort <- max(dt_mort$anio, na.rm = TRUE)
+nac_total <- dt_mort[anio == anio_mort & cod_prov == "00" & sexo == "Ambos sexos" & cod_causa == "total"][1]
 
-# Indicadores del último año disponible (generados íntegramente desde código)
-nac_total <- tasas[anio == anio_max & cod_prov == "00" & sexo == "Ambos sexos" & cod_causa == "total"]
-val_ultimo <- val_nac[anio == anio_max]
+prov_total <- dt_mort[anio == anio_mort & cod_prov != "00" & sexo == "Ambos sexos" & cod_causa == "total"]
+prov_max <- prov_total[which.max(tasa_ajustada)]
+prov_min <- prov_total[which.min(tasa_ajustada)]
+brecha_mort <- prov_max$tasa_ajustada / prov_min$tasa_ajustada
 
-nac_esp <- tasas[anio == anio_max & cod_prov == "00" & sexo == "Ambos sexos" & cod_causa != "total"][order(-defunciones)]
-causa_top <- nac_esp[1]
-pct_causa_top <- 100 * causa_top$defunciones / nac_total$defunciones
+nac_cob <- exp_prov[cod_prov == "00"][1]
+prov_cob <- exp_prov[cod_prov != "00"]
+cob_max <- prov_cob[which.max(pct_solo_publico)]
+cob_min <- prov_cob[which.min(pct_solo_publico)]
 
-prov_total <- tasas[anio == anio_max & cod_prov != "00" & sexo == "Ambos sexos" & cod_causa == "total"][order(-tasa_ajustada)]
-prov_max <- prov_total[1]
-prov_min <- prov_total[.N]
-razon_brecha <- prov_max$tasa_ajustada / prov_min$tasa_ajustada
+det_ult <- det_eph[universo == "Hogares" & periodo_orden == max(periodo_orden, na.rm = TRUE)]
+sin_cloacas <- det_ult[indicador == "No accede a desagüe de inodoro a red pública (cloacas)"][1]
 
-tasa_2010 <- tasas[anio == anio_min & cod_prov == "00" & sexo == "Ambos sexos" & cod_causa == "total"]
-cambio_tasa <- 100 * (nac_total$tasa_ajustada / tasa_2010$tasa_ajustada - 1)
-cambio_tasa_label <- paste0(if (cambio_tasa > 0) "+" else "", fmt_num(cambio_tasa, 0))
-tasa_por_sexo <- tasas[anio == anio_max & cod_prov == "00" & cod_causa == "total"]
-tasa_varones <- tasa_por_sexo[sexo == "Varones", tasa_ajustada]
-tasa_mujeres <- tasa_por_sexo[sexo == "Mujeres", tasa_ajustada]
-causas_frecuentes <- nac_esp[cod_causa != "mal_definidas"][1:3]
-pct_causas_frecuentes <- 100 * sum(causas_frecuentes$defunciones) / nac_total$defunciones
-causas_nombres <- c(
-  "Enfermedades del sistema circulatorio" = "las enfermedades circulatorias",
-  "Enfermedades del sistema respiratorio" = "las enfermedades respiratorias",
-  "Tumores malignos" = "los tumores malignos"
-)
-causas_legibles <- unname(causas_nombres[causas_frecuentes$grupo_causa])
-causas_legibles[is.na(causas_legibles)] <- tolower(causas_frecuentes$grupo_causa[is.na(causas_legibles)])
-causas_label <- paste0(paste(causas_legibles[1:2], collapse = ", "), " y ", causas_legibles[3])
-serie_nacional <- tasas[cod_prov == "00" & sexo == "Ambos sexos" & cod_causa == "total"][order(anio)]
+ben_index_path <- ruta_proyecto("data/boletines/index.json")
+ben_count <- 0L
+ben_latest <- "Sistema en preparación"
+if (file.exists(ben_index_path) && requireNamespace("jsonlite", quietly = TRUE)) {
+  ben_json <- tryCatch(jsonlite::fromJSON(ben_index_path), error = function(e) NULL)
+  if (!is.null(ben_json) && is.list(ben_json$boletines) && length(ben_json$boletines) > 0) {
+    ben_count <- nrow(as.data.frame(ben_json$boletines))
+    ben_latest <- paste0(ben_count, " ediciones catalogadas")
+  }
+}
+
+fecha_act <- if (!is.null(estado$ultima_actualizacion_exitosa)) estado$ultima_actualizacion_exitosa else format(Sys.Date())
 ```
 
-Compará la mortalidad por causa, sexo y año en las `r n_provincias` jurisdicciones argentinas (`r anio_min`–`r anio_max`) y explorá los datos del programa Remediar.
+::: {.obs-hero-exec}
+## Síntesis del estado sanitario nacional
 
-::: {.obs-quick-links}
-[Explorar el mapa](mortalidad/mapa.qmd){.btn .btn-primary}
-[Leer los hallazgos](#lectura-epidemiologica){.btn .btn-outline-primary}
-[Carga de Enfermedad](carga-enfermedad.qmd){.btn .btn-outline-primary}
-[Abrir el monitor Remediar](remediar/index.qmd){.btn .btn-outline-primary}
-[Acerca del Observatorio](acerca.qmd){.btn .btn-outline-primary}
+Plataforma de análisis epidemiológico y monitoreo de fuentes oficiales de la República Argentina. Reúne series reproducibles de **estadísticas vitales (`2010–`r anio_mort``)**, **vigilancia epidemiológica y boletines semanales**, **cobertura y capacidad del sistema sanitario**, **acceso a medicamentos y evaluaciones de tecnologías sanitarias (CONETEC)** y **determinantes sociales de la salud**.
+
+*Toda estimación territorial comparativa se presenta ajustada por edad (estándar mundial OMS 2000–2025) con intervalos de confianza exactos y advertencias explícitas sobre cobertura geográfica, empalmes censales y límites de inferencia ecológica.*
 :::
 
-## Novedades y actualizaciones
-
-```{r novedades}
-metadata_indicadores <- yaml::read_yaml(ruta_proyecto("metadata/indicadores.yml"))$indicadores
-fechas_modulo <- data.table::rbindlist(lapply(metadata_indicadores, function(x) {
-  data.table::data.table(
-    modulo = x$modulo,
-    fecha = if (is.null(x$fecha_descarga)) as.Date(NA) else as.Date(x$fecha_descarga)
-  )
-}), fill = TRUE)
-actualizaciones <- fechas_modulo[, .(fecha = if (all(is.na(fecha))) as.Date(NA) else max(fecha, na.rm = TRUE)), by = modulo]
-actualizaciones[, fecha_texto := ifelse(is.na(fecha), "Sin fecha registrada", format(fecha, "%d/%m/%Y"))]
-knitr::kable(actualizaciones[, .(Módulo = modulo, `Última actualización registrada` = fecha_texto)])
-```
-
-Las fechas corresponden a la descarga anotada en el inventario; no implican que la fuente publique con esa frecuencia.
-
-```{r estado-actualizacion}
-estado_actualizacion <- yaml::read_yaml(ruta_proyecto("metadata/estado_actualizacion.yml"))
-if (identical(estado_actualizacion$estado, "fallo")) {
-  fecha_ok <- estado_actualizacion$ultima_actualizacion_exitosa
-  fecha_ok <- if (is.null(fecha_ok) || is.na(fecha_ok)) "fecha no registrada" else format(as.Date(fecha_ok), "%d/%m/%Y")
-  htmltools::div(
-    class = "callout callout-style-default callout-warning",
-    htmltools::tags$strong(paste0("Datos no actualizados desde ", fecha_ok, ". ")),
-    "Falló una descarga o validación. Se conservan los datos procesados anteriores."
-  )
-}
-```
-
-## Indicadores clave (`r anio_max`)
-
-```{r kpi-cards}
-div(
-  class = "kpi-grid",
-  div(
-    class = "kpi-card",
-    div(class = "kpi-label", paste0("Defunciones totales (", anio_max, ")")),
-    div(class = "kpi-value", fmt_entero(nac_total$defunciones)),
-    div(
-      class = "kpi-detail",
-      paste0(
-        "Incluidas en cálculo de tasas (de ", fmt_entero(val_ultimo$deis_anuario_nacional),
-        " totales DEIS; ", fmt_num(val_ultimo$pct_excluidas, 2), "% excluidas por falta de jurisdicción, edad o sexo)."
-      )
-    )
-  ),
-  div(
-    class = "kpi-card",
-    div(class = "kpi-label", paste0("Tasa ajustada nacional (", anio_max, ")")),
-    div(class = "kpi-value", fmt_num(nac_total$tasa_ajustada, 0)),
-    div(
-      class = "kpi-detail",
-      paste0(
-        "Por 100.000 hab. (IC 95%: ", fmt_num(nac_total$ic_inf, 0), "–", fmt_num(nac_total$ic_sup, 0),
-        "). Tasa bruta: ", fmt_num(nac_total$tasa_bruta, 0), " por 100.000."
-      )
-    )
-  ),
-  div(
-    class = "kpi-card",
-    div(class = "kpi-label", paste0("Principal causa específica (", anio_max, ")")),
-    div(class = "kpi-value", causa_top$grupo_causa),
-    div(
-      class = "kpi-detail",
-      paste0(
-        fmt_entero(causa_top$defunciones), " defunciones (", fmt_num(pct_causa_top, 1),
-        "% del total). Tasa ajustada: ", fmt_num(causa_top$tasa_ajustada, 0), " por 100.000."
-      )
-    )
-  ),
-  div(
-    class = "kpi-card",
-    div(class = "kpi-label", paste0("Brecha jurisdiccional (", anio_max, ")")),
-    div(class = "kpi-value", paste0(fmt_num(razon_brecha, 2), "×")),
-    div(
-      class = "kpi-detail",
-      paste0(
-        "Máxima: ", prov_max$nombre_corto, " (", fmt_num(prov_max$tasa_ajustada, 0),
-        ") vs. mínima: ", prov_min$nombre_corto, " (", fmt_num(prov_min$tasa_ajustada, 0), " por 100.000)."
-      )
-    )
-  )
-)
-```
-
-`r nota_fuente()`
-
-## Hallazgos epidemiológicos {#lectura-epidemiologica}
-
-- **Evolución nacional.** Entre `r anio_min` y `r anio_max`, la tasa ajustada cambió `r cambio_tasa_label` % (de `r fmt_num(tasa_2010$tasa_ajustada, 0)` a `r fmt_num(nac_total$tasa_ajustada, 0)` por 100.000 habitantes). La serie incluye los años de pandemia y el empalme de proyecciones censales de 2022; el cambio total no identifica sus causas. [Ver la serie completa](mortalidad/tendencias.qmd).
-- **Razón de mortalidad por sexo.** En `r anio_max`, la tasa ajustada por edad fue de **`r fmt_num(tasa_varones / tasa_mujeres)` en varones por cada 1 en mujeres**. Las tasas fueron de `r fmt_num(tasa_varones)` y `r fmt_num(tasa_mujeres)` por 100.000 habitantes, respectivamente. [Explorar por sexo](mortalidad/tablas.qmd).
-- **Concentración por causas.** `r causas_label` reunieron el `r fmt_num(pct_causas_frecuentes, 1)` % de las defunciones incluidas en `r anio_max`. [Consultar el desglose](#resumen-nacional).
-
-Las comparaciones usan tasas ajustadas por edad. La participación de cada causa se calcula sobre el número de defunciones incluidas. [Metodología y validación](mortalidad/metodologia.qmd).
-
-Este es un análisis descriptivo, no causal. Las brechas entre jurisdicciones pueden reflejar diferencias reales de riesgo, composición demográfica, acceso a la atención y calidad o completitud del registro, incluidas las causas mal definidas.
-
-[Ver el análisis epidemiológico completo](mortalidad/analisis.qmd)
-
-## Exploración por módulos
-
-```{r nav-cards}
-div(
-  class = "nav-cards",
-  div(
-    class = "nav-card",
-    h3(tags$a(href = "mortalidad/mapa.html", "Mapa provincial")),
-    p("Distribución geográfica de las tasas ajustadas y brutas por causa, sexo y año en las 24 jurisdicciones, con intervalos de confianza del 95%.")
-  ),
-  div(
-    class = "nav-card",
-    h3(tags$a(href = "mortalidad/tendencias.html", "Tendencias 2010–2024")),
-    p("Series temporales interactivas por jurisdicción comparadas frente al Total del país, con selección de grupo de causas CIE-10 y sexo.")
-  ),
-  div(
-    class = "nav-card",
-    h3(tags$a(href = "mortalidad/tablas.html", "Tablas y descarga")),
-    p(paste0("Consulta ", fmt_entero(nrow(tasas)), " combinaciones de año, jurisdicción, sexo y grupo de causas, con filtros y exportación CSV."))
-  ),
-  div(
-    class = "nav-card",
-    h3(tags$a(href = "mortalidad/metodologia.html", "Metodología y validación")),
-    p("Fuentes DEIS/INDEC, clasificación CIE-10, fórmulas de estandarización OMS 2000–2025 e IC Gamma, empalme censal 2010/2022 y auditoría de exclusiones.")
-  ),
-  div(
-    class = "nav-card",
-    h3(tags$a(href = "carga-enfermedad.html", "Carga de Enfermedad")),
-    p("DALYs de la OMS, mortalidad por cáncer e incidencia nacional estimada por IARC.")
-  ),
-  div(
-    class = "nav-card",
-    h3(tags$a(href = "materno-infantil/natalidad.html", "Materno-infantil")),
-    p("Natalidad, mortalidad infantil y vacunación, con el alcance y los años verificables en cada fuente.")
-  ),
-  div(
-    class = "nav-card",
-    h3(tags$a(href = "vigilancia/notificables.html", "Vigilancia")),
-    p("Eventos notificados y seguimiento de exceso de mortalidad; las limitaciones de frecuencia y estructura están identificadas en cada módulo.")
-  ),
-  div(
-    class = "nav-card",
-    h3(tags$a(href = "servicios-determinantes/recursos.html", "Servicios y determinantes")),
-    p("Registros de establecimientos y profesionales, egresos hospitalarios y determinantes censales; los datos pendientes de extracción se muestran explícitamente.")
-  ),
-  div(
-    class = "nav-card",
-    h3(tags$a(href = "remediar/index.html", "Remediar y gasto")),
-    p("Cambios en listados, exposición poblacional y evolución de la distribución de medicamentos esenciales.")
-  )
-)
-```
-
-## Tendencia nacional de mortalidad
-
-La línea resume la tasa ajustada por edad para todas las causas. El aumento de 2020–2021 coincide con la pandemia; la serie descriptiva no separa el efecto de COVID-19 de otros factores. El quiebre punteado señala el cambio de base de proyecciones del Censo 2010 al Censo 2022.
+## Indicadores sanitarios destacados
 
 ```{r}
-#| label: grafico-portada-tendencia
-#| fig-alt: "Serie de la tasa nacional ajustada por edad, todas las causas, de 2010 a 2024. Se señala el período de pandemia de 2020 a 2021 y el empalme de proyecciones censales de 2022."
-ggplot(serie_nacional, aes(x = anio, y = tasa_ajustada)) +
-  geom_line(color = "#264653", linewidth = 1) +
-  geom_point(color = "#2a9d8f", size = 2) +
-  geom_vline(xintercept = 2021.5, color = "#e76f51", linetype = "dashed") +
-  scale_x_continuous(breaks = seq(anio_min, anio_max, by = 2)) +
-  scale_y_continuous(labels = function(x) format(round(x), big.mark = ".", decimal.mark = ",")) +
-  labs(x = "Año", y = "Tasa ajustada por edad por 100.000 habitantes") +
-  theme_minimal(base_size = 12) +
-  theme(panel.grid.minor = element_blank())
-```
-
-## Resumen nacional por grupo de causas (`r anio_max`, ambos sexos) {#resumen-nacional}
-
-«Todas las causas» incluye defunciones fuera de los grupos que se muestran en esta tabla.
-
-```{r tabla-resumen-portada}
-resumen_2024 <- tasas[
-  anio == anio_max & cod_prov == "00" & sexo == "Ambos sexos"
-][order(orden), .(
-  grupo_causa,
-  rango_cie10,
-  defunciones,
-  pct_total = round(100 * defunciones / nac_total$defunciones, 2),
-  tasa_bruta,
-  tasa_ajustada,
-  ic_inf,
-  ic_sup
-)]
-
-resumen_visible <- copy(resumen_2024)
-resumen_visible[, `:=`(
-  defunciones = fmt_entero(defunciones),
-  pct_total = paste0(fmt_num(pct_total, 1), "%"),
-  tasa_bruta = fmt_num(tasa_bruta, 0),
-  tasa_ajustada = fmt_num(tasa_ajustada, 0),
-  ic_inf = fmt_num(ic_inf, 0),
-  ic_sup = fmt_num(ic_sup, 0)
-)]
-names(resumen_visible) <- c("Grupo de causas", "CIE-10", "Defunciones", "% del total",
-                            "Tasa bruta", "Tasa ajustada", "IC 95% inf.", "IC 95% sup.")
-htmltools::div(
-  class = "table-responsive",
-  htmltools::HTML(as.character(knitr::kable(resumen_visible, format = "html")))
+browsable(
+  div(
+    class = "kpi-grid",
+    div(
+      class = "kpi-card",
+      div(class = "kpi-label", paste0("Mortalidad ajustada nacional (", anio_mort, ")")),
+      div(class = "kpi-value", fmt_num(nac_total$tasa_ajustada, 1)),
+      div(
+        class = "kpi-note",
+        paste0("por 100.000 hab. · ", fmt_entero(nac_total$defunciones), " defunciones (DEIS)")
+      )
+    ),
+    div(
+      class = "kpi-card kpi-card--teal",
+      div(class = "kpi-label", paste0("Brecha provincial de mortalidad (", anio_mort, ")")),
+      div(class = "kpi-value", paste0(fmt_num(brecha_mort, 2), "×")),
+      div(
+        class = "kpi-note",
+        paste0(prov_max$nombre_corto, " (", fmt_num(prov_max$tasa_ajustada, 1), ") vs ",
+               prov_min$nombre_corto, " (", fmt_num(prov_min$tasa_ajustada, 1), ")")
+      )
+    ),
+    div(
+      class = "kpi-card kpi-card--amber",
+      div(class = "kpi-label", "Cobertura pública exclusiva (Censo 2022)"),
+      div(class = "kpi-value", paste0(fmt_num(nac_cob$pct_solo_publico, 1), "%")),
+      div(
+        class = "kpi-note",
+        paste0(fmt_entero(nac_cob$solo_publico), " personas · Máx. ", cob_max$nombre_corto,
+               " (", fmt_num(cob_max$pct_solo_publico, 1), "%)")
+      )
+    ),
+    div(
+      class = "kpi-card kpi-card--coral",
+      div(class = "kpi-label", "Evaluaciones ETS (CONETEC)"),
+      div(class = "kpi-value", fmt_entero(nrow(ets_dt))),
+      div(
+        class = "kpi-note",
+        paste0("informes oficiales (", min(ets_dt$anio, na.rm = TRUE), "–", max(ets_dt$anio, na.rm = TRUE), ") · ", ben_latest)
+      )
+    )
+  )
 )
 ```
 
-`r nota_fuente()`
+## Hallazgos y desigualdades territoriales
+
+::: {.obs-exec-two-col}
+::: {.obs-panel}
+### Desigualdades territoriales y demográficas
+
+- En **`r anio_mort`**, la tasa ajustada por edad de mortalidad general nacional fue **`r fmt_num(nac_total$tasa_ajustada, 1)`** por 100.000 habitantes (IC 95%: `r fmt_num(nac_total$ic_inf, 1)`–`r fmt_num(nac_total$ic_sup, 1)`).
+- La razón entre la jurisdicción con mayor tasa ajustada (**`r prov_max$nombre_corto`**: `r fmt_num(prov_max$tasa_ajustada, 1)`) y la menor (**`r prov_min$nombre_corto`**: `r fmt_num(prov_min$tasa_ajustada, 1)`) alcanza **`r fmt_num(brecha_mort, 2)` veces**.
+- Según el Censo 2022, **`r fmt_num(nac_cob$pct_solo_publico, 1)`%** de la población depende exclusivamente del subsector público, pero esa proporción oscila entre **`r fmt_num(cob_min$pct_solo_publico, 1)`%** (`r cob_min$nombre_corto`) y **`r fmt_num(cob_max$pct_solo_publico, 1)`%** (`r cob_max$nombre_corto`).
+- En aglomerados urbanos (EPH `r sin_cloacas$periodo`), **`r fmt_num(sin_cloacas$valor, 1)`%** de los hogares no accede a desagüe de inodoro a red pública (cloacas).
+:::
+
+::: {.obs-panel}
+### Actualizaciones y novedades de fuentes
+
+| Componente | Estado | Último corte verificado | Acceso directo |
+|---|---|---|---|
+| Defunciones y tasas provinciales (DEIS/INDEC) | <span class="obs-badge obs-badge-ok">Publicado</span> | `2010–`r anio_mort`` (`r fmt_entero(nrow(dt_mort))` registros) | [Estadísticas vitales](estadisticas-vitales/index.qmd) |
+| Boletines Epidemiológicos Nacionales (MSAL) | <span class="obs-badge obs-badge-info">Automatizado</span> | `r ben_latest` | [Boletines BEN](epidemiologia/boletines.qmd) |
+| Cobertura, Remediar y presupuesto | <span class="obs-badge obs-badge-ok">Publicado</span> | Censo 2022 / EPH `2016–2026` | [Medicamentos y ETS](medicamentos/index.qmd) |
+| Repositorio ETS oficial (CONETEC) | <span class="obs-badge obs-badge-ok">Publicado</span> | `r fmt_entero(nrow(ets_dt))` informes (`2019–2026`) | [Evaluaciones CONETEC](medicamentos/ets.qmd) |
+| Determinantes de condiciones de vida (EPH) | <span class="obs-badge obs-badge-ok">Publicado</span> | 1.º sem. `2026` (31 aglomerados) | [Determinantes](determinantes/index.qmd) |
+
+Última actualización registrada del repositorio: **`r fecha_act`**. Consultá las brechas abiertas y limitaciones en [Pendientes](docs/pendientes.qmd).
+:::
+:::
+
+## Dimensiones del Observatorio
+
+```{r}
+browsable(
+  div(
+    class = "obs-module-grid",
+    div(
+      class = "obs-module-card",
+      div(
+        div(class = "obs-module-kicker", "Dimensión B"),
+        div(class = "obs-module-title", "Estadísticas vitales y demografía"),
+        div(class = "obs-module-desc", "Mortalidad general y por causas CIE-10 ajustada por edad, mapas provinciales, tendencias 2010–2024, calidad de registro y demografía.")
+      ),
+      div(class = "obs-module-links",
+          tags$a(href = "estadisticas-vitales/index.html", "Panorama →"),
+          tags$a(href = "mortalidad/mapa.html", "Mapa →"),
+          tags$a(href = "mortalidad/tendencias.html", "Tendencias →"))
+    ),
+    div(
+      class = "obs-module-card accent-epi",
+      div(
+        div(class = "obs-module-kicker", "Dimensión C"),
+        div(class = "obs-module-title", "Epidemiología y situación sanitaria"),
+        div(class = "obs-module-desc", "Sistema automatizado de Boletines Epidemiológicos Nacionales (BEN), carga de enfermedad OMS (DALYs), cáncer, ENT y eventos notificables.")
+      ),
+      div(class = "obs-module-links",
+          tags$a(href = "epidemiologia/index.html", "Panorama →"),
+          tags$a(href = "epidemiologia/boletines.html", "Boletines BEN →"),
+          tags$a(href = "daly.html", "DALYs →"))
+    ),
+    div(
+      class = "obs-module-card accent-sis",
+      div(
+        div(class = "obs-module-kicker", "Dimensión D"),
+        div(class = "obs-module-title", "Sistema de salud y servicios"),
+        div(class = "obs-module-desc", "Cobertura sanitaria según Censo 2022 y serie EPH 2016–2026, infraestructura REFES, recursos humanos y egresos.")
+      ),
+      div(class = "obs-module-links",
+          tags$a(href = "sistema-salud/index.html", "Panorama →"),
+          tags$a(href = "sistema-salud/cobertura.html", "Cobertura →"),
+          tags$a(href = "servicios-determinantes/recursos.html", "Recursos →"))
+    ),
+    div(
+      class = "obs-module-card accent-med",
+      div(
+        div(class = "obs-module-kicker", "Dimensión E"),
+        div(class = "obs-module-title", "Medicamentos y tecnologías sanitarias"),
+        div(class = "obs-module-desc", "Monitor del Programa Remediar (2021 vs 2026), población expuesta, botiquines, presupuesto ONP y repositorio oficial de ETS de CONETEC.")
+      ),
+      div(class = "obs-module-links",
+          tags$a(href = "medicamentos/index.html", "Panorama →"),
+          tags$a(href = "remediar/index.html", "Remediar →"),
+          tags$a(href = "medicamentos/ets.html", "ETS CONETEC →"))
+    ),
+    div(
+      class = "obs-module-card accent-det",
+      div(
+        div(class = "obs-module-kicker", "Dimensión F"),
+        div(class = "obs-module-title", "Determinantes sociales y ambientales"),
+        div(class = "obs-module-desc", "Vivienda, hacinamiento, agua de red, cloacas, gas, cercanía a basurales, zonas inundables y clima educativo en aglomerados urbanos.")
+      ),
+      div(class = "obs-module-links",
+          tags$a(href = "determinantes/index.html", "Indicadores EPH →"),
+          tags$a(href = "servicios-determinantes/determinantes.html", "Brechas censales →"))
+    ),
+    div(
+      class = "obs-module-card accent-bib",
+      div(
+        div(class = "obs-module-kicker", "Dimensión G"),
+        div(class = "obs-module-title", "Biblioteca de evidencia"),
+        div(class = "obs-module-desc", "Catálogo transversal de informes técnicos oficiales, evaluaciones de tecnologías, boletines epidemiológicos y referencias metodológicas.")
+      ),
+      div(class = "obs-module-links",
+          tags$a(href = "biblioteca/index.html", "Explorar catálogo →"))
+    ),
+    div(
+      class = "obs-module-card",
+      div(
+        div(class = "obs-module-kicker", "Dimensión H"),
+        div(class = "obs-module-title", "Fuentes y metodología"),
+        div(class = "obs-module-desc", "Definiciones de indicadores, numeradores, denominadores, fórmulas, empalmes censales, validaciones, limitaciones y brechas pendientes.")
+      ),
+      div(class = "obs-module-links",
+          tags$a(href = "metodologia/index.html", "Marco metodológico →"),
+          tags$a(href = "fuentes.html", "Fuentes →"),
+          tags$a(href = "docs/pendientes.html", "Pendientes →"))
+    )
+  )
+)
+```

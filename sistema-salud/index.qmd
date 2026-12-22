@@ -1,0 +1,75 @@
+---
+title: "Sistema de salud y servicios sanitarios"
+subtitle: "Cobertura sanitaria poblacional (Censo 2022 y EPH), infraestructura hospitalaria, recursos humanos y utilización de servicios"
+---
+
+```{r}
+library(data.table)
+library(htmltools)
+
+source("../R/site_helpers.R")
+
+exp_prov <- readRDS(ruta_proyecto("data/processed/remediar_exposicion_prov.rds"))
+eph <- readRDS(ruta_proyecto("data/processed/remediar_eph_serie.rds"))
+
+nac <- exp_prov[cod_prov == "00"][1]
+ult_eph <- eph[order(-orden)][1]
+```
+
+::: {.obs-breadcrumb}
+[Inicio](../index.html) / Sistema de salud y servicios sanitarios
+:::
+
+Este módulo reúne indicadores de aseguramiento y segmentación de cobertura en Argentina, así como las líneas de trabajo sobre establecimientos asistenciales, capacidad instalada, dotación de recursos humanos y egresos hospitalarios.
+
+## Indicadores de cobertura vigentes
+
+```{r}
+browsable(
+  div(
+    class = "kpi-grid",
+    div(
+      class = "kpi-card",
+      div(class = "kpi-label", "Población nacional (Censo 2022)"),
+      div(class = "kpi-value", paste0(fmt_num(nac$pob_total / 1e6, 2), " M")),
+      div(class = "kpi-note", "Población en viviendas particulares analizada por INDEC")
+    ),
+    div(
+      class = "kpi-card kpi-card--amber",
+      div(class = "kpi-label", "Sólo cobertura pública (Censo 2022)"),
+      div(class = "kpi-value", paste0(fmt_num(nac$pct_solo_publico, 1), "%")),
+      div(class = "kpi-note", paste0(fmt_entero(nac$solo_publico), " personas sin obra social ni prepaga ni plan estatal"))
+    ),
+    div(
+      class = "kpi-card kpi-card--coral",
+      div(class = "kpi-label", "Sin obra social ni prepaga (Censo 2022)"),
+      div(class = "kpi-value", paste0(fmt_num(nac$pct_sin_os_prepaga, 1), "%")),
+      div(class = "kpi-note", "Incluye programas estatales de salud (Incluir Salud / PAMI no aplicable)")
+    ),
+    div(
+      class = "kpi-card kpi-card--teal",
+      div(class = "kpi-label", paste0("EPH 31 aglomerados (", ult_eph$periodo, ")")),
+      div(class = "kpi-value", paste0(fmt_num(ult_eph$pct_solo_sistema_publico, 1), "%")),
+      div(class = "kpi-note", "Cobertura exclusiva del sistema público en población urbana")
+    )
+  )
+)
+```
+
+## Submódulos del sistema sanitario
+
+| Componente | Fuentes y alcance | Estado | Acceso |
+|---|---|---|---|
+| **Cobertura sanitaria provincial y urbana** | Censo 2022 (24 jurisdicciones) y EPH INDEC (`2016–2026`, 31 aglomerados) | <span class="obs-badge obs-badge-ok">Activo</span> | [Ver cobertura](cobertura.html) |
+| **Establecimientos y recursos humanos** | REFES / SISA y REFEPS (Ministerio de Salud de la Nación) | <span class="obs-badge obs-badge-warn">Pendiente</span> | [Ver recursos](../servicios-determinantes/recursos.html) |
+| **Egresos hospitalarios y capacidad** | DEIS — Estadísticas hospitalarias | <span class="obs-badge obs-badge-warn">Pendiente</span> | [Ver egresos](../servicios-determinantes/egresos.html) |
+| **Financiamiento y gasto en medicamentos** | ONP — Ejecución físico-financiera CUS Medicamentos | <span class="obs-badge obs-badge-ok">Parcial (2018–2019)</span> | [Ver presupuesto](../remediar/presupuesto.html) |
+
+*Nota sobre alcance: las comparaciones entre el Censo Nacional 2022 y la EPH deben contemplar que la EPH releva únicamente 31 aglomerados urbanos.*
+
+```{r}
+nota_fuente(
+  "INDEC — Censo Nacional de Población, Hogares y Viviendas 2022 y Encuesta Permanente de Hogares (EPH).",
+  "data/processed/remediar_exposicion_prov.rds"
+)
+```

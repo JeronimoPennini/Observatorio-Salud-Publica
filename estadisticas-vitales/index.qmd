@@ -1,0 +1,112 @@
+---
+title: "Estadísticas vitales y demografía"
+subtitle: "Mortalidad general y por causas CIE-10, calidad de registro, mortalidad infantil y estructura poblacional (2010–2024)"
+---
+
+```{r}
+library(data.table)
+library(plotly)
+library(htmltools)
+
+source("../R/site_helpers.R")
+
+dt_mort <- cargar_tasas_mortalidad()
+pob <- readRDS(ruta_proyecto("data/processed/poblacion_limpia.rds"))
+cal_nac <- fread(ruta_proyecto("data/processed/calidad_mortalidad_nacional.csv"))
+
+anio_ult <- max(dt_mort$anio, na.rm = TRUE)
+nac_ult <- dt_mort[anio == anio_ult & cod_prov == "00" & sexo == "Ambos sexos" & cod_causa == "total"][1]
+nac_2010 <- dt_mort[anio == min(dt_mort$anio) & cod_prov == "00" & sexo == "Ambos sexos" & cod_causa == "total"][1]
+
+cal_ult <- cal_nac[anio == anio_ult][1]
+pob_ult <- sum(pob[anio == anio_ult & sexo == "Ambos sexos", poblacion], na.rm = TRUE)
+```
+
+::: {.obs-breadcrumb}
+[Inicio](../index.html) / Estadísticas vitales y demografía
+:::
+
+Esta dimensión agrupa los análisis de mortalidad general y específica, calidad del registro estadístico, indicadores materno-infantiles y evolución demográfica de la Argentina entre `2010` y `` `r anio_ult` ``.
+
+## Indicadores principales (`r anio_ult`)
+
+```{r}
+browsable(
+  div(
+    class = "kpi-grid",
+    div(
+      class = "kpi-card",
+      div(class = "kpi-label", paste0("Defunciones registradas (", anio_ult, ")")),
+      div(class = "kpi-value", fmt_entero(nac_ult$defunciones)),
+      div(class = "kpi-note", "Total nacional analizado (DEIS, registros con jurisdicción, edad y sexo válidos)")
+    ),
+    div(
+      class = "kpi-card kpi-card--teal",
+      div(class = "kpi-label", paste0("Tasa bruta / ajustada (", anio_ult, ")")),
+      div(class = "kpi-value", paste0(fmt_num(nac_ult$tasa_bruta, 1), " / ", fmt_num(nac_ult$tasa_ajustada, 1))),
+      div(class = "kpi-note", paste0("por 100.000 hab. (en 2010 ajustada: ", fmt_num(nac_2010$tasa_ajustada, 1), ")"))
+    ),
+    div(
+      class = "kpi-card kpi-card--amber",
+      div(class = "kpi-label", paste0("Causas mal definidas R00–R99 (", anio_ult, ")")),
+      div(class = "kpi-value", paste0(fmt_num(cal_ult$pct_mal_definidas, 2), "%")),
+      div(class = "kpi-note", "Proporción nacional sobre total de defunciones")
+    ),
+    div(
+      class = "kpi-card",
+      div(class = "kpi-label", paste0("Población proyectada INDEC (", anio_ult, ")")),
+      div(class = "kpi-value", paste0(fmt_num(pob_ult / 1e6, 2), " M")),
+      div(class = "kpi-note", "Proyecciones base Censo 2022 (2022–2024) empalmadas con base Censo 2010")
+    )
+  )
+)
+```
+
+## Secciones y tableros disponibles
+
+| Submódulo | Descripción | Estado | Acceso |
+|---|---|---|---|
+| **Mortalidad: Mapa provincial** | Mapa `leaflet` por tasa ajustada, sexo, causa CIE-10 y año (`2010–2024`) | <span class="obs-badge obs-badge-ok">Activo</span> | [Abrir mapa](../mortalidad/mapa.html) |
+| **Mortalidad: Tendencias** | Series provinciales `plotly` y comparación contra Total País | <span class="obs-badge obs-badge-ok">Activo</span> | [Abrir tendencias](../mortalidad/tendencias.html) |
+| **Análisis territorial e histórico** | Patrones temporales, pandemia COVID-19 y perfiles por provincia | <span class="obs-badge obs-badge-ok">Activo</span> | [Ver análisis](../mortalidad/analisis.html) |
+| **Causas específicas CIE-10** | 26 subgrupos priorizados de mortalidad (`2010–2024`) | <span class="obs-badge obs-badge-ok">Activo</span> | [Ver causas](../mortalidad/causas-especificas.html) |
+| **Causas externas** | Suicidios, accidentes de tránsito, agresiones y eventos no intencionales | <span class="obs-badge obs-badge-ok">Activo</span> | [Ver externas](../mortalidad/causas-externas.html) |
+| **Calidad de registro** | Causas mal definidas (`R00–R99`) y omisión de edad/sexo por jurisdicción | <span class="obs-badge obs-badge-ok">Activo</span> | [Ver calidad](../mortalidad/calidad.html) |
+| **Tablas y descarga CSV** | Tabla filtrable `reactable` completa (`11.250` filas) | <span class="obs-badge obs-badge-ok">Activo</span> | [Ver tablas](../mortalidad/tablas.html) |
+| **AVPP y mortalidad evitable** | En desarrollo metodológico según tabla DEIS y grupos etarios | <span class="obs-badge obs-badge-warn">Pendiente</span> | [AVPP](../mortalidad/avpp.html) · [Evitable](../mortalidad/evitable.html) |
+| **Natalidad, mortalidad infantil y materna** | Series DEIS pendientes de armonización territorial | <span class="obs-badge obs-badge-warn">Pendiente</span> | [Natalidad](../materno-infantil/natalidad.html) · [Infantil](../materno-infantil/mortalidad-infantil.html) |
+
+## Estructura demográfica nacional (`2010` vs `r anio_ult`)
+
+Comparación de la distribución porcentual de la población argentina por grandes grupos de edad y sexo utilizada como denominador en todas las tasas del Observatorio.
+
+```{r}
+est <- pob[cod_prov == "00" & anio %in% c(2010L, anio_ult) & sexo %in% c("Varones", "Mujeres")]
+tot_anio <- est[, .(tot = sum(poblacion)), by = anio]
+est <- merge(est, tot_anio, by = "anio")
+est[, pct := round(100 * poblacion / tot, 2)]
+est[, pct_piramide := fifelse(sexo == "Varones", -pct, pct)]
+est[, edad_lbl := sub("^0[1-5]\\.\\s*", "", grupo_edad_5)]
+est[, anio_lbl := fifelse(anio == 2010L, "2010 (base Censo 2010)", paste0(anio, " (base Censo 2022)"))]
+
+plot_ly(est, y = ~edad_lbl, x = ~pct, color = ~anio_lbl, facet_col = NULL,
+        type = "bar", orientation = "h",
+        split = ~paste(sexo, anio_lbl, sep = " · "),
+        hovertemplate = "%{y}<br>%{fullData.name}: %{x:.2f}%<extra></extra>") %>%
+  layout(
+    barmode = "group",
+    title = paste0("Participación porcentual por grupo de edad y sexo (2010 vs ", anio_ult, ")"),
+    xaxis = list(title = "% sobre población total del año"),
+    yaxis = list(title = "Grupo etario"),
+    legend = list(orientation = "h", y = -0.22)
+  )
+```
+
+*Nota metodológica: la serie 2010–2021 utiliza las proyecciones INDEC base Censo 2010 y 2022–2024 utiliza la base Censo 2022. El detalle completo de fórmulas, ponderadores OMS 2000–2025, exclusiones y validaciones se encuentra en [Metodología de mortalidad](../mortalidad/metodologia.html).*
+
+```{r}
+nota_fuente(
+  paste0("DEIS (defunciones 2010–", anio_ult, ") e INDEC (proyecciones provinciales Censo 2010 y Censo 2022)."),
+  "data/processed/mortalidad_tasas.rds"
+)
+```

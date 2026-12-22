@@ -1,0 +1,79 @@
+{
+  "ejecuciones": [
+    {
+      "timestamp_utc": "2026-12-18T18:46:03+00:00",
+      "years_solicitados": [
+        2026
+      ],
+      "max_per_year": 3,
+      "detectados_en_portal": 3,
+      "nuevos": 0,
+      "modificados": 0,
+      "sin_cambios": 3,
+      "errores_descarga": 0,
+      "errores_escaneo": [],
+      "total_indexados": 3,
+      "total_indicadores": 154
+    },
+    {
+      "timestamp_utc": "2026-12-18T18:46:00+00:00",
+      "years_solicitados": [
+        2026
+      ],
+      "max_per_year": 3,
+      "detectados_en_portal": 3,
+      "nuevos": 0,
+      "modificados": 0,
+      "sin_cambios": 3,
+      "errores_descarga": 0,
+      "errores_escaneo": [],
+      "total_indexados": 3,
+      "total_indicadores": 154
+    },
+    {
+      "timestamp_utc": "2026-12-18T18:45:22+00:00",
+      "years_solicitados": [
+        2026
+      ],
+      "max_per_year": 3,
+      "detectados_en_portal": 3,
+      "nuevos": 0,
+      "modificados": 0,
+      "sin_cambios": 3,
+      "errores_descarga": 0,
+      "errores_escaneo": [],
+      "total_indexados": 3,
+      "total_indicadores": 164
+    },
+    {
+      "timestamp_utc": "2026-12-18T18:44:10+00:00",
+      "years_solicitados": [
+        2026
+      ],
+      "max_per_year": 3,
+      "detectados_en_portal": 3,
+      "nuevos": 3,
+      "modificados": 0,
+      "sin_cambios": 0,
+      "errores_descarga": 0,
+      "errores_escaneo": [],
+      "total_indexados": 3,
+      "total_indicadores": 159
+    }
+  ],
+  "ultima_ejecucion": {
+    "timestamp_utc": "2026-12-18T18:46:03+00:00",
+    "years_solicitados": [
+      2026
+    ],
+    "max_per_year": 3,
+    "detectados_en_portal": 3,
+    "nuevos": 0,
+    "modificados": 0,
+    "sin_cambios": 3,
+    "errores_descarga": 0,
+    "errores_escaneo": [],
+    "total_indexados": 3,
+    "total_indicadores": 154
+  }
+}

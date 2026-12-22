@@ -17,3 +17,8 @@ renv/python/
 renv/staging/
 
 **/*.quarto_ipynb
+
+# Python temporales y caché de pruebas
+__pycache__/
+*.py[cod]
+.pytest_cache/

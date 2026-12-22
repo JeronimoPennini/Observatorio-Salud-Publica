@@ -23,8 +23,16 @@ c1_raw <- as.data.table(read_excel(
 names(c1_raw) <- c("cod", "jurisdiccion", "pob_total", "obra_social_prepaga", "plan_estatal", "solo_publico")
 
 c1_clean <- c1_raw[trimws(jurisdiccion) == "Total" | grepl("^[0-9]+$", trimws(cod))]
+c1_clean[, jurisdiccion_norm := trimws(sub("\\s*\\([0-9]+\\)$", "", trimws(jurisdiccion)))]
+# Mapear por nombre canónico porque el Cuadro 1 oficial de INDEC tiene invertidos
+# los códigos 90 (Tierra del Fuego) y 94 (Tucumán) respecto al catálogo estándar.
+mapa_c1_prov <- c(
+  "Total" = "00",
+  stats::setNames(cat_prov$cod_prov, cat_prov$nombre_prov)
+)
+c1_clean[, cod_prov := unname(mapa_c1_prov[jurisdiccion_norm])]
+stopifnot(!any(is.na(c1_clean$cod_prov)), length(unique(c1_clean$cod_prov)) == 25L)
 c1_clean[, jurisdiccion := trimws(jurisdiccion)]
-c1_clean[, cod_prov := fifelse(jurisdiccion == "Total", "00", sprintf("%02d", as.integer(trimws(cod))))]
 cols_num <- c("pob_total", "obra_social_prepaga", "plan_estatal", "solo_publico")
 for (cn in cols_num) c1_clean[, (cn) := as.numeric(get(cn))]
 

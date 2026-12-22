@@ -1,0 +1,2176 @@
+{
+  "version_esquema": "1.0.0",
+  "actualizado_en": "2026-12-18T18:46:03+00:00",
+  "total_eventos": 69,
+  "eventos": [
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Influenza",
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 81,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Síntesis de la información nacional destacada",
+        "Unidades de Monitoreo Ambulatorio de ETI",
+        "Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave -IRAG",
+        "Vigilancia epidemiológica",
+        "Vacunación antigripal",
+        "Tratamiento antiviral"
+      ],
+      "fragmento_respaldo": "Dentro de los eventos priorizados, se desarrolla la vigilancia de las infecciones respiratorias agudas, con información sobre la situación regional de influenza y otros virus respiratorios, la síntesis de la situación nacional y la vigilancia centinela de virus respiratorios priorizados, a través de las Unidades de Mon",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Dengue",
+      "jurisdicciones": [
+        "Total País",
+        "CABA",
+        "Córdoba"
+      ],
+      "menciones": 60,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        2,
+        3,
+        4,
+        5,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        34,
+        48,
+        49,
+        70
+      ],
+      "secciones": [
+        "Cuerpo general del boletín",
+        "Sobre este BEN",
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Estimación de escenarios epidemiológicos nacionales para la temporada de Dengue. Período 2025-2026",
+        "Situación epidemiológica de otros Arbovirus",
+        "Enfermedades arbovirales (chikungunya, dengue y Zika) - Situación mundial",
+        "Enfermedad por el virus del Ébola causada por el virus Bundibugyo – República Democrática del Congo",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”"
+      ],
+      "fragmento_respaldo": "Boletín Epidemiológico Nacional N°838, SE 48, Año 2026 2 Sobre la autoría del boletín Todos los apartados de este boletín fueron elaborados por el personal de la Dirección de Epidemiología del Ministerio de Salud de la Nación en conjunto con otras áreas, direcciones, instituciones o servicios que se especifican a conti",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre amarilla",
+      "jurisdicciones": [
+        "San Luis"
+      ],
+      "menciones": 59,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        34,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Situación epidemiológica de otros Arbovirus",
+        "Alerta Epidemiológica Fiebre amarilla en la Región de las Américas"
+      ],
+      "fragmento_respaldo": "Por su parte, las alertas y comunicaciones internacionales incluyen información sobre la situación epidemiológica regional de sarampión, la situación mundial de las enfermedades arbovirales —chikungunya, dengue y Zika—, la enfermedad por el virus del Ébola causada por el virus Bundibugyo en la República Democrática del",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Virus Sincicial Respiratorio (VSR)",
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 34,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Unidades de Monitoreo Ambulatorio de ETI",
+        "Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave -IRAG",
+        "Vigilancia epidemiológica",
+        "Vacunación antigripal"
+      ],
+      "fragmento_respaldo": "La positividad del VSR aumentó en el Caribe (9,2%), particularmente en Cuba (39,3%), y se mantuvo elevada aunque con tendencia descendente en América Central (11,7%); fue baja en Brasil y el Cono Sur (1,8%), la subregión Andina (2,8%) y América del Norte (1,6%).",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Sarampión",
+      "jurisdicciones": [
+        "Total País",
+        "Neuquén"
+      ],
+      "menciones": 33,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        2,
+        4,
+        5,
+        9,
+        36,
+        37,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        47
+      ],
+      "secciones": [
+        "Cuerpo general del boletín",
+        "Sobre este BEN",
+        "Utilidad para la vigilancia epidemiológica",
+        "Acciones en curso",
+        "Recomendaciones para los equipos de salud",
+        "Medidas ante casos y contactos",
+        "Sarampión - Situación epidemiológica regional"
+      ],
+      "fragmento_respaldo": "Sarampión Del Ministerio de Salud de La Nación, Dirección de Control de Enfermedades Inmunoprevenibles (DCEI).",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "COVID-19",
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 32,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Unidades de Monitoreo Ambulatorio de ETI",
+        "Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave -IRAG",
+        "Vigilancia epidemiológica",
+        "Vacunación antigripal"
+      ],
+      "fragmento_respaldo": "La circulación de SARS-CoV-2 mostró una tendencia ascendente en Brasil y el Cono Sur (8,6%) y en la subregión Andina (6,7%), con valores elevados en Argentina, Bolivia, Brasil y Perú, mientras que se mantuvo baja en el resto de la Región.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Chikungunya",
+      "jurisdicciones": [
+        "Total País",
+        "Salta",
+        "Jujuy",
+        "Tucumán"
+      ],
+      "menciones": 26,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        26,
+        27,
+        33,
+        34,
+        48,
+        49
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Estimación de escenarios epidemiológicos nacionales para la temporada de Dengue. Período 2025-2026",
+        "Situación epidemiológica de otros Arbovirus",
+        "Enfermedades arbovirales (chikungunya, dengue y Zika) - Situación mundial",
+        "Enfermedad por el virus del Ébola causada por el virus Bundibugyo – República Democrática del Congo"
+      ],
+      "fragmento_respaldo": "Se presenta además la situación de dengue en Argentina al inicio de la temporada 2026/2027, la estimación de escenarios epidemiológicos nacionales para la temporada 2025-2026 y la situación de fiebre chikungunya y otros arbovirus en el país.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Zika",
+      "jurisdicciones": [
+        "San Luis",
+        "Total País"
+      ],
+      "menciones": 17,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        26,
+        27,
+        34,
+        48,
+        49
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Situación epidemiológica de otros Arbovirus",
+        "Enfermedades arbovirales (chikungunya, dengue y Zika) - Situación mundial",
+        "Enfermedad por el virus del Ébola causada por el virus Bundibugyo – República Democrática del Congo"
+      ],
+      "fragmento_respaldo": "Por su parte, las alertas y comunicaciones internacionales incluyen información sobre la situación epidemiológica regional de sarampión, la situación mundial de las enfermedades arbovirales —chikungunya, dengue y Zika—, la enfermedad por el virus del Ébola causada por el virus Bundibugyo en la República Democrática del",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Enfermedad Tipo Influenza (ETI)",
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 14,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        11,
+        13,
+        16,
+        19,
+        20,
+        23
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Síntesis de la información nacional destacada",
+        "Unidades de Monitoreo Ambulatorio de ETI",
+        "Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave -IRAG",
+        "Vigilancia epidemiológica",
+        "Tratamiento antiviral"
+      ],
+      "fragmento_respaldo": "Dentro de los eventos priorizados, se desarrolla la vigilancia de las infecciones respiratorias agudas, con información sobre la situación regional de influenza y otros virus respiratorios, la síntesis de la situación nacional y la vigilancia centinela de virus respiratorios priorizados, a través de las Unidades de Mon",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre de Oropouche",
+      "jurisdicciones": [
+        "San Luis"
+      ],
+      "menciones": 6,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        26,
+        27,
+        34
+      ],
+      "secciones": [
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "fragmento_respaldo": "En relación con Oropouche, hasta la SE 24/2026 se confirmaron 55 casos por laboratorio, en comparación con los 11.866 casos reportados en el mismo período de 2025, sin registrarse defunciones para el año en curso.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Ofidismo / Accidentes con animales ponzoñosos",
+      "jurisdicciones": [],
+      "menciones": 3,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        9
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "por Phoneutria (Foneutrismo) 5 5 Con magnitud baja Con magnitud baja Cisticercosis 9 8 Con magnitud baja Con magnitud baja Escorpionismo o Alacranismo 5008 6502 En aumento Por encima de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "Sífilis",
+      "jurisdicciones": [],
+      "menciones": 3,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        9
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Sífilis Congénita 886 819 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Bronquiolitis en menores de 2 años",
+      "jurisdicciones": [],
+      "menciones": 2,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        12
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada"
+      ],
+      "fragmento_respaldo": "Boletín Epidemiológico Nacional N°838, SE 48, Año 2026 12 Las bronquiolitis en menores de 2 años permanecen dentro de los niveles esperados para 2026.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Neumonía",
+      "jurisdicciones": [],
+      "menciones": 2,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        11,
+        21
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Vacunación antigripal"
+      ],
+      "fragmento_respaldo": "Los casos de neumonía presentaron un aumento desde la SE8, permaneciendo en zona de alerta desde la SE15 hasta la SE22.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Coqueluche (tos convulsa)",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        9
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Fuente: Elaboración propia de la Dirección de Epidemiología en base a datos del Sistema Nacional de Vigilancia de la Salud SNVS 2.0 Grupo Evento Mediana Acumulado 2022-2025 Acumulado 2026 SE47 En lo que va del año, el evento se encuentra… En las últimas 4 semanas el evento se encuentra… Tendencia 2022-2026 Coqueluche (",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Leptospirosis",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        9
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Leptospirosis 140 243 Por encima de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Meningoencefalitis / Enfermedad meningocócica",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        9
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Febril Exantemática-EFE (Rubéola) 0 0 Con magnitud baja Con magnitud baja Meningitis - Meningoencefalitis 774 825 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Eventos emergentes / alertas internacionales",
+      "enfermedad": "Mpox (viruela símica)",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        9
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "p/ la Salud Pública Viruela símica (mpox) 357 32 Por debajo de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Psitacosis",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        9
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Psitacosis 75 90 En aumento Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Rabia",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        9
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "zoonóticas animales Rabia animal 122 160 En aumento Por encima de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Enfermedades transmitidas por alimentos y agua",
+      "enfermedad": "Triquinosis",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        9
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "por alimentos Trichinellosis (Triquinosis) 434 663 Por encima de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-838-SE48-2026",
+      "numero_ben": 838,
+      "anio": 2026,
+      "semana_epidemiologica": 48,
+      "fecha_publicacion": "14/12/2026",
+      "periodo_referencia": "Desde 29/11 al 05/12",
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "Tuberculosis",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        9
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Tuberculosis y lepra Tuberculosis 11748 13954 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_838_se_48_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Influenza",
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 119,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Neumonía",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Vigilancia Universal de Virus Respiratorios en personas internadas y fallecidas",
+        "Subtipificación y caracterización genómica de Influenza en el Laboratorio Nacional de Referencia",
+        "caracterización de casos de influenza recibidos en el lnr desde se1 a se 45/2026.",
+        "Vigilancia Genómica de SARS-CoV-2: actualización de la situación del linaje PJ.2.1 en Argentina",
+        "Recomendaciones para la prevención y control de infecciones respiratorias agudas"
+      ],
+      "fragmento_respaldo": "Dentro de los eventos priorizados, se desarrolla la vigilancia de las infecciones respiratorias agudas, con información sobre la situación regional de influenza y otros virus respiratorios, la síntesis de la situación nacional y la vigilancia clínica de enfermedad tipo influenza, neumonía y bronquiolitis.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Dengue",
+      "jurisdicciones": [
+        "Total País",
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 52,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        2,
+        4,
+        5,
+        6,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        46,
+        85,
+        91
+      ],
+      "secciones": [
+        "Cuerpo general del boletín",
+        "Sobre este BEN",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”",
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Estimación de escenarios epidemiológicos nacionales para la temporada de Dengue. Período 2025-2026",
+        "Situación de Fiebre Chikungunya en Argentina",
+        "Situación epidemiológica de otros Arbovirus",
+        "Salta: Dengue",
+        "Curso “Vigilancia y notificación de dengue - 3°"
+      ],
+      "fragmento_respaldo": "Boletín Epidemiológico Nacional N°837, SE 47, Año 2026 2 Sobre la autoría del boletín Todos los apartados de este boletín fueron elaborados por el personal de la Dirección de Epidemiología del Ministerio de Salud de la Nación en conjunto con otras áreas, direcciones, instituciones o servicios que se especifican a conti",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "COVID-19",
+      "jurisdicciones": [
+        "Total País",
+        "Buenos Aires"
+      ],
+      "menciones": 33,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        12,
+        13,
+        14,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        30,
+        31,
+        32,
+        48,
+        81,
+        82
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Vigilancia Universal de Virus Respiratorios en personas internadas y fallecidas",
+        "Subtipificación y caracterización genómica de Influenza en el Laboratorio Nacional de Referencia",
+        "Vigilancia Genómica de SARS-CoV-2: actualización de la situación del linaje PJ.2.1 en Argentina",
+        "Recomendaciones para la prevención y control de infecciones respiratorias agudas",
+        "Situación nacional actual",
+        "Alerta"
+      ],
+      "fragmento_respaldo": "Se suma una actualización de la vigilancia genómica de SARS-CoV-2, centrada en la situación del linaje PJ.2.1 en Argentina.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Sarampión",
+      "jurisdicciones": [
+        "Neuquén",
+        "Total País"
+      ],
+      "menciones": 20,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        6,
+        10,
+        78,
+        79,
+        80,
+        81
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”",
+        "Utilidad para la vigilancia epidemiológica",
+        "ESTADOS UNIDOS DE AMÉRICA18",
+        "MÉXICO3F",
+        "PERU3F",
+        "Alerta"
+      ],
+      "fragmento_respaldo": "Se incorporan además un informe especial sobre un caso confirmado de sarampión en un viajero internacional residente en Neuquén y una alerta regional sobre la emergencia de enterobacterales productores de múltiples carbapenemasas.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Enfermedades transmitidas por alimentos y agua",
+      "enfermedad": "Diarreas agudas",
+      "jurisdicciones": [
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán",
+        "Total País"
+      ],
+      "menciones": 19,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        47,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Diarreas agudas en Argentina",
+        "Situación nacional actual",
+        "Situación nacional según región y provincia",
+        "Medidas preventivas",
+        "Medidas ante casos y contactos"
+      ],
+      "fragmento_respaldo": "Sobre este BEN En esta edición del Boletín Epidemiológico Nacional se presenta una actualización de los principales eventos bajo vigilancia, con especial atención a las infecciones respiratorias agudas, dengue y otros arbovirus, y diarreas agudas.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Virus Sincicial Respiratorio (VSR)",
+      "jurisdicciones": [],
+      "menciones": 19,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        12,
+        13,
+        14,
+        18,
+        20,
+        21,
+        23,
+        24,
+        32
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Vigilancia Universal de Virus Respiratorios en personas internadas y fallecidas",
+        "Subtipificación y caracterización genómica de Influenza en el Laboratorio Nacional de Referencia",
+        "Recomendaciones para la prevención y control de infecciones respiratorias agudas"
+      ],
+      "fragmento_respaldo": "Para esta última, se consideran las detecciones de SARS-CoV-2 e influenza (según tipo, subtipo y linaje) notificadas con modalidad nominal en los eventos del SNVS destinados a tal fin, tanto centinela como no centinela, así como las detecciones de Virus Sincicial Respiratorio (VSR) y otros virus respiratorios notificad",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Enfermedad Tipo Influenza (ETI)",
+      "jurisdicciones": [],
+      "menciones": 17,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        31,
+        32,
+        35
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Neumonía",
+        "Recomendaciones para la prevención y control de infecciones respiratorias agudas"
+      ],
+      "fragmento_respaldo": "Dentro de los eventos priorizados, se desarrolla la vigilancia de las infecciones respiratorias agudas, con información sobre la situación regional de influenza y otros virus respiratorios, la síntesis de la situación nacional y la vigilancia clínica de enfermedad tipo influenza, neumonía y bronquiolitis.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Ofidismo / Accidentes con animales ponzoñosos",
+      "jurisdicciones": [
+        "Total País",
+        "CABA",
+        "Buenos Aires",
+        "Catamarca",
+        "Chaco",
+        "Chubut",
+        "Córdoba",
+        "Corrientes",
+        "Entre Ríos",
+        "Formosa",
+        "Jujuy",
+        "La Pampa",
+        "La Rioja",
+        "Mendoza",
+        "Misiones",
+        "Neuquén",
+        "Río Negro",
+        "Salta",
+        "San Juan",
+        "San Luis",
+        "Santa Cruz",
+        "Santa Fe",
+        "Tucumán"
+      ],
+      "menciones": 16,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        2,
+        5,
+        10,
+        58,
+        59,
+        61,
+        75
+      ],
+      "secciones": [
+        "Cuerpo general del boletín",
+        "Sobre este BEN",
+        "Utilidad para la vigilancia epidemiológica",
+        "Situación de ofidismo en general en Argentina",
+        "Conclusiones"
+      ],
+      "fragmento_respaldo": "Informe especial - Ofidismo Del Ministerio de Salud de la Nación: la Dirección de Zoonosis y Control de Enfermedades Transmitidas por Vectores.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Bronquiolitis en menores de 2 años",
+      "jurisdicciones": [
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 15,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        4,
+        5,
+        6,
+        13,
+        14,
+        16,
+        17,
+        18,
+        87
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”",
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Bronquiolitis",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Tucumán: Bronquiolitis en menores de 2 años"
+      ],
+      "fragmento_respaldo": "Dentro de los eventos priorizados, se desarrolla la vigilancia de las infecciones respiratorias agudas, con información sobre la situación regional de influenza y otros virus respiratorios, la síntesis de la situación nacional y la vigilancia clínica de enfermedad tipo influenza, neumonía y bronquiolitis.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Chikungunya",
+      "jurisdicciones": [
+        "Total País",
+        "Salta",
+        "Jujuy",
+        "Tucumán"
+      ],
+      "menciones": 15,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        38,
+        39,
+        44,
+        45
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Situación de Fiebre Chikungunya en Argentina",
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "fragmento_respaldo": "Se presenta además la situación de dengue en Argentina al inicio de la temporada 2026/2027, la estimación de escenarios epidemiológicos nacionales para la temporada 2025-2026 y la situación de fiebre chikungunya y otros arbovirus en el país.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Neumonía",
+      "jurisdicciones": [],
+      "menciones": 12,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        13,
+        14,
+        15,
+        16,
+        32
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Neumonía",
+        "Bronquiolitis",
+        "Recomendaciones para la prevención y control de infecciones respiratorias agudas"
+      ],
+      "fragmento_respaldo": "Dentro de los eventos priorizados, se desarrolla la vigilancia de las infecciones respiratorias agudas, con información sobre la situación regional de influenza y otros virus respiratorios, la síntesis de la situación nacional y la vigilancia clínica de enfermedad tipo influenza, neumonía y bronquiolitis.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Zika",
+      "jurisdicciones": [
+        "San Luis",
+        "Total País"
+      ],
+      "menciones": 7,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        38,
+        39,
+        45,
+        46
+      ],
+      "secciones": [
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "fragmento_respaldo": "Respecto al zika, hasta la SE 46 se registraron 14.866 casos, de los cuales 725 fueron confirmados.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre de Oropouche",
+      "jurisdicciones": [
+        "San Luis"
+      ],
+      "menciones": 6,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        38,
+        39,
+        45,
+        46
+      ],
+      "secciones": [
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "fragmento_respaldo": "En relación con Oropouche, hasta la SE 24/2026 se confirmaron 55 casos por laboratorio, en comparación con los 11.866 casos reportados en el mismo período de 2025, sin registrarse defunciones para el año en curso.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Leptospirosis",
+      "jurisdicciones": [
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 5,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        4,
+        6,
+        10,
+        86
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”",
+        "Utilidad para la vigilancia epidemiológica",
+        "Santa Fe: Leptospirosis"
+      ],
+      "fragmento_respaldo": "Asimismo, se destacan los boletines jurisdiccionales de Salta, Santa Fe, Tierra del Fuego y Tucumán, con información sobre dengue, leptospirosis, diarrea aguda y bronquiolitis en menores de 2 años.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "Sífilis",
+      "jurisdicciones": [],
+      "menciones": 3,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Sífilis Congénita 886 819 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre amarilla",
+      "jurisdicciones": [
+        "San Luis"
+      ],
+      "menciones": 2,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        45,
+        46
+      ],
+      "secciones": [
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "fragmento_respaldo": "Situación epidemiológica de otros Arbovirus Se presenta la situación epidemiológica de enfermedad por virus Zika, fiebre de Oropouche, encefalitis de San Luis, fiebre del Nilo occidental y fiebre amarilla correspondientes a la nueva temporada 2026-2027 (SE31/2026 a SE47/2026).",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Coqueluche (tos convulsa)",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Fuente: Elaboración propia de la Dirección de Epidemiología en base a datos del Sistema Nacional de Vigilancia de la Salud SNVS 2.0 Grupo Evento Mediana Acumulado 2022-2025 Acumulado 2026 SE47 En lo que va del año, el evento se encuentra… En las últimas 4 semanas el evento se encuentra… Tendencia 2022-2026 Coqueluche (",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Meningoencefalitis / Enfermedad meningocócica",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Febril Exantemática-EFE (Rubéola) 0 0 Con magnitud baja Con magnitud baja Meningitis - Meningoencefalitis 774 825 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Eventos emergentes / alertas internacionales",
+      "enfermedad": "Mpox (viruela símica)",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "p/ la Salud Pública Viruela símica (mpox) 357 32 Por debajo de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Psitacosis",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Psitacosis 75 90 En aumento Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Rabia",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "zoonóticas animales Rabia animal 122 160 En aumento Por encima de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Enfermedades transmitidas por alimentos y agua",
+      "enfermedad": "Triquinosis",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "por alimentos Trichinellosis (Triquinosis) 434 663 Por encima de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-837-SE47-2026",
+      "numero_ben": 837,
+      "anio": 2026,
+      "semana_epidemiologica": 47,
+      "fecha_publicacion": "09/12/2026",
+      "periodo_referencia": "Desde 22/11 al 28/11",
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "Tuberculosis",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Tuberculosis y lepra Tuberculosis 11748 13954 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_837_se_47_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Influenza",
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 168,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        6,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        78,
+        79
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”",
+        "Síntesis de la información nacional destacada",
+        "Unidades de Monitoreo Ambulatorio de ETI",
+        "Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave -IRAG",
+        "Subtipificación y caracterización genómica de Influenza en el Laboratorio Nacional de Referencia",
+        "caracterización de casos de influenza recibidos en el lnr desde se1 a se 44/2026",
+        "Vigilancia epidemiológica",
+        "Recomendaciones para la población",
+        "Vacunación antigripal",
+        "Tratamiento antiviral",
+        "Alerta epidemiológica Influenza aviar A(H5N1) en la",
+        "Influenza A(H5N1) – Estados Unidos de América"
+      ],
+      "fragmento_respaldo": "La sección de alertas internacionales reúne, además, información sobre distintos eventos de relevancia para la salud pública, entre ellos influenza aviar, mpox, enfermedad por el virus del Ébola de Bundibugyo y poliovirus derivados de la vacuna.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Dengue",
+      "jurisdicciones": [
+        "Total País",
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 53,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        39,
+        41,
+        81,
+        88
+      ],
+      "secciones": [
+        "Cuerpo general del boletín",
+        "Sobre este BEN",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”",
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Estimación de escenarios epidemiológicos nacionales para la temporada de Dengue. Período 2025-2026",
+        "Situación de Fiebre Chikungunya en Argentina",
+        "Situación epidemiológica de otros Arbovirus",
+        "Salta: Dengue",
+        "Curso “Vigilancia y notificación de dengue - 3°"
+      ],
+      "fragmento_respaldo": "Boletín Epidemiológico Nacional N°836, SE 46, Año 2026 2 Sobre la autoría del boletín Todos los apartados de este boletín fueron elaborados por el personal de la Dirección de Epidemiología del Ministerio de Salud de la Nación en conjunto con otras áreas, direcciones, instituciones o servicios que se especifican a conti",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Eventos emergentes / alertas internacionales",
+      "enfermedad": "Mpox (viruela símica)",
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 51,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        6,
+        10,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”",
+        "Utilidad para la vigilancia epidemiológica",
+        "Alerta Epidemiológica Mpox en la Región de las",
+        "Enfermedad por el virus del Ébola de Bundibugyo –"
+      ],
+      "fragmento_respaldo": "La sección de alertas internacionales reúne, además, información sobre distintos eventos de relevancia para la salud pública, entre ellos influenza aviar, mpox, enfermedad por el virus del Ébola de Bundibugyo y poliovirus derivados de la vacuna.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Sarampión",
+      "jurisdicciones": [
+        "Neuquén",
+        "Total País"
+      ],
+      "menciones": 39,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        10,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        51,
+        52,
+        53,
+        55,
+        56
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Utilidad para la vigilancia epidemiológica",
+        "Situación actual",
+        "Situación epidemiológica mundial y regional",
+        "Recomendaciones para los equipos de salud",
+        "Medidas ante casos y contactos",
+        "Sarampión - Situación epidemiológica regional"
+      ],
+      "fragmento_respaldo": "La sección de alertas y comunicaciones internacionales incluye información sobre la situación epidemiológica regional de sarampión y alertas sobre influenza aviar A(H5N1) y mpox en la Región de las Américas.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Virus Sincicial Respiratorio (VSR)",
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 33,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        28
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Unidades de Monitoreo Ambulatorio de ETI",
+        "Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave -IRAG",
+        "Subtipificación y caracterización genómica de Influenza en el Laboratorio Nacional de Referencia",
+        "Vacunación antigripal"
+      ],
+      "fragmento_respaldo": "En cuanto al VSR, la positividad aumentó, superando el 3% desde la SE 24 (con excepción de las SE 40 y SE 46).",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "COVID-19",
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 32,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        28,
+        86
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Unidades de Monitoreo Ambulatorio de ETI",
+        "Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave -IRAG",
+        "Subtipificación y caracterización genómica de Influenza en el Laboratorio Nacional de Referencia",
+        "Vacunación antigripal",
+        "Listado de modificaciones en codificaciones"
+      ],
+      "fragmento_respaldo": "La actividad de SARS-CoV-2 se mantuvo baja en gran parte de la Región, aunque se observaron aumentos en algunos países de América del Sur.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Chikungunya",
+      "jurisdicciones": [
+        "Total País",
+        "Salta",
+        "Jujuy",
+        "Tucumán"
+      ],
+      "menciones": 15,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        33,
+        34,
+        39,
+        40
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de Fiebre Chikungunya en Argentina",
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "fragmento_respaldo": "Se presenta además la situación de dengue en Argentina al inicio de la temporada 2026/2027, la estimación de escenarios epidemiológicos nacionales para la temporada 2025-2026 y la situación de fiebre chikungunya y de otros arbovirus en el país.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Enfermedad Tipo Influenza (ETI)",
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 13,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        4,
+        5,
+        12,
+        14,
+        16,
+        26,
+        27,
+        30
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Síntesis de la información nacional destacada",
+        "Unidades de Monitoreo Ambulatorio de ETI",
+        "Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave -IRAG",
+        "Vigilancia epidemiológica",
+        "Recomendaciones para la población",
+        "Tratamiento antiviral"
+      ],
+      "fragmento_respaldo": "Se presenta también la vigilancia centinela de virus respiratorios priorizados, a través de las Unidades de Monitoreo Ambulatorio de enfermedad tipo influenza (ETI) y de la Red Argentina de Vigilancia Centinela de Infección Respiratoria Aguda Grave (IRAG).",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Zika",
+      "jurisdicciones": [
+        "San Luis",
+        "Total País"
+      ],
+      "menciones": 7,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        33,
+        34,
+        40,
+        41
+      ],
+      "secciones": [
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "fragmento_respaldo": "Respecto al zika, hasta la SE 42 se registraron 14.412 casos, de los cuales 710 fueron confirmados.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Bronquiolitis en menores de 2 años",
+      "jurisdicciones": [
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 6,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        4,
+        6,
+        12,
+        84
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”",
+        "Síntesis de la información nacional destacada",
+        "Tucumán: Bronquiolitis en menores de 2 años"
+      ],
+      "fragmento_respaldo": "Asimismo, se destacan los boletines jurisdiccionales de Salta, Santa Fe, Tierra del Fuego y Tucumán, con información sobre dengue, leptospirosis, diarrea aguda y bronquiolitis en menores de 2 años.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre de Oropouche",
+      "jurisdicciones": [
+        "San Luis"
+      ],
+      "menciones": 6,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        33,
+        34,
+        40,
+        41
+      ],
+      "secciones": [
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "fragmento_respaldo": "En relación con Oropouche, hasta la SE 24/2026 se confirmaron 55 casos por 19 Organización Panamericana de la Salud.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Leptospirosis",
+      "jurisdicciones": [
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 5,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        4,
+        6,
+        10,
+        82
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”",
+        "Utilidad para la vigilancia epidemiológica",
+        "Santa Fe: Leptospirosis"
+      ],
+      "fragmento_respaldo": "Asimismo, se destacan los boletines jurisdiccionales de Salta, Santa Fe, Tierra del Fuego y Tucumán, con información sobre dengue, leptospirosis, diarrea aguda y bronquiolitis en menores de 2 años.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Enfermedades transmitidas por alimentos y agua",
+      "enfermedad": "Diarreas agudas",
+      "jurisdicciones": [
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 3,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        4,
+        6,
+        83
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Curso “Vigilancia y notificación de dengue - 3° edición”",
+        "Tierra del Fuego: Diarrea aguda"
+      ],
+      "fragmento_respaldo": "Asimismo, se destacan los boletines jurisdiccionales de Salta, Santa Fe, Tierra del Fuego y Tucumán, con información sobre dengue, leptospirosis, diarrea aguda y bronquiolitis en menores de 2 años.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Ofidismo / Accidentes con animales ponzoñosos",
+      "jurisdicciones": [],
+      "menciones": 3,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "por Phoneutria (Foneutrismo) 5 5 Con magnitud baja Con magnitud baja Cisticercosis 9 8 Con magnitud baja Con magnitud baja Escorpionismo o Alacranismo 4829 6153 En aumento Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "Sífilis",
+      "jurisdicciones": [],
+      "menciones": 3,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Grupo Evento Mediana Acumulado 2022-2025 Acumulado 2026 SE46 En lo que va del año, el evento se encuentra… En las últimas 4 semanas el evento se encuentra… Tendencia 2022-2026 Chagas agudo congénito 42 29 Con magnitud baja Con magnitud baja Sífilis Congénita 869 792 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre amarilla",
+      "jurisdicciones": [
+        "San Luis"
+      ],
+      "menciones": 2,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        40,
+        41
+      ],
+      "secciones": [
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "fragmento_respaldo": "Situación epidemiológica de otros Arbovirus Se presenta la situación epidemiológica de enfermedad por virus Zika, fiebre de Oropouche, encefalitis de San Luis, fiebre del Nilo occidental y fiebre amarilla correspondientes a la nueva temporada 2026-2027 (SE31/2026 a SE46/2026).",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Neumonía",
+      "jurisdicciones": [],
+      "menciones": 2,
+      "tiene_alerta_emergente": true,
+      "paginas_pdf": [
+        12,
+        27
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Recomendaciones para la población"
+      ],
+      "fragmento_respaldo": "Los casos de neumonía presentaron un aumento desde la SE8, permaneciendo en zona de alerta desde la SE15 hasta la SE22.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Coqueluche (tos convulsa)",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Fuente: Elaboración propia de la Dirección de Epidemiología en base a datos del Sistema Nacional de Vigilancia de la Salud SNVS 2.0 Grupo Evento Mediana Acumulado 2022-2025 Acumulado 2026 SE46 En lo que va del año, el evento se encuentra… En las últimas 4 semanas el evento se encuentra… Tendencia 2022-2026 Coqueluche (",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Meningoencefalitis / Enfermedad meningocócica",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "Febril Exantemática-EFE (Rubéola) 0 0 Con magnitud baja Con magnitud baja Meningitis - Meningoencefalitis 757 809 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Psitacosis",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "En aumento Psitacosis 74 85 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Rabia",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "zoonóticas animales Rabia animal 119 142 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Enfermedades transmitidas por alimentos y agua",
+      "enfermedad": "Triquinosis",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "por alimentos Trichinellosis (Triquinosis) 429 662 Por encima de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "Tuberculosis",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "fragmento_respaldo": "p/ la Salud Pública Viruela símica (mpox) 351 27 Con magnitud baja Con magnitud baja Tuberculosis y lepra Tuberculosis 11469 13566 Dentro de lo esp.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-836-SE46-2026",
+      "numero_ben": 836,
+      "anio": 2026,
+      "semana_epidemiologica": 46,
+      "fecha_publicacion": "30/11/2026",
+      "periodo_referencia": "Desde 15/11 al 21/11",
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "VIH",
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "paginas_pdf": [
+        64
+      ],
+      "secciones": [
+        "Alerta Epidemiológica Mpox en la Región de las"
+      ],
+      "fragmento_respaldo": "De las 114 defunciones con información disponible sobre el estado serológico respecto al VIH, el 97,37% (111 de 114 defunciones) ocurrió en personas con VIH.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben_836_se_46_vf.pdf",
+      "estado_validacion": "extraido_automaticamente"
+    }
+  ]
+}

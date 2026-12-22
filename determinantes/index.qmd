@@ -1,0 +1,134 @@
+---
+title: "Determinantes sociales y ambientales"
+subtitle: "Condiciones habitacionales, acceso a agua de red y cloacas, hacinamiento, riesgos ambientales y clima educativo (EPH 2016–2026 y Censo 2022)"
+---
+
+```{r}
+library(data.table)
+library(plotly)
+library(reactable)
+library(htmltools)
+
+source("../R/site_helpers.R")
+
+det <- readRDS(ruta_proyecto("data/processed/determinantes_eph_aglomerados.rds"))
+det_hog <- det[universo == "Hogares"]
+ult_ord <- max(det_hog$periodo_orden, na.rm = TRUE)
+ult <- det_hog[periodo_orden == ult_ord]
+
+get_val <- function(ind) {
+  v <- ult[indicador == ind, valor]
+  if (length(v) == 0) NA_real_ else v[1]
+}
+```
+
+::: {.obs-breadcrumb}
+[Inicio](../index.html) / Determinantes sociales y ambientales
+:::
+
+Los determinantes estructurales e intermedios de la salud reflejan las condiciones materiales en que viven los hogares. En esta sección se presenta la serie semestral oficial del **INDEC (Encuesta Permanente de Hogares)** para el conjunto de **31 aglomerados urbanos (`2016–2026`)**, junto al acceso al módulo territorial censal en [Brechas territoriales Censo 2022](../servicios-determinantes/determinantes.html).
+
+*Alcance y cautela interpretativa: los valores de la EPH corresponden al total de los 31 aglomerados urbanos del país. No representan población rural ni permiten inferencias causales individuales (falacia ecológica).*
+
+## Panorama urbano más reciente (`r ult$periodo[1]`)
+
+```{r}
+browsable(
+  div(
+    class = "kpi-grid",
+    div(
+      class = "kpi-card kpi-card--coral",
+      div(class = "kpi-label", "Sin cloacas de red pública (hogares)"),
+      div(class = "kpi-value", paste0(fmt_num(get_val("No accede a desagüe de inodoro a red pública (cloacas)"), 1), "%")),
+      div(class = "kpi-note", ult$periodo[1])
+    ),
+    div(
+      class = "kpi-card kpi-card--amber",
+      div(class = "kpi-label", "Sin agua de red pública (hogares)"),
+      div(class = "kpi-value", paste0(fmt_num(get_val("No accede a agua de red pública (agua corriente)"), 1), "%")),
+      div(class = "kpi-note", paste0("Saneamiento inadecuado: ", fmt_num(get_val("Saneamiento inadecuado"), 1), "%"))
+    ),
+    div(
+      class = "kpi-card kpi-card--teal",
+      div(class = "kpi-label", "Vivienda en zona inundable (12 meses)"),
+      div(class = "kpi-value", paste0(fmt_num(get_val("Vivienda en zona inundable (últimos 12 meses)"), 1), "%")),
+      div(class = "kpi-note", paste0("Cerca de basurales (<=3 cuadras): ", fmt_num(get_val("Vivienda cercana a basurales (3 cuadras o menos)"), 1), "%"))
+    ),
+    div(
+      class = "kpi-card",
+      div(class = "kpi-label", "Calidad insuficiente de vivienda"),
+      div(class = "kpi-value", paste0(fmt_num(get_val("Calidad insuficiente de materiales de la vivienda"), 1), "%")),
+      div(class = "kpi-note", paste0("Hacinamiento crítico (>3 pers/cuarto): ", fmt_num(get_val("Hogares/personas con hacinamiento crítico (>3 personas por cuarto)"), 1), "%"))
+    )
+  )
+)
+```
+
+## Evolución semestral de déficits en hogares urbanos (`2016–2026`)
+
+```{r}
+sel_inds <- c(
+  "No accede a desagüe de inodoro a red pública (cloacas)",
+  "No accede a agua de red pública (agua corriente)",
+  "No accede a gas de red",
+  "Saneamiento inadecuado",
+  "Calidad insuficiente de materiales de la vivienda",
+  "Vivienda en zona inundable (últimos 12 meses)",
+  "Vivienda cercana a basurales (3 cuadras o menos)"
+)
+
+serie_plot <- det_hog[indicador %in% sel_inds & !is.na(valor)]
+setorder(serie_plot, periodo_orden, indicador)
+
+plot_ly(serie_plot, x = ~reorder(periodo, periodo_orden), y = ~valor,
+        color = ~indicador, type = "scatter", mode = "lines+markers",
+        hovertemplate = "%{fullData.name}<br>%{x}: %{y:.1f}%<extra></extra>") %>%
+  layout(
+    title = "Hogares con privaciones habitacionales, sanitarias y ambientales (31 aglomerados EPH)",
+    xaxis = list(title = "Semestre", tickangle = -45),
+    yaxis = list(title = "Porcentaje de hogares (%)"),
+    legend = list(orientation = "h", y = -0.38)
+  )
+```
+
+## Tabla completa de determinantes (EPH Hogares y Personas)
+
+Podés descargar la serie completa en [determinantes_eph_aglomerados.csv](../data/processed/determinantes_eph_aglomerados.csv).
+
+```{r}
+tbl_det <- det[, .(
+  Universo = universo,
+  Dimensión = dimension,
+  Indicador = indicador,
+  Año = anio,
+  Período = periodo,
+  `Valor (%)` = round(valor, 1),
+  `Observación original` = fifelse(es_no_significativo, paste0(valor_texto_original, " (tamaño muestral insuficiente)"), "")
+)]
+setorder(tbl_det, -Año, Universo, Dimensión, Indicador)
+
+reactable(
+  tbl_det,
+  searchable = TRUE,
+  filterable = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  defaultPageSize = 15,
+  columns = list(
+    Año = colDef(minWidth = 75, align = "center"),
+    `Valor (%)` = colDef(minWidth = 95, align = "right")
+  )
+)
+```
+
+## Enlaces relacionados
+
+- [Desigualdades territoriales provinciales (Censo 2022 y NBI)](../servicios-determinantes/determinantes.html)
+- [Cobertura sanitaria urbana y provincial](../sistema-salud/cobertura.html)
+
+```{r}
+nota_fuente(
+  "INDEC — Encuesta Permanente de Hogares (EPH), Indicadores de condiciones de vida (2.° sem. 2016 a 1.° sem. 2026).",
+  "data/processed/determinantes_eph_aglomerados.rds"
+)
+```

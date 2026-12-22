@@ -1,0 +1,79 @@
+name: Actualización diaria de Boletines Epidemiológicos Nacionales (BEN)
+
+on:
+  schedule:
+    # Todos los días a las 09:30 UTC (06:30 hora argentina)
+    - cron: '30 9 * * *'
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Años a consultar separados por espacio (vacío = 2026)"
+        required: false
+        default: "2026"
+      max_per_year:
+        description: "Máximo de boletines recientes por año (vacío = sin límite dentro del año)"
+        required: false
+        default: ""
+      force_reextract:
+        description: "Forzar re-extracción determinística aunque no cambie el hash"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-ben:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Instalar Tesseract OCR (para PDFs escaneados)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-spa
+
+      - name: Instalar dependencias Python determinísticas
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Ejecutar pipeline determinístico BEN (sin IA)
+        run: |
+          ARGS=""
+          YEARS="${{ github.event.inputs.years || '2026' }}"
+          if [ -n "$YEARS" ]; then
+            ARGS="$ARGS --years $YEARS"
+          fi
+          MAX_PER_YEAR="${{ github.event.inputs.max_per_year }}"
+          if [ -n "$MAX_PER_YEAR" ]; then
+            ARGS="$ARGS --max-per-year $MAX_PER_YEAR"
+          fi
+          if [ "${{ github.event.inputs.force_reextract }}" = "true" ]; then
+            ARGS="$ARGS --force-reextract"
+          fi
+          python -m python.run_ben_pipeline $ARGS
+
+      - name: Ejecutar pruebas unitarias y controles de calidad
+        run: |
+          python -m pytest -v
+
+      - name: Verificar cambios reales y commitear si hay novedades
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/boletines/
+          if git diff --cached --quiet; then
+            echo "Sin novedades ni modificaciones en data/boletines/. No se genera commit."
+          else
+            git commit -m "Actualización automática BEN (extracción determinística sin IA)"
+            git push
+          fi

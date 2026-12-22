@@ -1,0 +1,150 @@
+---
+title: "Biblioteca de evidencia"
+subtitle: "Repositorio transversal de informes técnicos oficiales, boletines epidemiológicos, evaluaciones de tecnologías sanitarias, normativa y bibliografía metodológica"
+---
+
+```{r}
+library(data.table)
+library(reactable)
+library(htmltools)
+
+source("../R/site_helpers.R")
+
+bib <- fread(ruta_proyecto("data/manual/biblioteca_evidencia.csv"), encoding = "UTF-8")
+ets <- readRDS(ruta_proyecto("data/processed/ets_argentina.rds"))
+
+bib_base <- bib[, .(
+  ID = id_doc,
+  Tipo = tipo,
+  Título = titulo,
+  Institución = autor_institucion,
+  Jurisdicción = jurisdiccion,
+  Año = as.integer(anio),
+  Módulo = modulo_observatorio,
+  Tema = tema,
+  Estado = estado_verificacion,
+  URL = url
+)]
+
+bib_ets <- ets[, .(
+  ID = id_ets,
+  Tipo = paste0("ETS — ", tipo_evaluacion),
+  Título = titulo,
+  Institución = "CONETEC (Ministerio de Salud)",
+  Jurisdicción = jurisdiccion,
+  Año = as.integer(anio),
+  Módulo = "Medicamentos y tecnologías sanitarias",
+  Tema = area_clinica,
+  Estado = "Verificado",
+  URL = url_pdf
+)]
+
+partes <- list(bib_base, bib_ets)
+
+ben_index_path <- ruta_proyecto("data/boletines/index.json")
+if (file.exists(ben_index_path) && requireNamespace("jsonlite", quietly = TRUE)) {
+  bj <- tryCatch(jsonlite::fromJSON(ben_index_path), error = function(e) NULL)
+  if (!is.null(bj) && !is.null(bj$boletines) && length(bj$boletines) > 0) {
+    bdf <- as.data.table(bj$boletines)
+    if (nrow(bdf) > 0) {
+      bib_ben <- bdf[, .(
+        ID = boletin_id,
+        Tipo = "Boletín Epidemiológico Nacional (BEN)",
+        Título = paste0("Boletín Epidemiológico Nacional N.° ", numero_ben,
+                        ifelse(!is.na(semana_epidemiologica), paste0(" — SE ", semana_epidemiologica), ""),
+                        ifelse(!is.na(anio), paste0(" (", anio, ")"), "")),
+        Institución = "Dirección de Epidemiología (MSAL)",
+        Jurisdicción = "Nacional",
+        Año = as.integer(anio),
+        Módulo = "Epidemiología y situación sanitaria",
+        Tema = "Vigilancia epidemiológica semanal",
+        Estado = as.character(estado_validacion),
+        URL = as.character(url_pdf)
+      )]
+      partes <- c(partes, list(bib_ben))
+    }
+  }
+}
+
+catalogo <- rbindlist(partes, fill = TRUE)
+setorder(catalogo, -Año, Tipo, ID, na.last = TRUE)
+```
+
+::: {.obs-breadcrumb}
+[Inicio](../index.html) / Biblioteca de evidencia
+:::
+
+Espacio unificado para consultar y filtrar toda la evidencia documental verificada del Observatorio: documentos oficiales de referencia, normativa, literatura metodológica, evaluaciones de tecnologías sanitarias de **CONETEC** y ediciones catalogadas de los **Boletines Epidemiológicos Nacionales (BEN)**.
+
+```{r}
+browsable(
+  div(
+    class = "kpi-grid",
+    div(
+      class = "kpi-card",
+      div(class = "kpi-label", "Documentos en catálogo"),
+      div(class = "kpi-value", fmt_entero(nrow(catalogo))),
+      div(class = "kpi-note", "Fuentes oficiales y bibliografía verificada")
+    ),
+    div(
+      class = "kpi-card kpi-card--teal",
+      div(class = "kpi-label", "Informes de ETS (CONETEC)"),
+      div(class = "kpi-value", fmt_entero(nrow(bib_ets))),
+      div(class = "kpi-note", "Descargados de portal oficial MSAL")
+    ),
+    div(
+      class = "kpi-card kpi-card--amber",
+      div(class = "kpi-label", "Normativa, datos y metodología"),
+      div(class = "kpi-value", fmt_entero(nrow(bib_base))),
+      div(class = "kpi-note", "Base documental curada del Observatorio")
+    ),
+    div(
+      class = "kpi-card kpi-card--coral",
+      div(class = "kpi-label", "Boletines Epidemiológicos (BEN)"),
+      div(class = "kpi-value", fmt_entero(nrow(catalogo) - nrow(bib_ets) - nrow(bib_base))),
+      div(class = "kpi-note", "Sincronizados mediante flujo determinístico")
+    )
+  )
+)
+```
+
+## Catálogo buscable de documentos
+
+Descargá la base documental base en [biblioteca_evidencia.csv](../data/manual/biblioteca_evidencia.csv) o explorá directamente las fuentes oficiales desde la tabla.
+
+```{r}
+reactable(
+  catalogo,
+  searchable = TRUE,
+  filterable = TRUE,
+  striped = TRUE,
+  highlight = TRUE,
+  defaultPageSize = 20,
+  columns = list(
+    ID = colDef(minWidth = 105),
+    Tipo = colDef(minWidth = 180),
+    Título = colDef(minWidth = 280),
+    Institución = colDef(minWidth = 180),
+    Jurisdicción = colDef(minWidth = 110),
+    Año = colDef(minWidth = 70, align = "center"),
+    Módulo = colDef(minWidth = 175),
+    Tema = colDef(minWidth = 170),
+    Estado = colDef(minWidth = 135),
+    URL = colDef(
+      minWidth = 100,
+      filterable = FALSE,
+      cell = function(value) {
+        if (is.na(value) || !nzchar(value)) return("—")
+        tags$a(href = value, target = "_blank", rel = "noopener", "Abrir fuente")
+      }
+    )
+  )
+)
+```
+
+```{r}
+nota_fuente(
+  "Compilación propia a partir de fuentes verificables (MSAL, DEIS, CONETEC, INDEC, OMS, Boletín Oficial).",
+  "data/manual/biblioteca_evidencia.csv"
+)
+```
