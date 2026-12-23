@@ -1,0 +1,1229 @@
+{
+  "boletin_id": "BEN-829-SE39-2026",
+  "numero_ben": 829,
+  "semana_epidemiologica": 39,
+  "anio": 2026,
+  "anio_pagina_archivo": 2026,
+  "periodo_titulo": "27 de septiembre al 03 de octubre 2026",
+  "encabezado_html": "BEN 829 SE 39 (27 de septiembre al 03 de octubre 2026)",
+  "nombre_archivo": "ben-829_se_39_15102026.pdf",
+  "url_pdf": "https://www.argentina.gob.ar/sites/default/files/2026/10/ben-829_se_39_15102026.pdf",
+  "fuente_claves": "encabezado_html",
+  "temas_portal": [
+    "Dengue y otros arbovirus",
+    "Infecciones respiratorias agudas",
+    "Informe especial Fiebre Hemorrágica Argentina (FHA)",
+    "PESTE - Situación oficial internacional y vigilancia epidemiológica en la Argentina",
+    "Alertas internacionales",
+    "Herramientas para la vigilancia, prevención y respuesta"
+  ],
+  "url_pagina_fuente": "https://www.argentina.gob.ar/salud/boletin-epidemiologico-nacional/boletines-2026",
+  "archivo_local": "data/boletines/raw/2026/ben-829_se_39_15102026.pdf",
+  "sha256": "77aba12f5d070349c822a1864fa633cb38e57e422133ab1e8e281e8a6d9078d5",
+  "tamano_bytes": 2447779,
+  "estado_descarga": "nuevo",
+  "detectado_en": "2026-12-23T16:50:55+00:00",
+  "ultima_verificacion": "2026-12-23T16:50:55+00:00",
+  "revisiones_historicas": [],
+  "fecha_publicacion_texto": "13/10/2026",
+  "periodo_referencia": "Desde 27/09 al 03/10",
+  "doc_info": {
+    "num_paginas": 90,
+    "caracteres_totales": 188478,
+    "caracteres_promedio_por_pagina": 2094.2,
+    "requiere_ocr": false,
+    "ocr_aplicado": false,
+    "paginas_ocr": [],
+    "periodo_referencia": "Desde 27/09 al 03/10",
+    "error": null
+  },
+  "secciones": [
+    {
+      "codigo_seccion": "I",
+      "titulo": "Sobre este BEN",
+      "pagina_inicio": 4,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.14",
+      "titulo": "Definiciones de contacto de caso de peste neumónica",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.15",
+      "titulo": "Manejo ambiental",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.16",
+      "titulo": "Gestión de los brotes de peste",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.17",
+      "titulo": "Comunicación de riesgo",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.18",
+      "titulo": "Prevención",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.19",
+      "titulo": "Referencias",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V",
+      "titulo": "Fiebre Hemorrágica Argentina (FHA)",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.1",
+      "titulo": "Introducción",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.10",
+      "titulo": "Medidas ante contactos",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.11",
+      "titulo": "Sobre las acciones del ministerio de salud",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.12",
+      "titulo": "Lineamientos técnicos relacionados con el Plasma Inmune (PI) para el Tratamiento de la Fiebre",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.2",
+      "titulo": "Nota metodológica",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.3",
+      "titulo": "Situación epidemiológica de FHA en Argentina durante el año 2026",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.4",
+      "titulo": "Morbimortalidad por grupos de edad 2025 – SE 35 2026",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.5",
+      "titulo": "Vigilancia eco-epidemiológica",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.6",
+      "titulo": "Vigilancia genómica del virus Junín",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.7",
+      "titulo": "Vigilancia epidemiológica",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.8",
+      "titulo": "Recomendaciones",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.9",
+      "titulo": "Medidas ante casos",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI",
+      "titulo": "Introducción",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.1",
+      "titulo": "Sarampión - Situación epidemiológica regional",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "VI.2",
+      "titulo": "Brote de enfermedad por el virus Bundibugyo - República Democrática del Congo",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "VII",
+      "titulo": "Boletines Jurisdiccionales",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.1",
+      "titulo": "Salta: Chikungunya",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.2",
+      "titulo": "Santa Fe: Leptospirosis",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.3",
+      "titulo": "Tucumán: Bronquiolitis en menores de 2 años",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII",
+      "titulo": "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": null,
+      "titulo": "TABLA DE EVENTOS DE NOTIFICACIÓN OBLIGATORIA SELECCIONADOS",
+      "pagina_inicio": 7,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "II",
+      "titulo": "Actualización de la tabla de eventos priorizados",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "II.1",
+      "titulo": "Fundamentación",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "II.1",
+      "titulo": "Metodología de análisis",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "II.2",
+      "titulo": "Utilidad para la vigilancia epidemiológica",
+      "pagina_inicio": 9,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": null,
+      "titulo": "EVENTOS PRIORIZADOS",
+      "pagina_inicio": 11,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III",
+      "titulo": "Vigilancia de infecciones respiratorias agudas",
+      "pagina_inicio": 12,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.1",
+      "titulo": "Nota Metodológica",
+      "pagina_inicio": 12,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.2",
+      "titulo": "Síntesis de la información nacional destacada",
+      "pagina_inicio": 12,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.3",
+      "titulo": "Vigilancia clínica de Enfermedad tipo influenza (ETI), Neumonía y Bronquiolitis",
+      "pagina_inicio": 14,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.4",
+      "titulo": "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+      "pagina_inicio": 18,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.5",
+      "titulo": "Recomendaciones para la prevención y control de infecciones respiratorias agudas",
+      "pagina_inicio": 23,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.6",
+      "titulo": "Vigilancia epidemiológica",
+      "pagina_inicio": 23,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.7",
+      "titulo": "Recomendaciones para la población",
+      "pagina_inicio": 25,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.8",
+      "titulo": "Vacunación antigripal",
+      "pagina_inicio": 25,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.9",
+      "titulo": "Tratamiento antiviral",
+      "pagina_inicio": 26,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV",
+      "titulo": "Vigilancia de dengue y otros Arbovirus",
+      "pagina_inicio": 28,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.1",
+      "titulo": "Situación regional de dengue y otros Arbovirus",
+      "pagina_inicio": 28,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "IV.2",
+      "titulo": "Situación de dengue en Argentina",
+      "pagina_inicio": 31,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.3",
+      "titulo": "Estimación de escenarios epidemiológicos nacionales para la temporada de Dengue. Período 2025-2026",
+      "pagina_inicio": 33,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.4",
+      "titulo": "Situación de Fiebre Chikungunya en Argentina",
+      "pagina_inicio": 34,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.5",
+      "titulo": "Situación epidemiológica de otros Arbovirus",
+      "pagina_inicio": 36,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": null,
+      "titulo": "SITUACIONES EMERGENTES",
+      "pagina_inicio": 37,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.6",
+      "titulo": "Introducción",
+      "pagina_inicio": 38,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.7",
+      "titulo": "Dinámica de la transmisión, reservorios y vectores",
+      "pagina_inicio": 38,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V",
+      "titulo": "PESTE",
+      "pagina_inicio": 38,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.1",
+      "titulo": "Introducción",
+      "pagina_inicio": 38,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.2",
+      "titulo": "Dinámica de la transmisión, reservorios y vectores",
+      "pagina_inicio": 38,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.8",
+      "titulo": "Situación epidemiológica actual: actualización a partir de fuentes oficiales internacionales",
+      "pagina_inicio": 40,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.3",
+      "titulo": "Situación epidemiológica actual: actualización a",
+      "pagina_inicio": 40,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.9",
+      "titulo": "Antecedentes",
+      "pagina_inicio": 41,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.4",
+      "titulo": "Antecedentes",
+      "pagina_inicio": 41,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.10",
+      "titulo": "Situación Mundial",
+      "pagina_inicio": 42,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "V.5",
+      "titulo": "Situación Mundial",
+      "pagina_inicio": 42,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "IV.11",
+      "titulo": "Recomendaciones para equipos de salud",
+      "pagina_inicio": 45,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.6",
+      "titulo": "Recomendaciones para equipos de salud",
+      "pagina_inicio": 45,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.12",
+      "titulo": "Diagnóstico por laboratorio",
+      "pagina_inicio": 46,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.7",
+      "titulo": "Diagnóstico por laboratorio",
+      "pagina_inicio": 46,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.13",
+      "titulo": "Manejo clínico y epidemiológico del caso",
+      "pagina_inicio": 47,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.8",
+      "titulo": "Manejo clínico y epidemiológico del caso",
+      "pagina_inicio": 47,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.9",
+      "titulo": "Definiciones",
+      "pagina_inicio": 51,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.10",
+      "titulo": "Manejo ambiental",
+      "pagina_inicio": 52,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.11",
+      "titulo": "Gestión de los brotes de peste",
+      "pagina_inicio": 52,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.12",
+      "titulo": "Comunicación de riesgo",
+      "pagina_inicio": 53,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.13",
+      "titulo": "Prevención",
+      "pagina_inicio": 53,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.14",
+      "titulo": "Referencias",
+      "pagina_inicio": 54,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI",
+      "titulo": "Fiebre Hemorrágica Argentina (FHA)",
+      "pagina_inicio": 56,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.1",
+      "titulo": "Introducción",
+      "pagina_inicio": 56,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.2",
+      "titulo": "Nota metodológica",
+      "pagina_inicio": 56,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.3",
+      "titulo": "Situación epidemiológica de FHA en Argentina",
+      "pagina_inicio": 56,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.4",
+      "titulo": "Morbimortalidad por grupos de edad 2025 – SE 35",
+      "pagina_inicio": 59,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.5",
+      "titulo": "Vigilancia eco-epidemiológica",
+      "pagina_inicio": 59,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.6",
+      "titulo": "Vigilancia genómica del virus Junín",
+      "pagina_inicio": 60,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.7",
+      "titulo": "Vigilancia epidemiológica",
+      "pagina_inicio": 60,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.8",
+      "titulo": "Recomendaciones",
+      "pagina_inicio": 61,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.10",
+      "titulo": "Medidas ante contactos",
+      "pagina_inicio": 64,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.9",
+      "titulo": "Medidas ante casos",
+      "pagina_inicio": 64,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "I",
+      "titulo": "Maiztegui” (INEVH–ANLIS), articula estas acciones con las áreas nacionales de",
+      "pagina_inicio": 65,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.11",
+      "titulo": "Sobre las acciones del ministerio de salud",
+      "pagina_inicio": 65,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.12",
+      "titulo": "Lineamientos técnicos relacionados con el",
+      "pagina_inicio": 66,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII",
+      "titulo": "Introducción",
+      "pagina_inicio": 76,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.1",
+      "titulo": "Sarampión - Situación epidemiológica regional",
+      "pagina_inicio": 77,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "VII.2",
+      "titulo": "Brote de enfermedad por el virus Bundibugyo -",
+      "pagina_inicio": 80,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII",
+      "titulo": "Boletines Jurisdiccionales",
+      "pagina_inicio": 85,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.1",
+      "titulo": "Salta: Chikungunya",
+      "pagina_inicio": 85,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.2",
+      "titulo": "Santa Fe: Leptospirosis",
+      "pagina_inicio": 86,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.3",
+      "titulo": "Tucumán: Bronquiolitis en menores de 2 años",
+      "pagina_inicio": 87,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX",
+      "titulo": "Listado de modificaciones en codificaciones",
+      "pagina_inicio": 89,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    }
+  ],
+  "eventos": [
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Influenza",
+      "paginas": [
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Síntesis de la información nacional destacada",
+        "Vigilancia clínica de Enfermedad tipo influenza (ETI), Neumonía y Bronquiolitis",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Vigilancia epidemiológica",
+        "Vacunación antigripal",
+        "Tratamiento antiviral"
+      ],
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 75,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "Dentro de los eventos priorizados, se incluye la situación regional de influenza y otros virus respiratorios, la información nacional destacada y la vigilancia clínica de enfermedad tipo influenza, neumonía y bronquiolitis."
+    },
+    {
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Dengue",
+      "paginas": [
+        2,
+        4,
+        5,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        36,
+        73
+      ],
+      "secciones": [
+        "Cuerpo general del boletín",
+        "Sobre este BEN",
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Estimación de escenarios epidemiológicos nacionales para la temporada de Dengue. Período 2025-2026",
+        "Situación de Fiebre Chikungunya en Argentina",
+        "Situación epidemiológica de otros Arbovirus",
+        "Lineamientos técnicos relacionados con el"
+      ],
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 38,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "Boletín Epidemiológico Nacional N°829, SE 39, Año 2026 2 Sobre la autoría del boletín Todos los apartados de este boletín fueron elaborados por el personal de la Dirección de Epidemiología del Ministerio de Salud de la Nación en conjunto con otras áreas, direcciones, instituciones o servicios que se especifican a conti"
+    },
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "COVID-19",
+      "paginas": [
+        12,
+        13,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        41
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Vigilancia epidemiológica",
+        "Vacunación antigripal",
+        "Antecedentes"
+      ],
+      "jurisdicciones": [],
+      "menciones": 25,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "Para esta última, se consideran las detecciones de SARS-CoV-2 e influenza (según tipo, subtipo y linaje) notificadas con modalidad nominal en los eventos del SNVS destinados a tal fin, tanto centinela como no centinela, así como las detecciones de Virus Sincicial Respiratorio (VSR) y otros virus respiratorios notificad"
+    },
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Virus Sincicial Respiratorio (VSR)",
+      "paginas": [
+        12,
+        13,
+        18,
+        19,
+        20,
+        22,
+        23,
+        25
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Vigilancia epidemiológica",
+        "Vacunación antigripal"
+      ],
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 21,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Para esta última, se consideran las detecciones de SARS-CoV-2 e influenza (según tipo, subtipo y linaje) notificadas con modalidad nominal en los eventos del SNVS destinados a tal fin, tanto centinela como no centinela, así como las detecciones de Virus Sincicial Respiratorio (VSR) y otros virus respiratorios notificad"
+    },
+    {
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Chikungunya",
+      "paginas": [
+        4,
+        5,
+        6,
+        30,
+        31,
+        34,
+        35,
+        85
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Situación de Fiebre Chikungunya en Argentina",
+        "Salta: Chikungunya"
+      ],
+      "jurisdicciones": [
+        "Total País",
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán",
+        "Jujuy"
+      ],
+      "menciones": 19,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "También se presenta la situación de fiebre chikungunya y de otros arbovirus en el país."
+    },
+    {
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Sarampión",
+      "paginas": [
+        4,
+        6,
+        10,
+        77,
+        78,
+        79
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+        "Utilidad para la vigilancia epidemiológica",
+        "Sarampión - Situación epidemiológica regional"
+      ],
+      "jurisdicciones": [],
+      "menciones": 16,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "La sección de alertas y comunicaciones internacionales presenta información sobre la situación epidemiológica regional de sarampión, con datos de Canadá, Estados Unidos, México y Perú, y sobre el brote de enfermedad por el virus Bundibugyo en la República Democrática del Congo."
+    },
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Enfermedad Tipo Influenza (ETI)",
+      "paginas": [
+        4,
+        5,
+        12,
+        14,
+        15,
+        23,
+        24,
+        27
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Síntesis de la información nacional destacada",
+        "Vigilancia clínica de Enfermedad tipo influenza (ETI), Neumonía y Bronquiolitis",
+        "Vigilancia epidemiológica",
+        "Tratamiento antiviral"
+      ],
+      "jurisdicciones": [],
+      "menciones": 15,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "Dentro de los eventos priorizados, se incluye la situación regional de influenza y otros virus respiratorios, la información nacional destacada y la vigilancia clínica de enfermedad tipo influenza, neumonía y bronquiolitis."
+    },
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Bronquiolitis en menores de 2 años",
+      "paginas": [
+        4,
+        5,
+        6,
+        13,
+        14,
+        16,
+        17,
+        87
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+        "Síntesis de la información nacional destacada",
+        "Vigilancia clínica de Enfermedad tipo influenza (ETI), Neumonía y Bronquiolitis",
+        "Tucumán: Bronquiolitis en menores de 2 años"
+      ],
+      "jurisdicciones": [
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 14,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Dentro de los eventos priorizados, se incluye la situación regional de influenza y otros virus respiratorios, la información nacional destacada y la vigilancia clínica de enfermedad tipo influenza, neumonía y bronquiolitis."
+    },
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Neumonía",
+      "paginas": [
+        4,
+        5,
+        12,
+        14,
+        15,
+        16,
+        24,
+        40,
+        41
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Síntesis de la información nacional destacada",
+        "Vigilancia clínica de Enfermedad tipo influenza (ETI), Neumonía y Bronquiolitis",
+        "Vigilancia epidemiológica",
+        "Situación epidemiológica actual: actualización a",
+        "Antecedentes"
+      ],
+      "jurisdicciones": [],
+      "menciones": 14,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "Dentro de los eventos priorizados, se incluye la situación regional de influenza y otros virus respiratorios, la información nacional destacada y la vigilancia clínica de enfermedad tipo influenza, neumonía y bronquiolitis."
+    },
+    {
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Zika",
+      "paginas": [
+        30,
+        31,
+        36
+      ],
+      "secciones": [
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "jurisdicciones": [
+        "San Luis",
+        "Total País"
+      ],
+      "menciones": 7,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "Respecto al zika, hasta la SE 36 se registraron 12.682 casos, de los cuales 641 fueron confirmados."
+    },
+    {
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre de Oropouche",
+      "paginas": [
+        30,
+        31,
+        36
+      ],
+      "secciones": [
+        "Situación regional de dengue y otros Arbovirus",
+        "Situación de dengue en Argentina",
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "jurisdicciones": [
+        "San Luis"
+      ],
+      "menciones": 6,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "En relación con Oropouche, hasta la SE 24/2026 se confirmaron 55 casos por laboratorio, en comparación con los 11.866 casos reportados en el mismo período de 2025, sin registrarse defunciones para el año en curso."
+    },
+    {
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Leptospirosis",
+      "paginas": [
+        4,
+        6,
+        10,
+        86
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+        "Utilidad para la vigilancia epidemiológica",
+        "Santa Fe: Leptospirosis"
+      ],
+      "jurisdicciones": [
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 5,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Asimismo, se destacan los boletines jurisdiccionales de Salta, Santa Fe, Tierra del Fuego y Tucumán, con información sobre chikungunya, leptospirosis, diarreas agudas y bronquiolitis en menores de 2 años."
+    },
+    {
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Meningoencefalitis / Enfermedad meningocócica",
+      "paginas": [
+        10,
+        49,
+        50
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica",
+        "Manejo clínico y epidemiológico del caso"
+      ],
+      "jurisdicciones": [],
+      "menciones": 3,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Febril Exantemática-EFE (Rubéola) 0 0 Con magnitud baja Con magnitud baja Meningitis - Meningoencefalitis 631 658 Dentro de lo esp."
+    },
+    {
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Ofidismo / Accidentes con animales ponzoñosos",
+      "paginas": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "jurisdicciones": [],
+      "menciones": 3,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "por Phoneutria (Foneutrismo) 5 5 Con magnitud baja Con magnitud baja Cisticercosis 6 5 Con magnitud baja Con magnitud baja Escorpionismo o Alacranismo 3543 4437 En aumento Por debajo de lo esp."
+    },
+    {
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "Sífilis",
+      "paginas": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "jurisdicciones": [],
+      "menciones": 3,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Grupo Evento Mediana Acumulado 2022-2025 Acumulado 2026 SE39 En lo que va del año, el evento se encuentra… En las últimas 4 semanas el evento se encuentra… Tendencia 2022-2026 Chagas agudo congénito 34 22 Con magnitud baja Con magnitud baja Sífilis Congénita 698 683 Dentro de lo esp."
+    },
+    {
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre amarilla",
+      "paginas": [
+        36
+      ],
+      "secciones": [
+        "Situación epidemiológica de otros Arbovirus"
+      ],
+      "jurisdicciones": [
+        "San Luis"
+      ],
+      "menciones": 2,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Situación epidemiológica de otros Arbovirus Se presenta la situación epidemiológica de enfermedad por virus Zika, fiebre de Oropouche, encefalitis de San Luis, fiebre del Nilo occidental y fiebre amarilla correspondientes a la nueva temporada 2026-2027 (SE31/2026 a SE39/2026)."
+    },
+    {
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "Tuberculosis",
+      "paginas": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "jurisdicciones": [],
+      "menciones": 2,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Nota: Debido a inconvenientes en la exportación de datos del SNVS 2.0, se mantienen para tuberculosis los valores e indicadores publicados en el BEN N.º 828 (SE 38 de 2026)."
+    },
+    {
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Coqueluche (tos convulsa)",
+      "paginas": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Grupo Evento Mediana Acumulado 2022-2025 Acumulado 2026 SE39 En lo que va del año, el evento se encuentra… En las últimas 4 semanas el evento se encuentra… Tendencia 2022-2026 Coqueluche (tos convulsa) 232 394 Por encima de lo esp."
+    },
+    {
+      "evento_sanitario": "Enfermedades transmitidas por alimentos y agua",
+      "enfermedad": "Diarreas agudas",
+      "paginas": [
+        4
+      ],
+      "secciones": [
+        "Sobre este BEN"
+      ],
+      "jurisdicciones": [
+        "Salta",
+        "Santa Fe",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Asimismo, se destacan los boletines jurisdiccionales de Salta, Santa Fe, Tierra del Fuego y Tucumán, con información sobre chikungunya, leptospirosis, diarreas agudas y bronquiolitis en menores de 2 años."
+    },
+    {
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Hantavirus",
+      "paginas": [
+        59
+      ],
+      "secciones": [
+        "Vigilancia eco-epidemiológica"
+      ],
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "El análisis virológico de los muestreos se realiza bajo una estrategia de vigilancia integrada, ampliándose hacia otros virus de importancia sanitaria (Coriomeningitis linfocitaria, Hantavirus, Vello y Latino)."
+    },
+    {
+      "evento_sanitario": "Eventos emergentes / alertas internacionales",
+      "enfermedad": "Mpox (viruela símica)",
+      "paginas": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "p/ la Salud Pública Viruela símica (mpox) 249 22 Con magnitud baja Con magnitud baja Tuberculosis y lepra Tuberculosis* 8856 10568 Dentro de lo esp."
+    },
+    {
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Psitacosis",
+      "paginas": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Psitacosis 73 87 Dentro de lo esp."
+    },
+    {
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Rabia",
+      "paginas": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "zoonóticas animales Rabia animal 97 111 Dentro de lo esp."
+    },
+    {
+      "evento_sanitario": "Enfermedades transmitidas por alimentos y agua",
+      "enfermedad": "Triquinosis",
+      "paginas": [
+        10
+      ],
+      "secciones": [
+        "Utilidad para la vigilancia epidemiológica"
+      ],
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "por alimentos Trichinellosis (Triquinosis) 346 559 Por encima de lo esp."
+    }
+  ],
+  "indicadores": [
+    {
+      "boletin_id": "BEN-829-SE39-2026",
+      "numero_ben": 829,
+      "anio": 2026,
+      "semana_epidemiologica": 39,
+      "fecha_publicacion": "13/10/2026",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Influenza",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Defunciones / personas fallecidas",
+      "valor": 170,
+      "unidad": "defunciones",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_defunciones_fallecidos).",
+      "periodo_referencia": "Desde 27/09 al 03/10",
+      "pagina_pdf": 13,
+      "seccion_origen": "Síntesis de la información nacional destacada",
+      "texto_origen": "En lo que va del año, se notificaron 170 fallecimientos con diagnóstico de influenza.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/10/ben-829_se_39_15102026.pdf",
+      "fecha_extraccion": "2026-12-23T16:50:56+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_defunciones_fallecidos",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-829-SE39-2026",
+      "numero_ben": 829,
+      "anio": 2026,
+      "semana_epidemiologica": 39,
+      "fecha_publicacion": "13/10/2026",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Influenza",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Defunciones / personas fallecidas",
+      "valor": 170,
+      "unidad": "defunciones",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_defunciones_fallecidos).",
+      "periodo_referencia": "Desde 27/09 al 03/10",
+      "pagina_pdf": 23,
+      "seccion_origen": "Vigilancia epidemiológica",
+      "texto_origen": "En lo que va del año, se registraron 170 fallecimientos con diagnóstico de influenza.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/10/ben-829_se_39_15102026.pdf",
+      "fecha_extraccion": "2026-12-23T16:50:56+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_defunciones_fallecidos",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-829-SE39-2026",
+      "numero_ben": 829,
+      "anio": 2026,
+      "semana_epidemiologica": 39,
+      "fecha_publicacion": "13/10/2026",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre amarilla",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos sospechosos",
+      "valor": 1,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_sospechosos).",
+      "periodo_referencia": "Desde 27/09 al 03/10",
+      "pagina_pdf": 36,
+      "seccion_origen": "Situación epidemiológica de otros Arbovirus",
+      "texto_origen": "Fiebre Amarilla Durante la temporada en curso se notificó 1 casos sospechosos de Fiebre Amarilla que se encuentra en estudio.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/10/ben-829_se_39_15102026.pdf",
+      "fecha_extraccion": "2026-12-23T16:50:56+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_sospechosos",
+      "estado_validacion": "requiere_revision_manual"
+    }
+  ],
+  "recomendaciones": [
+    "[Pág. 4 · Sobre este BEN] El apartado se completa con recomendaciones para la prevención y el control, vigilancia epidemiológica, vacunación antigripal y tratamiento antiviral.",
+    "[Pág. 5 · Sobre este BEN] Recomendaciones para la prevención y control de infecciones respiratorias agudas 23 Recomendaciones para equipos de salud 23 III.6.",
+    "[Pág. 5 · Sobre este BEN] Recomendaciones para la población 25 III.8.",
+    "[Pág. 5 · Sobre este BEN] Recomendaciones para equipos de salud 45 Vigilancia epidemiológica 45 IV.12.",
+    "[Pág. 6 · Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0] Recomendaciones 61 Vacunación 61 recomendaciones para la población 62 V.9.",
+    "[Pág. 23 · Vigilancia epidemiológica] Recomendaciones para la prevención y control de infecciones respiratorias agudas RECOMENDACIONES PARA EQUIPOS DE SALUD En el contexto de aumento de circulación estacional de virus respiratorios, se recuerda a los equipos de salud seguir los lineamientos para la prevención, contro",
+    "[Pág. 25 · Vacunación antigripal] Boletín Epidemiológico Nacional N°829, SE 39, Año 2026 25 Los lineamientos vigentes para la vigilancia epidemiológica, organización de servicios de salud, prevención y control de las infecciones respiratorias agudas virales están disponibles en: Guía para la vigilancia epidemioló",
+    "[Pág. 25 · Vacunación antigripal] Recomendaciones para la población Se reiteran las recomendaciones generales para la prevención y control de la transmisión de las infecciones respiratorias agudas: • Mantener completos los esquemas de vacunación contra influenza, SARS-CoV-2, neumococo, Haemophilus influenzae tipo",
+    "[Pág. 25 · Vacunación antigripal] Se recomienda a los equipos de salud mantener la indicación de la vacunación antigripal anual a las personas de los grupos poblacionales que se detallan a continuación, según las recomendaciones nacionales, recordando que su administración en forma oportuna es una medida preventi",
+    "[Pág. 45 · Recomendaciones para equipos de salud] Recomendaciones para equipos de salud VIGILANCIA EPIDEMIOLÓGICA Todo caso sospechoso o confirmado de peste constituye un Evento de Notificación Obligatoria en el marco de la Ley Nacional 15465/60, la Res.2827/2022 del Ministerio de Salud de la Nación y la Dispo.1/2026 de la Direc",
+    "[Pág. 50 · Manejo clínico y epidemiológico del caso] Se utilizan las recomendaciones para adultos, considerando ajustes individualizados según la función renal, el peso, las interacciones farmacológicas y la gravedad clínica.",
+    "[Pág. 61 · Recomendaciones] Si bien se debe sostener la vacunación del calendario nacional, ante una situación de brote se recomienda que las acciones de vacunación intensivas se organicen priorizando la inmunización de la población residente y que desarrolla actividades en zonas rurales o semiurbanas de la",
+    "[Pág. 61 · Recomendaciones] Se recomienda que estas acciones se concentren principalmente en aquellos partidos que han presentado casos confirmados en los últimos tres años (Tabla 1).",
+    "[Pág. 62 · Recomendaciones] RECOMENDACIONES PARA LA POBLACIÓN La erradicación de las poblaciones de roedores no es practicable en el medio silvestre.",
+    "[Pág. 62 · Recomendaciones] Para ellos se recomienda: ● Usar calzado cerrado, guantes y ropa que cubra la piel para trabajar en el campo o la huerta.",
+    "[Pág. 74 · Lineamientos técnicos relacionados con el] Recomendación: ● Con la finalidad de generar nuevas evidencias que fortalezcan el control de calidad, la viabilidad y capacidad neutralizante del Plasma Inmune pasado el año desde el momento de su extracción, se recomienda la preservación de muestra de suero (5 alícuotas de al me"
+  ],
+  "control_calidad": {
+    "estado_validacion": "requiere_revision_manual",
+    "advertencias": [
+      "3 indicadores marcados para revisión manual por ambigüedad numérica o contextual."
+    ],
+    "errores": [],
+    "duplicados_removidos": 0,
+    "total_indicadores": 3,
+    "total_indicadores_revision_manual": 3,
+    "total_eventos": 24
+  },
+  "fecha_extraccion": "2026-12-23T16:50:56+00:00"
+}

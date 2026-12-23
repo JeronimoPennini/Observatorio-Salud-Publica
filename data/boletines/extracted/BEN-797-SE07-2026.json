@@ -1,0 +1,3140 @@
+{
+  "boletin_id": "BEN-797-SE07-2026",
+  "numero_ben": 797,
+  "semana_epidemiologica": 7,
+  "anio": 2026,
+  "anio_pagina_archivo": 2026,
+  "periodo_titulo": "15 al 21 de Febrero 2026",
+  "encabezado_html": "BEN 797 SE 7 (15 al 21 de Febrero 2026)",
+  "nombre_archivo": "ben-797-se-7.pdf",
+  "url_pdf": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+  "fuente_claves": "encabezado_html",
+  "temas_portal": [
+    "Dengue y otros arbovirus",
+    "Infecciones respiratorias agudas",
+    "Leishmaniasis cutánea y mucosa",
+    "Coqueluche",
+    "Enfermedad Exantemática (Sarampión)",
+    "Herramientas para la vigilancia, prevención y respuesta",
+    "Influenza aviar"
+  ],
+  "url_pagina_fuente": "https://www.argentina.gob.ar/salud/boletin-epidemiologico-nacional/boletines-2026",
+  "archivo_local": "data/boletines/raw/2026/ben-797-se-7.pdf",
+  "sha256": "fcd42ac960812fa9b136386bd85e7efaaabd454b5587bf98f9a92ad13c749631",
+  "tamano_bytes": 7644727,
+  "estado_descarga": "nuevo",
+  "detectado_en": "2026-12-23T16:53:16+00:00",
+  "ultima_verificacion": "2026-12-23T16:53:16+00:00",
+  "revisiones_historicas": [],
+  "fecha_publicacion_texto": "02/03/2026",
+  "periodo_referencia": "Desde 14/02 al 21/02",
+  "doc_info": {
+    "num_paginas": 115,
+    "caracteres_totales": 242057,
+    "caracteres_promedio_por_pagina": 2104.84,
+    "requiere_ocr": false,
+    "ocr_aplicado": false,
+    "paginas_ocr": [],
+    "periodo_referencia": "Desde 14/02 al 21/02",
+    "error": null
+  },
+  "secciones": [
+    {
+      "codigo_seccion": "I",
+      "titulo": "Nuevo Editorial",
+      "pagina_inicio": 5,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "II",
+      "titulo": "Sobre este BEN",
+      "pagina_inicio": 6,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX",
+      "titulo": "Detección de Influenza Aviar de Alta Patogenicidad en aves en dos jurisdicciones de Argentina",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.1",
+      "titulo": "introducción",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.2",
+      "titulo": "Situación actual",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.3",
+      "titulo": "Antecedentes de situación actual",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.4",
+      "titulo": "Situación Internacional",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.5",
+      "titulo": "Situación regional",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "IX.6",
+      "titulo": "Recomendaciones para equipos de salud",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.6.A",
+      "titulo": "Toma de muestra en humanos",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.6.B",
+      "titulo": "Vigilancia en animales",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.7",
+      "titulo": "Vigilancia epidemiológica en humanos",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.7.A",
+      "titulo": "Definiciones de caso",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.7.B",
+      "titulo": "notificación",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.8",
+      "titulo": "Medidas de prevención y control",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.9",
+      "titulo": "Recomendaciones para la población",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.1",
+      "titulo": "Introducción",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.10",
+      "titulo": "Medidas ante casos y contactos",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.10.A",
+      "titulo": "Medidas ante casos sospechosos y/o confirmados:",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.2",
+      "titulo": "Situación epidemiológica mundial y regional",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.2.A",
+      "titulo": "Canadá",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.2.B",
+      "titulo": "Colombia",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.2.C",
+      "titulo": "Estados Unidos de América",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.3",
+      "titulo": "Situación actual en la Argentina",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.3.A",
+      "titulo": "Nota metodológica",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.3.B",
+      "titulo": "Notificación de casos",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.3.C",
+      "titulo": "Distribución geográfica",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.4",
+      "titulo": "Sobre el último caso confirmado",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.4.A",
+      "titulo": "Descripción del caso actual",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.4.B",
+      "titulo": "Acciones en curso",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.5",
+      "titulo": "Coberturas",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.6",
+      "titulo": "Recomendaciones para la comunidad",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.7",
+      "titulo": "Recomendaciones para los equipos de salud",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.8",
+      "titulo": "Vigilancia epidemiológica",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.8.A",
+      "titulo": "Definición y clasificación de caso",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.9",
+      "titulo": "Medidas de prevención",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.9.A",
+      "titulo": "Vacunación",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X",
+      "titulo": "Leishmaniasis Cutánea y Mucosa - Informe epidemiológico",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.1",
+      "titulo": "Introducción",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.1.A",
+      "titulo": "Sobre esta publicación",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.10",
+      "titulo": "Conclusiones",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.2",
+      "titulo": "Sobre la enfermedad",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.3",
+      "titulo": "Descripción clínico-epidemiológica de la leishmaniasis cutánea y mucosa",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.4",
+      "titulo": "Situación regional",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "X.5",
+      "titulo": "Leishmaniasis cutánea y mucosa en Argentina",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.5.A",
+      "titulo": "Nota metodológica",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.5.B",
+      "titulo": "Situación actual de Leishmaniasis Cutánea",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.5.C",
+      "titulo": "Situación actual de Leishmaniasis mucosa",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.6",
+      "titulo": "Presencia Vectorial en Argentina",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.6.A",
+      "titulo": "Nota metodológica",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.6.B",
+      "titulo": "Situación vectorial en Argentina",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.7",
+      "titulo": "Objetivos de la vigilancia de la Leishmaniasis cutánea y Mucosa",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.8",
+      "titulo": "Recomendaciones",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.8.A",
+      "titulo": "Prevención",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.8.B",
+      "titulo": "Medidas ante casos y contactos",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.9",
+      "titulo": "Medidas ante brotes",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XI",
+      "titulo": "Boletines Jurisdiccionales",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XI.1",
+      "titulo": "Buenos Aires: Coqueluche",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XI.2",
+      "titulo": "Salta – Enfermedad tipo influenza (ETI)",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XI.3",
+      "titulo": "Santa Fe: Coqueluche",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XI.4",
+      "titulo": "Tucumán: Bronquiolitis en menores de 2 años",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XII",
+      "titulo": "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+      "pagina_inicio": 8,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": null,
+      "titulo": "TABLAS DE EVENTOS DE NOTIFICACIÓN OBLIGATORIA SELECCIONADOS",
+      "pagina_inicio": 9,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III",
+      "titulo": "Tablas de ENO seleccionados",
+      "pagina_inicio": 10,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.1",
+      "titulo": "Nota metodológica",
+      "pagina_inicio": 10,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.1.A",
+      "titulo": "Sobre la construcción de las tablas",
+      "pagina_inicio": 10,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.1.B",
+      "titulo": "Notas adicionales a tener en cuenta",
+      "pagina_inicio": 11,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.2",
+      "titulo": "Eventos nominales confirmados",
+      "pagina_inicio": 11,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.3",
+      "titulo": "Eventos nominales notificados y confirmados",
+      "pagina_inicio": 13,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.4",
+      "titulo": "Nota general sobre la interpretación cromática en las tablas",
+      "pagina_inicio": 14,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.5",
+      "titulo": "Eventos agrupados clínicos",
+      "pagina_inicio": 14,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.6",
+      "titulo": "Eventos agrupados laboratoriales",
+      "pagina_inicio": 15,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III.6.A",
+      "titulo": "Sobre la construcción de esta tabla",
+      "pagina_inicio": 15,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": null,
+      "titulo": "EVENTOS PRIORIZADOS",
+      "pagina_inicio": 17,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV",
+      "titulo": "Vigilancia de infecciones respiratorias agudas",
+      "pagina_inicio": 18,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.1",
+      "titulo": "Nota Metodológica",
+      "pagina_inicio": 18,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.1.A",
+      "titulo": "Situación regional de influenza y otros virus respiratorios",
+      "pagina_inicio": 18,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "IV.2",
+      "titulo": "Síntesis de la información nacional destacada",
+      "pagina_inicio": 18,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.3",
+      "titulo": "Vigilancia clínica de Enfermedad tipo influenza (ETI), Neumonía y Bronquiolitis",
+      "pagina_inicio": 19,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.3.A",
+      "titulo": "Enfermedad tipo influenza (ETI)",
+      "pagina_inicio": 19,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.3.B",
+      "titulo": "Neumonía",
+      "pagina_inicio": 21,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.3.C",
+      "titulo": "Bronquiolitis",
+      "pagina_inicio": 22,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.4",
+      "titulo": "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+      "pagina_inicio": 23,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.4.A",
+      "titulo": "Vigilancia Universal de Virus Respiratorios en Personas Internadas y Fallecidas",
+      "pagina_inicio": 27,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.5",
+      "titulo": "Caracterización genómica de Influenza A (H3N2)",
+      "pagina_inicio": 28,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.6",
+      "titulo": "Recomendaciones para la prevención y control de infecciones respiratorias agudas.",
+      "pagina_inicio": 33,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.6.A",
+      "titulo": "Recomendaciones para equipos de salud",
+      "pagina_inicio": 33,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.7",
+      "titulo": "Vigilancia epidemiológica",
+      "pagina_inicio": 33,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.8",
+      "titulo": "Recomendaciones para la población",
+      "pagina_inicio": 34,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.9",
+      "titulo": "Vacunación antigripal",
+      "pagina_inicio": 35,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IV.10",
+      "titulo": "Tratamiento antiviral",
+      "pagina_inicio": 36,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V",
+      "titulo": "Vigilancia de dengue y otros arbovirus",
+      "pagina_inicio": 38,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.1",
+      "titulo": "Estimación de escenarios epidemiológicos nacionales para la temporada de Dengue. Período 2025-2026",
+      "pagina_inicio": 39,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.1.A",
+      "titulo": "Nota metodológica",
+      "pagina_inicio": 39,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.2",
+      "titulo": "Situación de dengue en Argentina",
+      "pagina_inicio": 41,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.2.A",
+      "titulo": "Inicio de temporada 2025/2026",
+      "pagina_inicio": 41,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.2.B",
+      "titulo": "Consideraciones para la vigilancia por laboratorio",
+      "pagina_inicio": 43,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.3",
+      "titulo": "Situación de Fiebre Chikungunya en Argentina",
+      "pagina_inicio": 44,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.3.A",
+      "titulo": "Casos de fiebre Chikungunya en Salta",
+      "pagina_inicio": 45,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.4",
+      "titulo": "Situación epidemiología de otros arbovirus en Argentina",
+      "pagina_inicio": 45,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.4.A",
+      "titulo": "Enfermedad por virus Zika",
+      "pagina_inicio": 46,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.4.B",
+      "titulo": "Fiebre de Oropouche",
+      "pagina_inicio": 46,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.4.C",
+      "titulo": "Encefalitis de San Luis",
+      "pagina_inicio": 47,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.4.D",
+      "titulo": "Fiebre del Nilo Occidental",
+      "pagina_inicio": 47,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "V.4.E",
+      "titulo": "Fiebre Amarilla",
+      "pagina_inicio": 47,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI",
+      "titulo": "Hantavirosis",
+      "pagina_inicio": 48,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.1",
+      "titulo": "Introducción",
+      "pagina_inicio": 48,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.2",
+      "titulo": "Situación epidemiológica actual",
+      "pagina_inicio": 49,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.2.A",
+      "titulo": "Nota metodológica",
+      "pagina_inicio": 49,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.2.B",
+      "titulo": "situación epidemiológica",
+      "pagina_inicio": 49,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.2.C",
+      "titulo": "Vigilancia de genotipos de hantavirus",
+      "pagina_inicio": 58,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.2.D",
+      "titulo": "Sobre las acciones del ministerio de salud de la nación",
+      "pagina_inicio": 59,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VI.2.E",
+      "titulo": "Conclusiones",
+      "pagina_inicio": 59,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": null,
+      "titulo": "SITUACIONES EMERGENTES",
+      "pagina_inicio": 61,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII",
+      "titulo": "Coqueluche",
+      "pagina_inicio": 62,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.1",
+      "titulo": "Introducción",
+      "pagina_inicio": 62,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.2",
+      "titulo": "Situación internacional",
+      "pagina_inicio": 62,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.3",
+      "titulo": "Situación Epidemiológica actual de Coqueluche en Argentina",
+      "pagina_inicio": 63,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.3.A",
+      "titulo": "Introducción",
+      "pagina_inicio": 63,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.3.B",
+      "titulo": "Análisis de los casos notificados y confirmados",
+      "pagina_inicio": 64,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "I",
+      "titulo": "Lactantes de 6 meses (vacunados con tercera dosis de quíntuple o pentavalente)",
+      "pagina_inicio": 69,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "II",
+      "titulo": "Niños de 15-18 meses (vacunados con primer refuerzo de quíntuple o pentavalente)",
+      "pagina_inicio": 69,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "III",
+      "titulo": "Embarazadas (vacunadas con dTpa — triple bacteriana acelular para embarazadas)",
+      "pagina_inicio": 69,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.3.C",
+      "titulo": "Análisis según edad y gravedad",
+      "pagina_inicio": 69,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.4",
+      "titulo": "Coberturas de Vacunación",
+      "pagina_inicio": 69,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.4.A",
+      "titulo": "Coberturas para Total país",
+      "pagina_inicio": 69,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VII.4.B",
+      "titulo": "Coberturas según jurisdicción",
+      "pagina_inicio": 71,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII",
+      "titulo": "Enfermedades Febriles Exantemáticas (EFE): Sarampión",
+      "pagina_inicio": 73,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.1",
+      "titulo": "Introducción",
+      "pagina_inicio": 73,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.2",
+      "titulo": "Situación epidemiológica mundial y regional",
+      "pagina_inicio": 73,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.2.A",
+      "titulo": "CANADÁ23",
+      "pagina_inicio": 73,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.2.B",
+      "titulo": "COLOMBIA24",
+      "pagina_inicio": 74,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.2.C",
+      "titulo": "ESTADOS UNIDOS DE AMÉRICA25",
+      "pagina_inicio": 74,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.2.A",
+      "titulo": "MÉXICO3F",
+      "pagina_inicio": 75,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.3",
+      "titulo": "Situación actual en la Argentina",
+      "pagina_inicio": 76,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.3.A",
+      "titulo": "NOTA METODOLÓGICA",
+      "pagina_inicio": 76,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.3.B",
+      "titulo": "NOTIFICACIÓN DE CASOS",
+      "pagina_inicio": 76,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.3.C",
+      "titulo": "DISTRIBUCIÓN GEOGRÁFICA",
+      "pagina_inicio": 77,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.4",
+      "titulo": "Sobre el ltimo caso confirmado",
+      "pagina_inicio": 79,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.4.A",
+      "titulo": "DESCRIPCIÓN DEL CASO ACTUAL",
+      "pagina_inicio": 79,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.4.B",
+      "titulo": "ACCIONES EN CURSO",
+      "pagina_inicio": 79,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.5",
+      "titulo": "Coberturas",
+      "pagina_inicio": 79,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.6",
+      "titulo": "Recomendaciones para la comunidad",
+      "pagina_inicio": 80,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.7",
+      "titulo": "Recomendaciones para los equipos de salud",
+      "pagina_inicio": 80,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.8",
+      "titulo": "Vigilancia epidemiológica",
+      "pagina_inicio": 80,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.8.A",
+      "titulo": "DEFINICIÓN Y CLASIFICACIÓN DE CASO",
+      "pagina_inicio": 81,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.9",
+      "titulo": "Medidas de prevención",
+      "pagina_inicio": 81,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.9.A",
+      "titulo": "VACUNACIÓN",
+      "pagina_inicio": 81,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.10",
+      "titulo": "Medidas ante casos y contactos",
+      "pagina_inicio": 82,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "VIII.10.A",
+      "titulo": "MEDIDAS ANTE CASOS SOSPECHOSOS Y/O CONFIRMADOS:",
+      "pagina_inicio": 82,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX",
+      "titulo": "Detección",
+      "pagina_inicio": 85,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.1",
+      "titulo": "introducción",
+      "pagina_inicio": 85,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.2",
+      "titulo": "Situación actual",
+      "pagina_inicio": 85,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.3",
+      "titulo": "Antecedentes de situación actual",
+      "pagina_inicio": 86,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.4",
+      "titulo": "Situación Internacional32",
+      "pagina_inicio": 86,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.5",
+      "titulo": "Situación regional33",
+      "pagina_inicio": 87,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "IX.6",
+      "titulo": "Recomendaciones para equipos de salud",
+      "pagina_inicio": 87,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.6.A",
+      "titulo": "TOMA DE MUESTRA EN HUMANOS",
+      "pagina_inicio": 87,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.6.B",
+      "titulo": "VIGILANCIA EN ANIMALES",
+      "pagina_inicio": 88,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.7",
+      "titulo": "Vigilancia epidemiológica en humanos",
+      "pagina_inicio": 89,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.7.A",
+      "titulo": "DEFINICIONES DE CASO",
+      "pagina_inicio": 89,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.7.B",
+      "titulo": "NOTIFICACIÓN",
+      "pagina_inicio": 90,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.8",
+      "titulo": "Medidas de prevención y control",
+      "pagina_inicio": 90,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "IX.9",
+      "titulo": "Recomendaciones para la población",
+      "pagina_inicio": 92,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X",
+      "titulo": "Leishmaniasis Cutánea y Mucosa - Informe",
+      "pagina_inicio": 95,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.1",
+      "titulo": "Introducción",
+      "pagina_inicio": 95,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.1.A",
+      "titulo": "SOBRE ESTA PUBLICACIÓN",
+      "pagina_inicio": 95,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.2",
+      "titulo": "Sobre la enfermedad",
+      "pagina_inicio": 95,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.3",
+      "titulo": "Descripción clínico-epidemiológica de la leishmaniasis",
+      "pagina_inicio": 96,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.4",
+      "titulo": "Situación regional",
+      "pagina_inicio": 97,
+      "ambito_geografico": "Regional / Internacional"
+    },
+    {
+      "codigo_seccion": "X.5",
+      "titulo": "Leishmaniasis cutánea y mucosa en Argentina",
+      "pagina_inicio": 99,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.5.A",
+      "titulo": "NOTA METODOLÓGICA",
+      "pagina_inicio": 99,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.5.B",
+      "titulo": "SITUACIÓN ACTUAL DE LEISHMANIASIS CUTÁNEA",
+      "pagina_inicio": 99,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.5.C",
+      "titulo": "SITUACIÓN ACTUAL DE LEISHMANIASIS MUCOSA",
+      "pagina_inicio": 103,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.6",
+      "titulo": "Presencia Vectorial en Argentina",
+      "pagina_inicio": 105,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.6.A",
+      "titulo": "NOTA METODOLÓGICA",
+      "pagina_inicio": 105,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.6.B",
+      "titulo": "SITUACIÓN VECTORIAL EN ARGENTINA",
+      "pagina_inicio": 105,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.7",
+      "titulo": "Objetivos de la vigilancia de la Leishmaniasis cutánea y",
+      "pagina_inicio": 106,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.8",
+      "titulo": "Recomendaciones",
+      "pagina_inicio": 106,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.8.A",
+      "titulo": "PREVENCIÓN",
+      "pagina_inicio": 106,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.8.B",
+      "titulo": "MEDIDAS ANTE CASOS Y CONTACTOS",
+      "pagina_inicio": 107,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.9",
+      "titulo": "Medidas ante brotes",
+      "pagina_inicio": 107,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "X.10",
+      "titulo": "Conclusiones",
+      "pagina_inicio": 108,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XI",
+      "titulo": "Boletines Jurisdiccionales",
+      "pagina_inicio": 110,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XI.1",
+      "titulo": "Buenos Aires: Coqueluche",
+      "pagina_inicio": 110,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XI.2",
+      "titulo": "Salta – Enfermedad tipo influenza (ETI)",
+      "pagina_inicio": 111,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XI.3",
+      "titulo": "Santa Fe: Coqueluche",
+      "pagina_inicio": 112,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XI.4",
+      "titulo": "Tucumán: Bronquiolitis en menores de 2 años",
+      "pagina_inicio": 113,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    },
+    {
+      "codigo_seccion": "XII",
+      "titulo": "Listado de modificaciones en codificaciones",
+      "pagina_inicio": 115,
+      "ambito_geografico": "Nacional / Jurisdiccional"
+    }
+  ],
+  "eventos": [
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Influenza",
+      "paginas": [
+        6,
+        7,
+        8,
+        15,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        111
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+        "Sobre la construcción de esta tabla",
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Vigilancia Universal de Virus Respiratorios en Personas Internadas y Fallecidas",
+        "Caracterización genómica de Influenza A (H3N2)",
+        "Vigilancia epidemiológica",
+        "Recomendaciones para la población",
+        "Vacunación antigripal",
+        "Tratamiento antiviral",
+        "Situación actual",
+        "Situación Internacional32",
+        "TOMA DE MUESTRA EN HUMANOS",
+        "VIGILANCIA EN ANIMALES",
+        "DEFINICIONES DE CASO",
+        "Medidas de prevención y control",
+        "Salta – Enfermedad tipo influenza (ETI)"
+      ],
+      "jurisdicciones": [
+        "Total País",
+        "Salta",
+        "CABA",
+        "San Luis",
+        "Buenos Aires"
+      ],
+      "menciones": 141,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "En infecciones respiratorias agudas se incluye la situación regional de influenza y otros virus respiratorios, una síntesis de la información nacional destacada, la vigilancia clínica y laboratorial (incluyendo internados y fallecidos), y la caracterización genómica de Influenza A(H3N2), junto con recomendaciones para "
+    },
+    {
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Sarampión",
+      "paginas": [
+        6,
+        7,
+        13,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Eventos nominales notificados y confirmados",
+        "CANADÁ23",
+        "ESTADOS UNIDOS DE AMÉRICA25",
+        "MÉXICO3F",
+        "NOTIFICACIÓN DE CASOS",
+        "DISTRIBUCIÓN GEOGRÁFICA",
+        "Coberturas",
+        "Vigilancia epidemiológica",
+        "VACUNACIÓN",
+        "MEDIDAS ANTE CASOS SOSPECHOSOS Y/O CONFIRMADOS:"
+      ],
+      "jurisdicciones": [
+        "Total País",
+        "CABA"
+      ],
+      "menciones": 41,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "En Situaciones Emergentes, se incluyen las actualizaciones de coqueluche y de Enfermedades Febriles Exantemáticas (sarampión), con situación internacional y nacional, análisis por edad y gravedad, coberturas de vacunación y recomendaciones para la comunidad y para los equipos de salud, incluyendo lineamientos de vigila"
+    },
+    {
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Coqueluche (tos convulsa)",
+      "paginas": [
+        3,
+        6,
+        7,
+        8,
+        13,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        71,
+        72,
+        110,
+        112
+      ],
+      "secciones": [
+        "Cuerpo general del boletín",
+        "Sobre este BEN",
+        "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+        "Eventos nominales notificados y confirmados",
+        "Situación internacional",
+        "Introducción",
+        "Análisis de los casos notificados y confirmados",
+        "Coberturas para Total país",
+        "Coberturas según jurisdicción",
+        "Buenos Aires: Coqueluche",
+        "Santa Fe: Coqueluche"
+      ],
+      "jurisdicciones": [
+        "Total País",
+        "Buenos Aires",
+        "Santa Fe",
+        "CABA",
+        "Chaco",
+        "Córdoba",
+        "Mendoza",
+        "Salta",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 38,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "Boletín Epidemiológico Nacional N°797, SE 7, Año 2026 3 Sobre la autoría del boletín Todos los apartados de este boletín fueron elaborados por el personal de la Dirección de Epidemiología del Ministerio de Salud de la Nación en conjunto con otras áreas, direcciones, instituciones o servicios que se especifican a contin"
+    },
+    {
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Dengue",
+      "paginas": [
+        3,
+        6,
+        7,
+        13,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        46
+      ],
+      "secciones": [
+        "Cuerpo general del boletín",
+        "Sobre este BEN",
+        "Eventos nominales notificados y confirmados",
+        "Vigilancia de dengue y otros arbovirus",
+        "Nota metodológica",
+        "Inicio de temporada 2025/2026",
+        "Consideraciones para la vigilancia por laboratorio",
+        "Fiebre de Oropouche"
+      ],
+      "jurisdicciones": [
+        "Total País",
+        "San Luis"
+      ],
+      "menciones": 35,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "Dengue y otras arbovirosis Del Ministerio de Salud de la Nación: la Dirección de Zoonosis y Control de Enfermedades Transmitidas por Vectores."
+    },
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "COVID-19",
+      "paginas": [
+        18,
+        19,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        32,
+        34,
+        63,
+        70
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Vigilancia Universal de Virus Respiratorios en Personas Internadas y Fallecidas",
+        "Caracterización genómica de Influenza A (H3N2)",
+        "Recomendaciones para la población",
+        "Introducción",
+        "Coberturas para Total país"
+      ],
+      "jurisdicciones": [],
+      "menciones": 27,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Para esta última, se consideran las detecciones de SARS-CoV-2 e influenza (según tipo, subtipo y linaje) notificadas con modalidad nominal en los eventos del SNVS destinados a tal fin, tanto centinela como no centinela, así como las detecciones de Virus Sincicial Respiratorio (VSR) y otros virus respiratorios notificad"
+    },
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Enfermedad Tipo Influenza (ETI)",
+      "paginas": [
+        7,
+        8,
+        15,
+        18,
+        19,
+        20,
+        33,
+        34,
+        37,
+        89,
+        111
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+        "Sobre la construcción de esta tabla",
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Vigilancia epidemiológica",
+        "Recomendaciones para la población",
+        "Tratamiento antiviral",
+        "DEFINICIONES DE CASO",
+        "Salta – Enfermedad tipo influenza (ETI)"
+      ],
+      "jurisdicciones": [
+        "Salta",
+        "Total País"
+      ],
+      "menciones": 19,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Vigilancia clínica de Enfermedad tipo influenza (ETI), Neumonía y Bronquiolitis 19 IV.3.A."
+    },
+    {
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Chikungunya",
+      "paginas": [
+        6,
+        7,
+        38,
+        39,
+        44,
+        45,
+        115
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Vigilancia de dengue y otros arbovirus",
+        "Nota metodológica",
+        "Situación de Fiebre Chikungunya en Argentina",
+        "Situación epidemiología de otros arbovirus en Argentina",
+        "Listado de modificaciones en codificaciones"
+      ],
+      "jurisdicciones": [
+        "Total País",
+        "Salta",
+        "CABA",
+        "Buenos Aires",
+        "Chaco",
+        "Córdoba",
+        "Entre Ríos"
+      ],
+      "menciones": 18,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "En dengue y otros arbovirus se incorpora la estimación de escenarios epidemiológicos 2025–2026, se actualiza la situación nacional y se presenta el seguimiento de chikungunya y otros arbovirus."
+    },
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Virus Sincicial Respiratorio (VSR)",
+      "paginas": [
+        18,
+        19,
+        23,
+        26,
+        27,
+        28,
+        32,
+        34
+      ],
+      "secciones": [
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Vigilancia Universal de Virus Respiratorios en Personas Internadas y Fallecidas",
+        "Caracterización genómica de Influenza A (H3N2)",
+        "Recomendaciones para la población"
+      ],
+      "jurisdicciones": [],
+      "menciones": 18,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Para esta última, se consideran las detecciones de SARS-CoV-2 e influenza (según tipo, subtipo y linaje) notificadas con modalidad nominal en los eventos del SNVS destinados a tal fin, tanto centinela como no centinela, así como las detecciones de Virus Sincicial Respiratorio (VSR) y otros virus respiratorios notificad"
+    },
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Bronquiolitis en menores de 2 años",
+      "paginas": [
+        7,
+        8,
+        15,
+        18,
+        19,
+        22,
+        23,
+        113
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0",
+        "Sobre la construcción de esta tabla",
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Bronquiolitis",
+        "Vigilancia Universal de Virus Respiratorios - Red de Laboratorios",
+        "Tucumán: Bronquiolitis en menores de 2 años"
+      ],
+      "jurisdicciones": [
+        "Tucumán"
+      ],
+      "menciones": 14,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Vigilancia clínica de Enfermedad tipo influenza (ETI), Neumonía y Bronquiolitis 19 IV.3.A."
+    },
+    {
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Hantavirus",
+      "paginas": [
+        3,
+        7,
+        11,
+        48,
+        49,
+        58,
+        59,
+        60
+      ],
+      "secciones": [
+        "Cuerpo general del boletín",
+        "Sobre este BEN",
+        "Eventos nominales confirmados",
+        "Introducción",
+        "situación epidemiológica",
+        "Vigilancia de genotipos de hantavirus",
+        "Conclusiones"
+      ],
+      "jurisdicciones": [
+        "Total País"
+      ],
+      "menciones": 12,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Malbrán”: el Laboratorio Nacional de Referencia de Hantavirus, Servicio de Biología Molecular, Departamento de Virología del Instituto Nacional de Enfermedades Infecciosas (INEI)."
+    },
+    {
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Neumonía",
+      "paginas": [
+        7,
+        15,
+        18,
+        19,
+        21,
+        34,
+        73,
+        85
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Sobre la construcción de esta tabla",
+        "Síntesis de la información nacional destacada",
+        "Enfermedad tipo influenza (ETI)",
+        "Neumonía",
+        "Recomendaciones para la población",
+        "CANADÁ23",
+        "Situación actual"
+      ],
+      "jurisdicciones": [],
+      "menciones": 12,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Vigilancia clínica de Enfermedad tipo influenza (ETI), Neumonía y Bronquiolitis 19 IV.3.A."
+    },
+    {
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Zika",
+      "paginas": [
+        7,
+        13,
+        38,
+        39,
+        45,
+        46
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Eventos nominales notificados y confirmados",
+        "Vigilancia de dengue y otros arbovirus",
+        "Nota metodológica",
+        "Situación epidemiología de otros arbovirus en Argentina",
+        "Fiebre de Oropouche"
+      ],
+      "jurisdicciones": [
+        "San Luis",
+        "Total País",
+        "CABA",
+        "Buenos Aires",
+        "Catamarca",
+        "Chaco",
+        "Chubut",
+        "Córdoba",
+        "Corrientes",
+        "Entre Ríos",
+        "Formosa",
+        "Jujuy",
+        "La Pampa",
+        "La Rioja",
+        "Mendoza",
+        "Misiones",
+        "Neuquén",
+        "Río Negro",
+        "Salta",
+        "San Juan",
+        "Santa Cruz",
+        "Santa Fe",
+        "Santiago del Estero",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 10,
+      "tiene_alerta_emergente": true,
+      "fragmento_respaldo": "Enfermedad por virus Zika 46 V.4.B."
+    },
+    {
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre de Oropouche",
+      "paginas": [
+        7,
+        38,
+        39,
+        45,
+        46
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Vigilancia de dengue y otros arbovirus",
+        "Nota metodológica",
+        "Situación epidemiología de otros arbovirus en Argentina",
+        "Fiebre de Oropouche"
+      ],
+      "jurisdicciones": [
+        "Total País",
+        "San Luis",
+        "CABA",
+        "Buenos Aires",
+        "Catamarca",
+        "Chaco",
+        "Chubut",
+        "Córdoba",
+        "Corrientes",
+        "Entre Ríos",
+        "Formosa",
+        "Jujuy",
+        "La Pampa",
+        "La Rioja",
+        "Mendoza",
+        "Misiones",
+        "Neuquén",
+        "Río Negro",
+        "Salta",
+        "San Juan",
+        "Santa Cruz",
+        "Santa Fe",
+        "Santiago del Estero",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 9,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Fiebre de Oropouche 46 V.4.C."
+    },
+    {
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre amarilla",
+      "paginas": [
+        7,
+        13,
+        45,
+        46,
+        47
+      ],
+      "secciones": [
+        "Sobre este BEN",
+        "Eventos nominales notificados y confirmados",
+        "Situación epidemiología de otros arbovirus en Argentina",
+        "Fiebre de Oropouche",
+        "Fiebre Amarilla"
+      ],
+      "jurisdicciones": [
+        "San Luis",
+        "Total País",
+        "CABA",
+        "Buenos Aires",
+        "Catamarca",
+        "Chaco",
+        "Chubut",
+        "Córdoba",
+        "Corrientes",
+        "Entre Ríos",
+        "Formosa",
+        "Jujuy",
+        "La Pampa",
+        "La Rioja",
+        "Mendoza",
+        "Misiones",
+        "Neuquén",
+        "Río Negro",
+        "Salta",
+        "San Juan",
+        "Santa Cruz",
+        "Santa Fe",
+        "Santiago del Estero",
+        "Tierra del Fuego",
+        "Tucumán"
+      ],
+      "menciones": 5,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Fiebre Amarilla 47 VI."
+    },
+    {
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "Sífilis",
+      "paginas": [
+        11,
+        13
+      ],
+      "secciones": [
+        "Eventos nominales confirmados",
+        "Eventos nominales notificados y confirmados"
+      ],
+      "jurisdicciones": [],
+      "menciones": 5,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Confirmaciones prolongadas en ciertos eventos: En patologías como Chagas y Sífilis Congénita, los casos sospechosos pueden permanecer en esa categoría durante varios meses antes de su confirmación."
+    },
+    {
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Ofidismo / Accidentes con animales ponzoñosos",
+      "paginas": [
+        12
+      ],
+      "secciones": [
+        "Eventos nominales confirmados"
+      ],
+      "jurisdicciones": [],
+      "menciones": 4,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "zoonóticas animales Rabia animal 21 33 12 57% Accidente potencialmente rábico (APR) 1.850 3.089 1.239 67% Araneismo-Env."
+    },
+    {
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Meningoencefalitis / Enfermedad meningocócica",
+      "paginas": [
+        13,
+        47,
+        73
+      ],
+      "secciones": [
+        "Eventos nominales notificados y confirmados",
+        "Fiebre Amarilla",
+        "CANADÁ23"
+      ],
+      "jurisdicciones": [
+        "San Luis"
+      ],
+      "menciones": 3,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Febril Exantemática-EFE (Rubéola) 0 0 N/A 0 N/A Meningitis - Meningoencefalitis 335 125 381 117 46 14% -8 -6% Poliomielitis - PAF en menores de 15 años y otros casos sospechosos de poliomielitis 17 0 20 0 3 18% 0 N/A Dengue Encefalitis de San Luis Fiebre amarilla humana Fiebre del Nilo Occidental Zika Enf."
+    },
+    {
+      "evento_sanitario": "Eventos emergentes / alertas internacionales",
+      "enfermedad": "Mpox (viruela símica)",
+      "paginas": [
+        13
+      ],
+      "secciones": [
+        "Eventos nominales notificados y confirmados"
+      ],
+      "jurisdicciones": [],
+      "menciones": 2,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "a Monóxido de Carbono y mpox."
+    },
+    {
+      "evento_sanitario": "Infecciones de transmisión sexual y tuberculosis",
+      "enfermedad": "Tuberculosis",
+      "paginas": [
+        12
+      ],
+      "secciones": [
+        "Eventos nominales confirmados"
+      ],
+      "jurisdicciones": [],
+      "menciones": 2,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "Nota: La asignación de la semana epidemiológica a los casos de tuberculosis que se notifican a través del SNVS se realiza, a partir de este reporte, utilizando la fecha de carga."
+    },
+    {
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Leptospirosis",
+      "paginas": [
+        13
+      ],
+      "secciones": [
+        "Eventos nominales notificados y confirmados"
+      ],
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "por alimentos Trichinellosis (Triquinosis) 37 8 24 2 -13 -35% -6 -75% Leptospirosis 293 10 515 58 222 76% 48 480% Psitacosis 97 21 155 14 58 60% -7 -33% Chagas agudo congénito 165 10 493 7 328 199% -3 -30% Sífilis Congénita 183 119 164 162 -19 -10% 43 36% Hepatitis B - Expuesto a la transmisión vertical 0 0 8 0 8 N/A 0"
+    },
+    {
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Psitacosis",
+      "paginas": [
+        13
+      ],
+      "secciones": [
+        "Eventos nominales notificados y confirmados"
+      ],
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "por alimentos Trichinellosis (Triquinosis) 37 8 24 2 -13 -35% -6 -75% Leptospirosis 293 10 515 58 222 76% 48 480% Psitacosis 97 21 155 14 58 60% -7 -33% Chagas agudo congénito 165 10 493 7 328 199% -3 -30% Sífilis Congénita 183 119 164 162 -19 -10% 43 36% Hepatitis B - Expuesto a la transmisión vertical 0 0 8 0 8 N/A 0"
+    },
+    {
+      "evento_sanitario": "Zoonosis y animales ponzoñosos",
+      "enfermedad": "Rabia",
+      "paginas": [
+        12
+      ],
+      "secciones": [
+        "Eventos nominales confirmados"
+      ],
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "zoonóticas animales Rabia animal 21 33 12 57% Accidente potencialmente rábico (APR) 1.850 3.089 1.239 67% Araneismo-Env."
+    },
+    {
+      "evento_sanitario": "Enfermedades transmitidas por alimentos y agua",
+      "enfermedad": "Triquinosis",
+      "paginas": [
+        13
+      ],
+      "secciones": [
+        "Eventos nominales notificados y confirmados"
+      ],
+      "jurisdicciones": [],
+      "menciones": 1,
+      "tiene_alerta_emergente": false,
+      "fragmento_respaldo": "por alimentos Trichinellosis (Triquinosis) 37 8 24 2 -13 -35% -6 -75% Leptospirosis 293 10 515 58 222 76% 48 480% Psitacosis 97 21 155 14 58 60% -7 -33% Chagas agudo congénito 165 10 493 7 328 199% -3 -30% Sífilis Congénita 183 119 164 162 -19 -10% 43 36% Hepatitis B - Expuesto a la transmisión vertical 0 0 8 0 8 N/A 0"
+    }
+  ],
+  "indicadores": [
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Enf. Trans. Por alimentos",
+      "enfermedad": "Diarrea",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 76271,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 125.770; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "125.770",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Enf. Trans. Por alimentos | Diarrea | Mediana=125.770 | Acumulado=76.271 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecc. de trans. sexual",
+      "enfermedad": "Secreción genital purulenta en varones",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 245,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 405; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "405",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecc. de trans. sexual | Secreción genital purulenta en varones | Mediana=405 | Acumulado=245 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Bronquiolitis en menores de 2 años ambulatorios.",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 38,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 57; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "57",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecciones respiratorias agudas | Bronquiolitis en menores de 2 años ambulatorios. | Mediana=57 | Acumulado=38 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Bronquiolitis en menores de 2 años sin especificar",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 2555,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 5.378; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "5.378",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecciones respiratorias agudas | Bronquiolitis en menores de 2 años sin especificar | Mediana=5.378 | Acumulado=2.555 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Enfermedad tipo influenza (ETI)",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 45099,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 81.473; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "81.473",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecciones respiratorias agudas | Enfermedad tipo influenza (ETI) | Mediana=81.473 | Acumulado=45.099 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Neumonía en pacientes ambulatorios",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 3076,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 5.458; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "5.458",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecciones respiratorias agudas | Neumonía en pacientes ambulatorios | Mediana=5.458 | Acumulado=3.076 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Neumonía (sin especificar)",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 3764,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 6.754; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "6.754",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecciones respiratorias agudas | Neumonía (sin especificar) | Mediana=6.754 | Acumulado=3.764 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por siniestros viales - Peatón",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 368,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 10; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "10",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por siniestros viales - Peatón | Mediana=10 | Acumulado=368 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por siniestros viales - Ciclista",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 676,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 14; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "14",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por siniestros viales - Ciclista | Mediana=14 | Acumulado=676 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por siniestros viales - Conductor o pasajero de motocicleta",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 2761,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 95; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "95",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por siniestros viales - Conductor o pasajero de motocicleta | Mediana=95 | Acumulado=2.761 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por siniestros viales - Conductor o pasajero de transporte público",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 207,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 9; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "9",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por siniestros viales - Conductor o pasajero de transporte público | Mediana=9 | Acumulado=207 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por siniestros viales - Conductor o pasajero de automóvil",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 1055,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 42; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "42",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por siniestros viales - Conductor o pasajero de automóvil | Mediana=42 | Acumulado=1.055 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por mordedura de perro en la vivienda",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 595,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 136; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "136",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por mordedura de perro en la vivienda | Mediana=136 | Acumulado=595 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por mordedura de perro sin especificar",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 4295,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 304; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "304",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por mordedura de perro sin especificar | Mediana=304 | Acumulado=4.295 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por mordedura de perro desconocido en la vía pública",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 842,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 156; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "156",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por mordedura de perro desconocido en la vía pública | Mediana=156 | Acumulado=842 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por mordedura de perro conocido en la vía pública",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 352,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 41; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "41",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por mordedura de perro conocido en la vía pública | Mediana=41 | Acumulado=352 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por electrocución",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 79,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 2; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "2",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por electrocución | Mediana=2 | Acumulado=79 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por atragantamiento",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 69,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 3; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "3",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por atragantamiento | Mediana=3 | Acumulado=69 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por caídas y golpes",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 7379,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 125; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "125",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por caídas y golpes | Mediana=125 | Acumulado=7.379 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por cortes y quemaduras",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 3182,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 104; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "104",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por cortes y quemaduras | Mediana=104 | Acumulado=3.182 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones en el hogar sin especificar",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 2884,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 211; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "211",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones en el hogar sin especificar | Mediana=211 | Acumulado=2.884 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Lesiones por ahogamiento por inmersión",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 100,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 1; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "1",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Lesiones por ahogamiento por inmersión | Mediana=1 | Acumulado=100 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Lesiones",
+      "enfermedad": "Otras lesiones en el hogar",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 2248,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 73; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "73",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 15,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Lesiones | Otras lesiones en el hogar | Mediana=73 | Acumulado=2.248 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones de transmisión sexual",
+      "enfermedad": "Infección por Chlamydia trachomatis",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 243,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 492; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "492",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 16,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecciones de transmisión sexual | Infección por Chlamydia trachomatis | Mediana=492 | Acumulado=243 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones de transmisión sexual",
+      "enfermedad": "Infección por Mycoplasma genitalium",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 12,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 63; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "63",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 16,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecciones de transmisión sexual | Infección por Mycoplasma genitalium | Mediana=63 | Acumulado=12 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones de transmisión sexual",
+      "enfermedad": "Infección por Mycoplasma hominis",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 9,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 162; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "162",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 16,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecciones de transmisión sexual | Infección por Mycoplasma hominis | Mediana=162 | Acumulado=9 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones de transmisión sexual",
+      "enfermedad": "Infección por Neisseria gonorrhoeae",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 66,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 959; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "959",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 16,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecciones de transmisión sexual | Infección por Neisseria gonorrhoeae | Mediana=959 | Acumulado=66 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones de transmisión sexual",
+      "enfermedad": "Infección por Trichomonas vaginalis",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional",
+      "indicador": "Casos notificados acumulados (2026 Acumulados SE 1-7)",
+      "valor": 228,
+      "unidad": "casos notificados",
+      "definicion_indicador": "Casos acumulados en SNVS 2.0 según Tabla ENO priorizados (mediana 2022–2025: 1.664; situación anual: s/d; últimas 4 SE: s/d).",
+      "mediana_historica_texto": "1.664",
+      "situacion_anio": "",
+      "situacion_ultimas_4_semanas": "",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 16,
+      "seccion_origen": "Tabla ENO priorizados (SNVS 2.0)",
+      "texto_origen": "Infecciones de transmisión sexual | Infección por Trichomonas vaginalis | Mediana=1.664 | Acumulado=228 | Año= | 4SE=",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pdfplumber_tabla_eno",
+      "regla_extraccion": "tabla_eno_acumulado_anual",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Influenza",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Defunciones / personas fallecidas",
+      "valor": 220,
+      "unidad": "defunciones",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_defunciones_fallecidos).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 28,
+      "seccion_origen": "Caracterización genómica de Influenza A (H3N2)",
+      "texto_origen": "En 2025, se registraron 220 fallecidos con diagnóstico de influenza.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_defunciones_fallecidos",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Zika",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos confirmados",
+      "valor": 21,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_confirmados).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 38,
+      "seccion_origen": "Vigilancia de dengue y otros arbovirus",
+      "texto_origen": "Respecto al zika, hasta la SE 5/2026 se registraron 468 casos, con 21 casos confirmados, una disminución del 93% con respecto a los casos confirmados de la misma semana del año anterior.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_confirmados",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Dengue",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos confirmados",
+      "valor": 20,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_confirmados).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 39,
+      "seccion_origen": "Nota metodológica",
+      "texto_origen": "Entre las SE31/2025 y SE7/2026 se notificaron 20 casos confirmados de dengue, de los cuales 14 fueron importados.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_confirmados",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Dengue",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos sospechosos",
+      "valor": 12059,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_sospechosos).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 41,
+      "seccion_origen": "Inicio de temporada 2025/2026",
+      "texto_origen": "De acuerdo con la fecha mínima1F 14, desde el inicio de la nueva temporada se notificaron al Sistema Nacional de Vigilancia de la Salud (SNVS 2.0) 12059 casos sospechosos de dengue, de los cuales 20 fueron confirmados por laboratorio detectándose la circulación de DENV 1, 2 y 3.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_sospechosos",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Dengue",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos sospechosos",
+      "valor": 615,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_sospechosos).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 42,
+      "seccion_origen": "Inicio de temporada 2025/2026",
+      "texto_origen": "Según la fecha de apertura del evento (fecha de notificación al SNVS 2.0), en la SE 7/2026 se notificaron 615 casos sospechosos y 2 casos confirmados de dengue.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_sospechosos",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Dengue",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos confirmados",
+      "valor": 2,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_confirmados).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 42,
+      "seccion_origen": "Inicio de temporada 2025/2026",
+      "texto_origen": "Según la fecha de apertura del evento (fecha de notificación al SNVS 2.0), en la SE 7/2026 se notificaron 615 casos sospechosos y 2 casos confirmados de dengue.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_confirmados",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Chikungunya",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos sospechosos",
+      "valor": 1923,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_sospechosos).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 44,
+      "seccion_origen": "Situación de Fiebre Chikungunya en Argentina",
+      "texto_origen": "Situación de Fiebre Chikungunya en Argentina Durante la temporada en curso se notificaron 1.923 casos sospechosos de Fiebre Chikungunya.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_sospechosos",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Chikungunya",
+      "jurisdiccion": "Salta",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos confirmados",
+      "valor": 11,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_confirmados).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 45,
+      "seccion_origen": "Situación epidemiología de otros arbovirus en Argentina",
+      "texto_origen": "CASOS DE FIEBRE CHIKUNGUNYA EN SALTA Hasta la fecha, se han notificado 13 casos de fiebre Chikungunya: 11 casos confirmados y 2 probables en los siguientes departamentos y localidades:  1 caso confirmado en Anta (Centro 25 de Julio)  1 caso confirmado en Rosario de la Frontera (Rosario de la Frontera)  1 caso probable en Rosario de Lerma (campo Quijano) ",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_confirmados",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Chikungunya",
+      "jurisdiccion": "Salta",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos confirmados",
+      "valor": 7,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_confirmados).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 45,
+      "seccion_origen": "Situación epidemiología de otros arbovirus en Argentina",
+      "texto_origen": "CASOS DE FIEBRE CHIKUNGUNYA EN SALTA Hasta la fecha, se han notificado 13 casos de fiebre Chikungunya: 11 casos confirmados y 2 probables en los siguientes departamentos y localidades:  1 caso confirmado en Anta (Centro 25 de Julio)  1 caso confirmado en Rosario de la Frontera (Rosario de la Frontera)  1 caso probable en Rosario de Lerma (campo Quijano) ",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_confirmados",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Arbovirus",
+      "enfermedad": "Fiebre amarilla",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos sospechosos",
+      "valor": 36,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_sospechosos).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 47,
+      "seccion_origen": "Fiebre Amarilla",
+      "texto_origen": "FIEBRE AMARILLA Durante la temporada en curso se notificaron 36 casos sospechosos de fiebre amarilla, sin registrarse hasta el momento casos confirmados.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_sospechosos",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Coqueluche (tos convulsa)",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos sospechosos",
+      "valor": 6830,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_sospechosos).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 63,
+      "seccion_origen": "Introducción",
+      "texto_origen": "INTRODUCCIÓN Durante el año 2025 se notificaron 6.830 casos sospechosos de coqueluche, de los cuales 1.205 fueron confirmados, constituyendo el año con el mayor número de casos y la mayor tasa de incidencia desde el año 2020.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_sospechosos",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Coqueluche (tos convulsa)",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos confirmados",
+      "valor": 2026,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_confirmados).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 65,
+      "seccion_origen": "Análisis de los casos notificados y confirmados",
+      "texto_origen": "2019 2020 2021 2022 2023 2024 2025 2026 Casos Confirmados Coqueluche 94 67 5 3 15 3 74 172 Tasa de Incidencia 0,21 0,15 0,01 0,01 0,03 0,01 0,16 0,37 0,00 0,05 0,10 0,15 0,20 0,25 0,30 0,35 0,40 0 20 40 60 80 100 120 140 160 180 200 Tasa de Incidencia Casos Confirmados Casos Confirmados Coqueluche Tasa de Incidencia",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_confirmados",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Sarampión",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos confirmados",
+      "valor": 239,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_confirmados).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 73,
+      "seccion_origen": "CANADÁ23",
+      "texto_origen": "CANADÁ23 En 2026, se han notificado un total de 254 casos de sarampión (239 confirmados, 15 probables) en 7 jurisdicciones (Alberta, Columbia Británica, Manitoba, Nueva Escocia, Ontario, Quebec y Saskatchewan), hasta el 14 de febrero del 2026.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_confirmados",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Sarampión",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos confirmados",
+      "valor": 6,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_confirmados).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 73,
+      "seccion_origen": "CANADÁ23",
+      "texto_origen": "En la semana 6 (del 8 al 14 de febrero del 2026), se notificaron 9 nuevos casos de sarampión (6 confirmados y 3 probables) en 7 jurisdicciones (Alberta, Columbia Británica, Manitoba, Nueva Escocia, Ontario, Quebec y Saskatchewan).",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_confirmados",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Sarampión",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos sospechosos",
+      "valor": 4,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_sospechosos).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 74,
+      "seccion_origen": "ESTADOS UNIDOS DE AMÉRICA25",
+      "texto_origen": "COLOMBIA24 En la presente semana, se encuentran en estudio 4 casos sospechosos de sarampión en personas con antecedente de viaje internacional, de los cuales 1 ya fue descartado por laboratorio, los otros 3 continúan en estudio.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_sospechosos",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Sarampión",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos confirmados",
+      "valor": 2281,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_confirmados).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 74,
+      "seccion_origen": "ESTADOS UNIDOS DE AMÉRICA25",
+      "texto_origen": "En el año 2025, se notificaron un total de 2.281 casos confirmados de sarampión.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_confirmados",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Sarampión",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos confirmados",
+      "valor": 11266,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_confirmados).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 75,
+      "seccion_origen": "MÉXICO3F",
+      "texto_origen": "MÉXICO3F 26 Al 25 de febrero, se han reportado 11.266 casos confirmados de sarampión acumulados desde el comienzo del brote.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_confirmados",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Influenza",
+      "jurisdiccion": "Total País",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos sospechosos",
+      "valor": 21,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_sospechosos).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 86,
+      "seccion_origen": "Situación Internacional32",
+      "texto_origen": "Luego de la implementación del protocolo de vigilancia epidemiológica, prevención y control de la influenza aviar (IA) en humanos, se llevó a cabo el seguimiento de 327 casos expuestos y 21 casos sospechosos en el país, todos los cuales fueron descartados por el Laboratorio Nacional de Referencia.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_sospechosos",
+      "estado_validacion": "extraido_automaticamente"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Infecciones respiratorias agudas",
+      "enfermedad": "Influenza",
+      "jurisdiccion": "Sin especificar en fragmento",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Defunciones / personas fallecidas",
+      "valor": 476,
+      "unidad": "defunciones",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_defunciones_fallecidos).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 86,
+      "seccion_origen": "Situación Internacional32",
+      "texto_origen": "Desde inicios del 2003 hasta el 29 de septiembre del 2025, se notificaron a la Organización Mundial de la Salud (OMS) 991 casos humanos de influenza aviar A(H5N1), incluidas 476 defunciones (letalidad del 48%), en 25 países a nivel global.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_defunciones_fallecidos",
+      "estado_validacion": "requiere_revision_manual"
+    },
+    {
+      "boletin_id": "BEN-797-SE07-2026",
+      "numero_ben": 797,
+      "anio": 2026,
+      "semana_epidemiologica": 7,
+      "fecha_publicacion": "02/03/2026",
+      "evento_sanitario": "Enfermedades inmunoprevenibles",
+      "enfermedad": "Coqueluche (tos convulsa)",
+      "jurisdiccion": "Buenos Aires",
+      "ambito_geografico": "Nacional / Jurisdiccional",
+      "indicador": "Casos sospechosos",
+      "valor": 2544,
+      "unidad": "casos",
+      "definicion_indicador": "Mención cuantitativa en cuerpo del boletín (regex_casos_sospechosos).",
+      "periodo_referencia": "Desde 14/02 al 21/02",
+      "pagina_pdf": 110,
+      "seccion_origen": "Buenos Aires: Coqueluche",
+      "texto_origen": "Buenos Aires: Coqueluche Durante el año 2025 y hasta la semana epidemiológica (SE) 6 de 2026 (14 de febrero), se notificaron 2.544 casos sospechosos de coqueluche, de los cuales 704 fueron confirmados, mientras que el resto permanece como sospechoso.",
+      "url_documento": "https://www.argentina.gob.ar/sites/default/files/2026/01/ben-797-se-7.pdf",
+      "fecha_extraccion": "2026-12-23T16:53:17+00:00",
+      "metodo_extraccion": "pymupdf_reglas_deterministicas",
+      "regla_extraccion": "regex_casos_sospechosos",
+      "estado_validacion": "extraido_automaticamente"
+    }
+  ],
+  "recomendaciones": [
+    "[Pág. 6 · Sobre este BEN] En infecciones respiratorias agudas se incluye la situación regional de influenza y otros virus respiratorios, una síntesis de la información nacional destacada, la vigilancia clínica y laboratorial (incluyendo internados y fallecidos), y la caracterización genómica de Influenza ",
+    "[Pág. 6 · Sobre este BEN] En Situaciones Emergentes, se incluyen las actualizaciones de coqueluche y de Enfermedades Febriles Exantemáticas (sarampión), con situación internacional y nacional, análisis por edad y gravedad, coberturas de vacunación y recomendaciones para la comunidad y para los equipos de ",
+    "[Pág. 7 · Sobre este BEN] Recomendaciones para la prevención y control de infecciones respiratorias agudas.",
+    "[Pág. 7 · Sobre este BEN] Recomendaciones para equipos de salud 33 IV.7.",
+    "[Pág. 7 · Sobre este BEN] Recomendaciones para la población 34 IV.9.",
+    "[Pág. 8 · Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0] Recomendaciones para la comunidad 80 VIII.7.",
+    "[Pág. 8 · Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0] Recomendaciones para los equipos de salud 80 VIII.8.",
+    "[Pág. 8 · Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0] Recomendaciones para equipos de salud 87 IX.6.A.",
+    "[Pág. 8 · Listado de modificaciones en codificaciones auxiliares en el SNVS 2.0] Recomendaciones para la población 92 ACTUALIZACIÓN PERIÓDICA DE EVENTOS ..........................................................................................................................................................................",
+    "[Pág. 33 · Vigilancia epidemiológica] RECOMENDACIONES PARA EQUIPOS DE SALUD En el contexto del período interestacional de influenza en Argentina, caracterizado por baja circulación de virus respiratorios, y ante la detección en el país de casos de influenza A(H3N2) correspondientes al subclado K, se recomienda a los ",
+    "[Pág. 34 · Recomendaciones para la población] Los lineamientos vigentes para la vigilancia epidemiológica, organización de servicios de salud, prevención y control de las infecciones respiratorias agudas virales están disponibles en: Guía para la vigilancia epidemiológica y recomendaciones para la prevención y control 2024.",
+    "[Pág. 34 · Recomendaciones para la población] Recomendaciones para la población Se reiteran las recomendaciones generales para la prevención y control de la transmisión de las infecciones respiratorias agudas: • Mantener completos los esquemas de vacunación contra influenza, SARS-CoV-2, neumococo, Haemophilus influenzae tipo",
+    "[Pág. 35 · Vacunación antigripal] Se recomienda a los equipos de salud mantener la indicación de la vacunación antigripal anual a las personas de los grupos poblacionales que se detallan a continuación, según las recomendaciones nacionales, recordando que su administración en forma oportuna es una medida preventi",
+    "[Pág. 59 · Conclusiones] Conversatorio 2025: Pensar en Hantavirus Andes (https://www.youtube.com/watch?v=xpUR_WDoMPE&list=PLwad1oRGFEgBZpMLjUEzMow5r pQUrJnBP&index=40) y un spot de recomendaciones para equipos de salud (https://www.youtube.com/watch?v=-HiAyk4Q4A0&list=PLwad1oRGFEgCJjrq_K6adm- 5rytQL1qAJ&",
+    "[Pág. 80 · Vigilancia epidemiológica] Recomendaciones para la comunidad Resulta fundamental garantizar el cumplimiento del esquema de vacunación contra el sarampión de acuerdo a las recomendaciones vigentes en los establecimientos con actividades educativas, deportivas, recreativas y sociales.",
+    "[Pág. 80 · Vigilancia epidemiológica] Recomendaciones para los equipos de salud Hay que tener en cuenta realizar un correcto triage de las personas sintomáticas que concurren a los centros asistenciales de salud para poder tomar las medidas de aislamiento respiratorio para evitar la exposición de las personas que se ",
+    "[Pág. 81 · VACUNACIÓN] Recomendaciones para residentes en Argentina que viajen al exterior • Niños menores de 6 meses: La vacuna no está recomendada en este grupo etario, considerado el de mayor vulnerabilidad.",
+    "[Pág. 87 · TOMA DE MUESTRA EN HUMANOS] Recomendaciones para equipos de salud Fortalecer la vigilancia epidemiológica de influenza en aves y personas expuestas.",
+    "[Pág. 90 · Medidas de prevención y control] Guía para la vigilancia epidemiológica y recomendaciones para la prevención y control 2024.",
+    "[Pág. 92 · Recomendaciones para la población] Recomendaciones para la población ● Evitar el contacto con aves y/o mamíferos marinos enfermos o muertos.",
+    "[Pág. 93 · Recomendaciones para la población] ● Si bien no hay una vacuna específica para la influenza aviar se recomienda que las personas con indicación de vacuna antigripal según los lineamientos nacionales se vacunen oportunamente."
+  ],
+  "control_calidad": {
+    "estado_validacion": "extraido_automaticamente",
+    "advertencias": [
+      "12 indicadores marcados para revisión manual por ambigüedad numérica o contextual."
+    ],
+    "errores": [],
+    "duplicados_removidos": 0,
+    "total_indicadores": 48,
+    "total_indicadores_revision_manual": 12,
+    "total_eventos": 23
+  },
+  "fecha_extraccion": "2026-12-23T16:53:17+00:00"
+}

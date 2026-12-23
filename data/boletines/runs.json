@@ -1,6 +1,22 @@
 {
   "ejecuciones": [
     {
+      "timestamp_utc": "2026-12-23T16:53:54+00:00",
+      "years_solicitados": [
+        2026
+      ],
+      "max_per_year": null,
+      "detectados_en_portal": 50,
+      "nuevos": 47,
+      "modificados": 0,
+      "sin_cambios": 3,
+      "errores_descarga": 0,
+      "errores_escaneo": [],
+      "total_indexados": 50,
+      "total_indicadores": 2369,
+      "hubo_cambios_datos": true
+    },
+    {
       "timestamp_utc": "2026-12-18T18:46:03+00:00",
       "years_solicitados": [
         2026
@@ -62,18 +78,19 @@
     }
   ],
   "ultima_ejecucion": {
-    "timestamp_utc": "2026-12-18T18:46:03+00:00",
+    "timestamp_utc": "2026-12-23T16:53:54+00:00",
     "years_solicitados": [
       2026
     ],
-    "max_per_year": 3,
-    "detectados_en_portal": 3,
-    "nuevos": 0,
+    "max_per_year": null,
+    "detectados_en_portal": 50,
+    "nuevos": 47,
     "modificados": 0,
     "sin_cambios": 3,
     "errores_descarga": 0,
     "errores_escaneo": [],
-    "total_indexados": 3,
-    "total_indicadores": 154
+    "total_indexados": 50,
+    "total_indicadores": 2369,
+    "hubo_cambios_datos": true
   }
 }
